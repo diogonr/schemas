@@ -97,7 +97,7 @@ jobs:
             local record=$1 version=$2 kind=$3 source="$artifact/$1"
             if [[ -e "$source" || -L "$source" ]]; then
               [[ ! -L "$artifact" && -f "$source" && ! -L "$source" ]]
-              [[ "$(realpath -e "$source")" == "$(realpath -e "$artifact")/$record" ]]
+              [[ "$(realpath "$source")" == "$(realpath "$artifact")/$record" ]]
               if [[ "$kind" == observed ]]; then
                 jq -e --arg version "$version" 'type == "object" and .version == $version and (.observed | type == "object")' "$source" >/dev/null
               else
