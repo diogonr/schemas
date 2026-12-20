@@ -254,6 +254,28 @@ export function extend(schema: Schema, domains: Record<string, Record<string, Sc
   return schema;
 }
 
+// Used by the dotfiles' macOS shortcut task; Apple does not publish a stable catalogue of IDs.
+// A partial entry describes data, not a nested merge operation by a preferences writer.
+export const symbolicHotKeys: Record<string, Record<string, Schema>> = {
+  'com.apple.symbolichotkeys': {
+    AppleSymbolicHotKeys: {
+      type: 'object',
+      additionalProperties: {
+        type: 'object',
+        additionalProperties: {},
+        properties: {
+          enabled: { type: 'boolean' },
+          value: {
+            type: 'object',
+            additionalProperties: {},
+            properties: { type: { type: 'string' }, parameters: { type: 'array', items: { type: 'integer' } } },
+          },
+        },
+      },
+    },
+  },
+};
+
 // A parsed preference manifest.
 interface Manifest {
   pfm_domain?: string;
@@ -436,6 +458,7 @@ const generator = defineGenerator({
       archive: 'tar.gz',
     });
     counts['ProfileManifests read'] = addManifests(schema, manifests);
+    extend(schema, symbolicHotKeys);
     // Reconcile the complete set of sources with reproducible native storage observations. This deliberately runs
     // after merging every source, since a mismatch may occur in Home Manager or a profile as well as nix-darwin.
     const observedDate = nativeEvidence.schemaId?.match(/\/macos\/(\d{4}-\d{2}-\d{2})-/)?.[1];
@@ -462,6 +485,7 @@ const generator = defineGenerator({
           `https://github.com/${HOME}/tree/${hm}/${DARWIN}`,
           `https://github.com/apple/device-management/tree/${apple.sha}/mdm/profiles`,
           `https://github.com/${MANIFESTS}/tree/${community}/Manifests`,
+          'https://github.com/diogonr/dotfiles/blob/8ea01dd07324b6855ed606a4bbbb3910de8e7db5263cd7123a41bb9dabe29b40/modules/mac/shortcuts.sh',
         ],
       },
     };

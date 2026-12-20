@@ -16,7 +16,8 @@
     "also": [
       "https://github.com/nix-community/home-manager/tree/38b2bf3ede19e787e16709f3e770e3b06d87ffca/modules/targets/darwin",
       "https://github.com/apple/device-management/tree/4247d8083a5d86f9e10df303ba5f60d7e5f48f3c/mdm/profiles",
-      "https://github.com/ProfileManifests/ProfileManifests/tree/599f3847caa97df16c45f8990ddfad37d45a9244/Manifests"
+      "https://github.com/ProfileManifests/ProfileManifests/tree/599f3847caa97df16c45f8990ddfad37d45a9244/Manifests",
+      "https://github.com/diogonr/dotfiles/blob/8ea01dd07324b6855ed606a4bbbb3910de8e7db5263cd7123a41bb9dabe29b40/modules/mac/shortcuts.sh"
     ]
   },
   "generator": {
@@ -43,10 +44,10 @@
   ],
   "coverage": {
     "defaults": {
-      "properties": 6990,
+      "properties": 6996,
       "untyped": 12,
-      "undescribed": 5131,
-      "open": 413
+      "undescribed": 5137,
+      "open": 416
     }
   },
   "files": [
