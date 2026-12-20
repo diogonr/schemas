@@ -52,6 +52,7 @@ jobs:
           set -euo pipefail
           while IFS= read -r record; do
             [[ "$record" == *.json && -f "$record" ]] || continue
+            node_modules/.bin/biome format --write "$record"
             mkdir -p "oracle-records/$(dirname "$record")"
             cp "$record" "oracle-records/$record"
           done < <(git ls-files --modified --others --exclude-standard -- generate/openssh/observed generate/systemd/repeat)
@@ -86,6 +87,18 @@ jobs:
         with:
           name: oracle-records
           path: .
+      - name: Require oracle records for generated formats
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          for metadata in dist/openssh/*/metadata.json; do
+            version=$(jq -r '.version' "$metadata")
+            test -s "generate/openssh/observed/$version.json"
+          done
+          for metadata in dist/systemd/*/metadata.json; do
+            version=$(jq -r '.version' "$metadata")
+            test -s "generate/systemd/repeat/$version.json"
+          done
       - uses: actions/setup-python@v7
         with:
           python-version: "3.14"
