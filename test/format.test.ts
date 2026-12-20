@@ -6,9 +6,10 @@ import { test } from 'node:test';
 import * as sshdOracle from '../generate/openssh/oracle.ts';
 import type { Evidence } from '../generate/podman/probes.ts';
 import * as quadletOracle from '../generate/podman/quadlet.ts';
+import { format as sysctlFormat } from '../generate/sysctl.ts';
 import * as systemdOracle from '../generate/systemd/oracle.ts';
 import { emit } from '../lib/emit.ts';
-import { verifyExamples, verifyFormat } from '../lib/format.ts';
+import { formatDocument, verifyExamples, verifyFormat } from '../lib/format.ts';
 import { holds } from '../lib/tag.ts';
 import { generator } from './load.ts';
 
@@ -43,7 +44,9 @@ test('format: published examples follow their schema and format and are listed i
         ? sshdOracle.examples(schema, format.keys, record('openssh/observed').observed)
         : format.syntax === 'systemd'
           ? systemdOracle.examples(schema, format, record('systemd/repeat').observed)
-          : quadletOracle.examples(schema, format, fs.existsSync(quadletRecord) ? load(quadletRecord) : undefined);
+          : format.syntax === 'quadlet'
+            ? quadletOracle.examples(schema, format, fs.existsSync(quadletRecord) ? load(quadletRecord) : undefined)
+            : [];
     const companion = file.replace(/\.format\.json$/, '.format.examples.json');
     if (!expected.length) {
       assert.ok(!fs.existsSync(path.join(ROOT, companion)), companion);
@@ -61,6 +64,20 @@ test('format: published examples follow their schema and format and are listed i
       .sort(),
     companions.sort(),
   );
+});
+
+test('format: sysctl uses the last assignment for known, patterned and external keys', () => {
+  const schema = {
+    properties: { 'vm.swappiness': { type: 'integer' }, 'net.ipv4.ip_local_port_range': { type: 'string' } },
+    patternProperties: { '^net\\.ipv4\\.conf\\.[^.]+\\.forwarding$': { type: 'integer' } },
+    additionalProperties: true,
+  };
+  const format = formatDocument(sysctlFormat(schema, 'v6.12', 'v6.12'));
+  verifyFormat(format, schema);
+  assert.equal(format.syntax, 'sysctl');
+  assert.deepEqual(format.defaults, { repeat: 'last-wins', 'x-source': 'source', 'x-docs': 'sysctl.d(5)' });
+  assert.deepEqual(format.keys['vm.swappiness'], format.defaults);
+  assert.deepEqual(format.keys['net.ipv4.ip_local_port_range'], format.defaults);
 });
 
 test('format: examples refuse invalid values, unknown directives and wrong sections', () => {

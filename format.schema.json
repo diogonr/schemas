@@ -17,7 +17,7 @@
     },
     "syntax": {
       "type": "string",
-      "description": "The parser family of the file, such as openssh for `Keyword value` lines with `Match` blocks.",
+      "description": "The parser family of the file, such as openssh for `Keyword value` lines with `Match` blocks. sysctl uses newline-separated key=value assignments; the native value is text, including whitespace-separated vectors. A slash as the first key separator preserves subsequent separators; a dot as the first separator swaps dots and slashes to obtain the kernel path.",
       "pattern": "^[a-z][a-z0-9-]*$"
     },
     "upstream": {
@@ -38,6 +38,10 @@
           "description": "The upstream version."
         }
       }
+    },
+    "defaults": {
+      "description": "The rule for keys without an explicit entry, including keys matching schema patterns or admitted by additionalProperties.",
+      "$ref": "#/definitions/key"
     },
     "keys": {
       "type": "object",

@@ -122,14 +122,16 @@ export interface Format {
   syntax: string;
   upstream: { url: string; version: string };
   keys: Schema;
+  defaults?: Schema;
   examples?: (schema: Schema) => FormatExample[];
 }
 
 // A format document, its keys sorted as the schema sorts them.
-const formatDocument = ({ syntax, upstream, keys }: Format) => ({
+const formatDocument = ({ syntax, upstream, keys, defaults }: Format) => ({
   $schema: `${RAW}main/format.schema.json`,
   syntax,
   upstream,
+  ...(defaults && { defaults }),
   keys: Object.fromEntries(Object.entries(keys).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))),
 });
 

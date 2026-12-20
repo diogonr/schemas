@@ -115,6 +115,13 @@ key how repeated lines combine (`repeat`: `first-wins`, `last-wins`, `append`, `
 `command`) and where it is documented (`x-docs`). It follows [`format.schema.json`](format.schema.json). `openssh/sshd_config` has one, its rules shown by `sshd -T` of the release, built in a container, where it can show them and read from `servconf.c` where it cannot (`node test/oracle/sshd.ts` checks it against this machine's sshd), and so does each
 systemd unit type, its rules shown by a running systemd where it can show them.
 
+The sysctl format uses `defaults` for the repeat rule of keys supplied by external modules or matched by the schema's
+key patterns. Assignments are written as `key=value`; the last assignment to the same canonical kernel path wins.
+Both dotted and slash-separated names are accepted. When the first separator is a dot, subsequent dots and slashes
+are exchanged to obtain the kernel path; when it is a slash, the remaining name is kept literally. Values are native
+text, including numbers rendered as text and vectors represented by whitespace-separated strings in the JSON schema.
+See [sysctl.d(5)](https://www.freedesktop.org/software/systemd/man/latest/sysctl.d.html).
+
 Some formats also have `NAME.format.examples.json`, listed in the same `metadata.json` and served beside the format
 file at the same release URL. Each entry of its `examples` array contains an `input` in the schema's JSON view and
 an `output` string with the exact native text a writer should emit, including line endings and empty assignments.
