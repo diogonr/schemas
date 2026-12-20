@@ -17,7 +17,7 @@ import {
 } from '../lib/source.ts';
 import { github } from '../lib/upstream.ts';
 import { type Release, tags, type Versioning } from '../lib/versions.ts';
-import { convert as convertFiles, SOURCES } from './postgres/files.ts';
+import { convert as convertFiles, hbaFormat, SOURCES } from './postgres/files.ts';
 
 const REPOSITORY = 'postgres/postgres';
 
@@ -617,8 +617,20 @@ const generator = defineGenerator({
     const others = Object.fromEntries(
       Object.entries(SOURCES).map(([key, file]) => [key, text(sorted, file)]),
     ) as Record<keyof typeof SOURCES, string>;
+    const schemas = await convertFiles(others);
     return {
-      schemas: { postgresql: await convert(sorted), ...(await convertFiles(others)) },
+      schemas: { postgresql: await convert(sorted), ...schemas },
+      formats: {
+        pg_hba: {
+          syntax: 'pg-hba',
+          upstream: {
+            url: `https://github.com/${REPOSITORY}/blob/${release.version}/${SOURCES.hba}`,
+            version: release.version,
+          },
+          keys: {},
+          records: hbaFormat(schemas.pg_hba),
+        },
+      },
       license: text(sorted, 'COPYRIGHT'),
       prerelease: release.prerelease,
     };

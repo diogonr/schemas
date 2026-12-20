@@ -6,6 +6,7 @@ import { test } from 'node:test';
 import * as sshdOracle from '../generate/openssh/oracle.ts';
 import type { Evidence } from '../generate/podman/probes.ts';
 import * as quadletOracle from '../generate/podman/quadlet.ts';
+import { hbaFormat } from '../generate/postgres/files.ts';
 import { format as sysctlFormat } from '../generate/sysctl.ts';
 import * as systemdOracle from '../generate/systemd/oracle.ts';
 import { emit } from '../lib/emit.ts';
@@ -78,6 +79,26 @@ test('format: sysctl uses the last assignment for known, patterned and external 
   assert.deepEqual(format.defaults, { repeat: 'last-wins', 'x-source': 'source', 'x-docs': 'sysctl.d(5)' });
   assert.deepEqual(format.keys['vm.swappiness'], format.defaults);
   assert.deepEqual(format.keys['net.ipv4.ip_local_port_range'], format.defaults);
+});
+
+test('format: pg_hba layouts describe the published schema in row order', () => {
+  const schema = load(path.join(ROOT, 'postgres/pg_hba.schema.json'));
+  const records = hbaFormat(schema);
+  const format = formatDocument({ syntax: 'pg-hba', upstream: { url: 'u', version: 'v' }, keys: {}, records });
+  verifyFormat(format, schema);
+  assert.equal(records.selection, 'first-match');
+  assert.deepEqual(
+    records.layouts[0].fields.map(field => field.name),
+    ['type', 'database', 'user', 'method', 'options'],
+  );
+  assert.deepEqual(
+    records.layouts.find(layout => layout.types.includes('include_dir'))?.fields.map(field => field.name),
+    ['type', 'directory'],
+  );
+  const invalid = structuredClone(format);
+  assert.ok(invalid.records);
+  invalid.records.layouts[0].fields.push({ name: 'unknown', encoding: 'token' });
+  assert.throws(() => verifyFormat(invalid, schema), /unknown record field/);
 });
 
 test('format: examples refuse invalid values, unknown directives and wrong sections', () => {

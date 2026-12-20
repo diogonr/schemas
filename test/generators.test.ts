@@ -1078,6 +1078,16 @@ pg_sockaddr_cidr_mask(void)
   const ajv = new Ajv({ strict: false });
   const record = { type: 'local', database: ['a', 'b'], user: 'all', method: 'peer', options: { map: 'm' } };
   const rules = ajv.compile(schemas.pg_hba);
+  const layout = postgresFiles.hbaFormat(schemas.pg_hba);
+  assert.equal(layout.selection, 'first-match');
+  assert.deepEqual(
+    layout.layouts[0].fields.map((field: Schema) => field.name),
+    ['type', 'database', 'user', 'method', 'options'],
+  );
+  assert.deepEqual(
+    layout.layouts[1].fields.map((field: Schema) => field.name),
+    ['type', 'database', 'user', 'address', 'netmask', 'method', 'options'],
+  );
   assert.ok(rules([record, { ...record, method: 'md5', options: {} }]));
   assert.ok(!rules([{ ...record, method: 'trust' }]));
   assert.ok(!rules([{ ...record, type: 'host', address: 'all' }]));

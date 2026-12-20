@@ -53,6 +53,24 @@ function known(schema: Schema, key: string, scope: string[] = []): boolean {
 function verifyFormat(format: Schema, schema: Schema, name = 'format') {
   const valid = check();
   if (!valid(format)) throw new Error(`${name}: ${JSON.stringify(valid.errors)}`);
+  if (format.records) {
+    if (schema.type !== 'array') throw new Error(`${name}: ordered records require an array schema`);
+    const variants: Schema[] = schema.items.anyOf ?? [schema.items];
+    const types = new Set<string>();
+    for (const layout of format.records.layouts) {
+      for (const type of layout.types) {
+        const variant = variants.find(item => {
+          const kind = item.properties?.type;
+          return (kind?.enum ?? kind?.anyOf?.[0]?.enum)?.includes(type);
+        });
+        if (!variant || types.has(type)) throw new Error(`${name}: unknown or repeated record type ${type}`);
+        types.add(type);
+        for (const field of layout.fields)
+          if (!Object.hasOwn(variant.properties, field.name))
+            throw new Error(`${name}: unknown record field ${type}.${field.name}`);
+      }
+    }
+  }
   const unknown = Object.entries<{ scope?: string[] }>(format.keys)
     .filter(([key, { scope }]) => !known(schema, key, scope))
     .map(([key]) => key);
@@ -123,15 +141,17 @@ export interface Format {
   upstream: { url: string; version: string };
   keys: Schema;
   defaults?: Schema;
+  records?: Schema;
   examples?: (schema: Schema) => FormatExample[];
 }
 
 // A format document, its keys sorted as the schema sorts them.
-const formatDocument = ({ syntax, upstream, keys, defaults }: Format) => ({
+const formatDocument = ({ syntax, upstream, keys, defaults, records }: Format) => ({
   $schema: `${RAW}main/format.schema.json`,
   syntax,
   upstream,
   ...(defaults && { defaults }),
+  ...(records && { records }),
   keys: Object.fromEntries(Object.entries(keys).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))),
 });
 

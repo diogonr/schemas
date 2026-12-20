@@ -43,6 +43,44 @@
       "description": "The rule for keys without an explicit entry, including keys matching schema patterns or admitted by additionalProperties.",
       "$ref": "#/definitions/key"
     },
+    "records": {
+      "type": "object",
+      "description": "Ordered records represented by a JSON array, with the type column selecting the native field layout.",
+      "additionalProperties": false,
+      "required": ["selection", "layouts"],
+      "properties": {
+        "selection": {"const": "first-match", "description": "Use the first record matching the connection, in array order."},
+        "layouts": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["types", "fields"],
+            "properties": {
+              "types": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string"}},
+              "fields": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["name", "encoding"],
+                  "properties": {
+                    "name": {"type": "string"},
+                    "encoding": {
+                      "enum": ["token", "comma-list", "assignments", "path"],
+                      "description": "token: one whitespace-delimited field; comma-list: one or more comma-separated tokens; assignments: whitespace-separated name=value tokens; path: an include file or directory path. Quoted tokens preserve their literal meaning."
+                    },
+                    "optional": {"type": "boolean"}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "keys": {
       "type": "object",
       "description": "Per key of the schema, as the schema spells it.",
