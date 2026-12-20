@@ -1,6 +1,7 @@
 // Podman Quadlet publishes no schema. quadlet.go lists the keys each unit type supports and reads some of them as booleans
 // or integers; the man pages describe them. A schema describes the JSON view of the file: { Section: { Key: value(s) } }.
 import fs from 'node:fs';
+import semver from 'semver';
 import { DIALECT, type Schema } from '../../lib/emit.ts';
 import type { Format, FormatExample } from '../../lib/format.ts';
 import { type Context, cli, defineGenerator, type Expectation } from '../../lib/generator.ts';
@@ -18,13 +19,52 @@ type Type = keyof typeof TYPES;
 const NEWER = new Set<Type>(['kube', 'artifact']);
 // Read as text before it is read as a boolean.
 const MIXED: Record<string, string[]> = { 'Container.Notify': ['boolean', 'string'] };
-// Compound bind specifications (Volume and Mount) are not paths.
+// Scalar value meanings. Compound storage sources use separate grammar metadata.
 const VALUES: Record<string, string> = {
   Image: 'image',
   EnvironmentFile: 'path',
   Exec: 'command',
   ReloadCmd: 'command',
 };
+const STORAGE: Record<string, Schema> = {
+  Volume: {
+    'x-value-grammar': 'quadlet-volume',
+    'x-value-examples': [
+      { value: '/srv/data:/data:ro', kind: 'host-path', source: '/srv/data' },
+      { value: 'data:/data:ro', kind: 'named-volume', source: 'data' },
+      { value: 'data.volume:/data:ro', kind: 'unit-reference', source: 'data.volume' },
+    ],
+  },
+  Mount: {
+    'x-value-grammar': 'quadlet-mount',
+    'x-value-examples': [
+      { value: 'type=bind,source=/srv/data,target=/data,ro', kind: 'host-path', source: '/srv/data' },
+      { value: 'type=volume,source=data,target=/data,ro', kind: 'named-volume', source: 'data' },
+      { value: 'type=volume,source=data.volume,target=/data,ro', kind: 'unit-reference', source: 'data.volume' },
+    ],
+  },
+};
+
+// The grammar comes from addVolumes, resolveContainerMountParams and handleStorageSource in quadlet.go.
+// addNetworks and handlePod resolve unit references by suffix; network names can also be literal.
+function semantics(key: string, root: Node): Schema {
+  if (STORAGE[key]) return STORAGE[key];
+  if (key === 'Exec' || key === 'ReloadCmd') return { 'x-command-context': 'container' };
+  if (key === 'Pod') return { 'x-unit-reference': { suffixes: ['.pod'], required: true } };
+  if (key === 'Network') {
+    const network = match(root, '(function_declaration name: (identifier) @name (#eq? @name "addNetworks")) @function');
+    const suffixes = ['.network', ...(network?.function.text.includes('".container"') ? ['.container'] : [])];
+    return {
+      'x-unit-reference': { suffixes, required: false },
+      'x-value-examples': [
+        { value: 'backend', kind: 'literal-network' },
+        { value: 'backend.network', kind: 'unit-reference' },
+      ],
+    };
+  }
+  return {};
+}
+
 const title = (name: string) => name[0].toUpperCase() + name.slice(1);
 
 // `KeyImage = "Image"`: the Go constant and the key.
@@ -90,6 +130,28 @@ function supportedKeys(root: Node, constants: Map<string, string>) {
   return sections;
 }
 
+// Key tables before groupsInfo used variables named supportedContainerKeys, supportedVolumeKeys, etc.
+export async function historicalKeys(source: string): Promise<string[]> {
+  const root = await parse('go', source);
+  const { constants } = keyConstants(root);
+  const sections = supportedKeys(root, constants);
+  const old = `(var_spec name: (identifier) @name (#match? @name "^supported[A-Za-z]+Keys$")
+    value: (expression_list (composite_literal body: (literal_value) @keys)))`;
+  for (const { name, keys } of matches(root, old)) {
+    const section = name.text.slice('supported'.length, -'Keys'.length);
+    if (!sections.has(section))
+      sections.set(
+        section,
+        entries(keys).map(id => {
+          const key = constants.get(id);
+          if (!key) throw new Error(`Unknown historical key ${id}`);
+          return key;
+        }),
+      );
+  }
+  return [...sections].flatMap(([section, keys]) => keys.map(key => `${section}.${key}`));
+}
+
 const lookupType = (method: string) => {
   if (method.startsWith('Boolean')) return 'boolean';
   return method === 'Int' ? 'integer' : 'unsigned';
@@ -131,7 +193,7 @@ async function keys(source: string) {
   const root = await parse('go', source);
   const { constants, deprecated } = keyConstants(root);
   const sections = supportedKeys(root, constants);
-  return { sections, deprecated, ...keyRules(root, constants) };
+  return { root, sections, deprecated, ...keyRules(root, constants) };
 }
 
 // Lines of the option files that only say where they are included.
@@ -302,6 +364,7 @@ export async function convert(
   const evidence: Evidence | undefined = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : undefined;
   if (evidence && evidence.version !== version) throw new Error(`Wrong Quadlet release in ${file}`);
   const observed: Record<string, string> = evidence?.observed ?? {};
+  const since: Record<string, string> = JSON.parse(fs.readFileSync(new URL('./since.json', import.meta.url), 'utf8'));
   for (const type of present) {
     if (type === 'artifact') continue;
     const keys: Schema = {};
@@ -316,6 +379,8 @@ export async function convert(
           scope: [section],
           'x-source': observed[id] ? 'observed' : 'source',
           ...(VALUES[key] && { 'x-value': VALUES[key] }),
+          ...semantics(key, parsed.root),
+          ...(since[id] && semver.valid(version) && semver.gte(version, since[id]) && { 'x-since': [since[id]] }),
         };
         if (observed[id] === 'last-wins') {
           const properties = schemas[type].properties[section].properties;

@@ -271,6 +271,18 @@ test('format: refuses an unknown word and a key the schema does not have', () =>
   });
   verifyFormat(format({ Port: { repeat: 'append' }, 'X-a': { repeat: 'last-wins' } }), schema);
   assert.throws(() => verifyFormat(format({ Port: { repeat: 'append', 'x-value': 'socket' } }), schema), /x-value/);
+  assert.throws(
+    () => verifyFormat(format({ Port: { repeat: 'append', 'x-command-context': 'unknown' } }), schema),
+    /x-command-context/,
+  );
+  assert.throws(
+    () =>
+      verifyFormat(
+        format({ Port: { repeat: 'append', 'x-unit-reference': { suffixes: ['network'], required: false } } }),
+        schema,
+      ),
+    /x-unit-reference/,
+  );
   assert.throws(() => verifyFormat(format({ Port: { repeat: 'sometimes' } }), schema), /repeat/);
   assert.throws(() => verifyFormat(format({ Gone: { repeat: 'append' } }), schema), /Gone/);
   assert.throws(() => verifyFormat({ ...format({}), origin: { url: 'u', version: 'v' } }, schema), /origin/);

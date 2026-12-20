@@ -140,6 +140,11 @@ section and `[Quadlet]`. For sections passed through to systemd, see the service
 container with Podman installed, `node test/oracle/quadlet.ts` prints the release and the rules shown by
 `quadlet -dryrun`. Save that output, including its probe samples, in `generate/podman/repeat/VERSION.json`.
 Other rules come from the lookup methods in `quadlet.go`. Only observed last-wins keys lose the array form.
+The Quadlet format's `x-value-grammar` identifies the source component in compound `Volume` and `Mount` assignments.
+`x-unit-reference` describes which suffixes select Quadlet units and whether a suffix is required. Commands carry
+`x-command-context` (`host` for systemd service commands, `container` for Quadlet `Exec` and `ReloadCmd`).
+The `x-value-examples` describe different source meanings for consumers and are derived from `quadlet.go`.
+The `x-since` versions come from stable Podman releases' supported-key tables beginning with v4.4.0.
 
 The systemd unit types (`service`, `socket`, `mount`, …) have one too. An ini file's keys stand
 under sections, which `scope` names. systemd's rules come from systemd itself:
