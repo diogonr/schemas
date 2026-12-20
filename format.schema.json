@@ -146,7 +146,7 @@
         },
         "x-unit-reference": {
           "type": "object",
-          "description": "Suffixes that select a referenced Quadlet unit. When required is false, a literal resource name is also accepted. Network options follow the name after a colon.",
+          "description": "Suffixes that select a referenced Quadlet unit. When required is false, a literal resource name is also accepted. Literal network names and .network references may take options after a colon. A .container network reference cannot take extra options.",
           "additionalProperties": false,
           "required": ["suffixes", "required"],
           "properties": {
