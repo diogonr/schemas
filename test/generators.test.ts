@@ -627,6 +627,33 @@ test('kde: reads groups and keys from kcfg files', () => {
   });
   assert.deepEqual(kwinrc.properties.Windows.properties.Level, { type: 'integer', minimum: 0, maximum: 4, default: 1 });
 });
+test('kde: uses translated labels from actual device and locale control bindings', () => {
+  const labels = kde.deviceLabels([
+    `text: i18ndc("kcmmouse", "@option:check", "Invert scroll direction")
+checked: root.device?.naturalScroll ?? false
+onToggled: { root.device.naturalScroll = checked }
+text: i18ndc("kcmmouse", "@option:check", "Unrelated")
+checked: root.device?.enabled ?? false`,
+  ]);
+  assert.deepEqual([...labels], [['naturalscroll', 'Invert scroll direction']]);
+  const kcfg = `<kcfg><kcfgfile name="plasma-localerc"/><group name="Formats">
+  <entry name="lang" key="LANG" type="String"/><entry name="numeric" key="LC_NUMERIC" type="String"/>
+</group></kcfg>`;
+  const schema = kde.convert([{ file: 'region.kcfg', text: kcfg }])['plasma-localerc'];
+  kde.localeDescriptions(
+    schema,
+    kcfg,
+    `
+{i18nc("@info:title", "Language"), SettingType::Lang}
+{i18nc("@info:title", "Numbers"), SettingType::Numeric}
+case Language: break;
+case Lang: return getNativeName(m_settings->langWithFallback());
+case Numeric: return getNativeName(m_settings->numeric());
+`,
+  );
+  assert.equal(schema.properties.Formats.properties.LANG.description, 'Language');
+  assert.equal(schema.properties.Formats.properties.LC_NUMERIC.description, 'Numbers');
+});
 test('mimir: nests the config descriptor and rejects unknown keys', () => {
   const field = (name: string, fieldType: string, fieldDefaultValue: unknown) => ({
     kind: 'field',

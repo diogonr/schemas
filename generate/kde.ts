@@ -203,6 +203,8 @@ const DECLARED: [string, string[], string, Schema, string][] = [
 const WALLPAPER = 'plasma-workspace/wallpapers/image/imagepackage/contents/config/main.xml';
 // KWin declares the keys of an input device in one table, with their C++ types.
 const DEVICE = 'kwin/src/backends/libinput/device.cpp';
+const DEVICE_UI = ['plasma-desktop/kcms/mouse/ui/main.qml', 'plasma-desktop/kcms/touchpad/ui/main.qml'];
+const REGION_MODEL = 'plasma-workspace/kcms/region_language/optionsmodel.cpp';
 const CPP: Record<string, Schema> = {
   bool,
   quint32: integer({ unsigned: true }),
@@ -223,12 +225,19 @@ function group(node: Schema, parts: string[]): Schema {
 
 // A row of KWin's device table, giving the C++ type and the key:
 // `ConfigData<bool>>(QByteArrayLiteral("NaturalScroll")`
-const DEVICE_ROW = /ConfigData<(\w+)>>\(QByteArrayLiteral\("(\w+)"\)/g;
+const DEVICE_ROW = /ConfigData<(\w+)>>\(QByteArrayLiteral\("(\w+)"\)(?:,\s*&Device::set(\w+))?/g;
 
 // The schemas of the keys of an input device, by name.
-function deviceKeys(text: string): Record<string, Schema> {
+function deviceKeys(text: string, labels: Map<string, string>): Record<string, Schema> {
   const rows = [...text.matchAll(DEVICE_ROW)];
-  const keys = Object.fromEntries(rows.filter(([, type]) => CPP[type]).map(([, type, key]) => [key, CPP[type]]));
+  const keys: Record<string, Schema> = Object.fromEntries(
+    rows
+      .filter(([, type]) => CPP[type])
+      .map(([, type, key, setter]) => {
+        const description = setter && labels.get(setter.toLowerCase());
+        return [key, { ...CPP[type], ...(description && { description }) }];
+      }),
+  );
   if (!keys.NaturalScroll || !keys.PointerAcceleration) throw new Error(`Incomplete device table in ${DEVICE}`);
   keys.PointerAcceleration = { ...keys.PointerAcceleration, minimum: -1, maximum: 1 };
   return keys;
@@ -245,7 +254,11 @@ function libinputSchema(keys: Record<string, Schema>): Schema {
 }
 
 // Adds what kcfg files do not declare. `read` returns the text of a file, failing when there is none.
-export function declare(files: Record<string, Schema>, read: (file: string) => string): Record<string, Schema> {
+export function declare(
+  files: Record<string, Schema>,
+  read: (file: string) => string,
+  labels = new Map<string, string>(),
+): Record<string, Schema> {
   const at = (rc: string, parts: string[]) => {
     files[rc] ||= { $schema: DIALECT, title: rc, type: 'object', properties: {} };
     return group(files[rc], parts);
@@ -259,9 +272,60 @@ export function declare(files: Record<string, Schema>, read: (file: string) => s
     wallpaper.properties[entry.attributes.name] = property(entry);
   if (!wallpaper.properties.Image) throw new Error(`No Image in ${WALLPAPER}`);
 
-  const keys = deviceKeys(read(DEVICE));
+  const keys = deviceKeys(read(DEVICE), labels);
   at('kcminputrc', []).properties.Libinput = libinputSchema(keys);
   return files;
+}
+
+// A checkbox's translated label and the exact device property it assigns its checked state to. Follow only
+// controls that both read and write the same property; inverted or multiple-choice settings need more context.
+export function deviceLabels(pages: string[]): Map<string, string> {
+  const labels = new Map<string, string>();
+  for (const page of pages) {
+    const lines = page.split('\n');
+    for (const [index, line] of lines.entries()) {
+      const label = line.match(/^\s*text:\s*i18ndc\("[^"]*",\s*"[^"]*",\s*"([^"]+)"\)/)?.[1];
+      if (!label) continue;
+      const following = lines.slice(index + 1, index + 25);
+      const next = following.findIndex(text => /^\s*text:/.test(text));
+      const block = following.slice(0, next === -1 ? following.length : next).join('\n');
+      const checked = block.match(/^\s*checked:\s*(.+)$/m)?.[1];
+      const assigned = block.match(/root\.device\.(\w+)\s*=\s*checked\b/)?.[1];
+      if (checked && assigned && checked.includes(`.${assigned}`)) {
+        const name = assigned.toLowerCase();
+        if (!labels.has(name)) labels.set(name, label);
+      }
+    }
+  }
+  return labels;
+}
+
+// The locale KConfig entries name their C++ accessors. OptionsModel pairs each accessor's SettingType with its
+// translated UI label, even where regionandlangsettingsbase.kcfg has no label of its own.
+export function localeDescriptions(schema: Schema, kcfg: string, model: string) {
+  const labels = new Map(
+    [...model.matchAll(/i18nc\("@info:title",\s*"([^"]+)"\),\s*SettingType::(\w+)/g)].map(([, label, type]) => [
+      type,
+      label,
+    ]),
+  );
+  const getters = new Map<string, string>();
+  for (const [, type, body] of model.matchAll(/case (\w+):([\s\S]*?)(?=case \w+:|default:|$)/g)) {
+    const getter = body.match(/return getNativeName\(m_settings->(\w+)\(\)\);/)?.[1];
+    if (getter) getters.set(getter.replace(/WithFallback$/, ''), type);
+  }
+  for (const group of parse(kcfg).find('group')) {
+    const properties = schema.properties[group.attributes.name]?.properties;
+    if (!properties) continue;
+    for (const entry of group.find('entry')) {
+      const name = entry.attributes.name;
+      // The Lang row uses langWithFallback(); other rows use the accessor named in the kcfg.
+      const type = getters.get(name) ?? (name === 'lang' ? 'Lang' : undefined);
+      const label = type && labels.get(type);
+      const value = properties[entry.attributes.key || name];
+      if (label && value && !value.description) value.description = label;
+    }
+  }
 }
 
 // The kcfg files of KWin and its effects.
@@ -376,10 +440,19 @@ async function declaringTexts(
   download: (url: string) => Promise<string>,
 ): Promise<Map<string, string>> {
   const texts = new Map<string, string>();
-  for (const file of new Set([...DECLARED.map(entry => entry[4]), WALLPAPER, DEVICE])) {
+  for (const file of new Set([...DECLARED.map(entry => entry[4]), WALLPAPER, DEVICE, ...DEVICE_UI, REGION_MODEL])) {
     const [, repository, pinned, rest] = file.match(PINNED_PATH) as RegExpMatchArray;
     const url = `https://raw.githubusercontent.com/${kde(repository)}/${pinned || releases[repository]}/${rest}`;
-    texts.set(file, await download(url));
+    try {
+      texts.set(file, await download(url));
+    } catch (error) {
+      if (
+        !(DEVICE_UI.includes(file) || file === REGION_MODEL) ||
+        !(error instanceof Error) ||
+        !error.message.startsWith('404 ')
+      )
+        throw error;
+    }
   }
   return texts;
 }
@@ -403,7 +476,14 @@ const generator = defineGenerator({
       sources.push(...(await kcfgSources(context, repository, tag)));
     }
     const texts = await declaringTexts(releases, download);
-    const schemas = declare(convert(sources), file => texts.get(file) as string);
+    const schemas = declare(
+      convert(sources),
+      file => texts.get(file) as string,
+      deviceLabels(DEVICE_UI.map(file => texts.get(file) || '')),
+    );
+    const region = sources.find(source => source.file.endsWith('/regionandlangsettingsbase.kcfg'));
+    if (region && schemas['plasma-localerc'] && texts.has(REGION_MODEL))
+      localeDescriptions(schemas['plasma-localerc'], region.text, texts.get(REGION_MODEL) as string);
     return {
       schemas: Object.fromEntries(Object.entries(schemas).map(([name, schema]) => [name, undocumented(schema)])),
       details: { releases },
