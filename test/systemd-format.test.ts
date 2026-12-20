@@ -36,6 +36,12 @@ test('systemd oracle: tells the rules apart by what systemctl shows', () => {
   assert.equal(oracle.rule({ repeat: 'last-wins' }), 'last-wins');
 });
 
+test('systemd oracle: unordered control dependencies are not discarded as noise', () => {
+  const one = 'Id=zqc1.service\nAfter=basic.target sysinit.target\nActiveState=active\nInactiveExitTimestamp=100';
+  const two = 'Id=zqc2.service\nAfter=sysinit.target basic.target\nActiveState=inactive\nInactiveExitTimestamp=200';
+  assert.deepEqual([...oracle.differing([one, two], ['zqc1', 'zqc2'])], ['ActiveState']);
+});
+
 test('systemd oracle: derives sample values from the schema and named items from a pair', () => {
   assert.deepEqual(oracle.schemaPairs({ type: 'boolean' }), [['yes', 'no']]);
   assert.deepEqual(oracle.schemaPairs({ enum: ['', 'simple', 'forking', 'oneshot'] }), [['simple', 'forking']]);

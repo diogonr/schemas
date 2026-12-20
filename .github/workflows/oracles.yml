@@ -1,0 +1,90 @@
+name: Configuration oracles
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "generate/openssh.ts"
+      - "generate/openssh/**"
+      - "generate/systemd.ts"
+      - "generate/systemd/**"
+      - "generate/postgres.ts"
+      - "generate/postgres/**"
+      - "lib/**"
+      - "test/oracle/**"
+      - "package-lock.json"
+      - ".github/workflows/oracles.yml"
+  push:
+    branches: [main]
+    paths:
+      - "generate/openssh/observed/**"
+      - "generate/systemd/repeat/**"
+      - "postgres/pg_hba.format.json"
+permissions:
+  contents: read
+jobs:
+  replay:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - generator: generate/openssh.ts
+            records: generate/openssh/observed
+          - generator: generate/systemd.ts
+            records: generate/systemd/repeat
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+      - run: npm ci --ignore-scripts
+      - name: Replay each committed release in its container
+        env:
+          GENERATOR: ${{ matrix.generator }}
+          RECORDS: ${{ matrix.records }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          records=("$RECORDS"/*.json)
+          test "${#records[@]}" -gt 0
+          for record in "${records[@]}"; do
+            if [[ "$record" == *.decided.json ]]; then continue; fi
+            version=$(basename "$record" .json)
+            # On the disposable runner, force the generator down its live oracle path.
+            rm "$record"
+            node "$GENERATOR" "$version"
+            test -s "$record"
+            node --input-type=module - "$record" <<'JS'
+          import assert from 'node:assert/strict';
+          import { execFileSync } from 'node:child_process';
+          import fs from 'node:fs';
+          const file = process.argv[2];
+          const expected = JSON.parse(execFileSync('git', ['show', `HEAD:${file}`], { encoding: 'utf8' }));
+          const actual = JSON.parse(fs.readFileSync(file, 'utf8'));
+          assert.deepEqual(actual, expected, `Live oracle differs: ${file}`);
+          JS
+          done
+  pg-hba:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+      - run: npm ci --ignore-scripts
+      - name: Check PostgreSQL field layouts
+        run: |
+          if git grep -q '^export function hbaFormat' -- generate/postgres/files.ts; then
+            node test/oracle/pg_hba.ts --format postgres/pg_hba.schema.json
+          elif [[ -f postgres/pg_hba.format.json ]]; then
+            node test/oracle/pg_hba.ts --format postgres/pg_hba.format.json
+          else
+            echo 'pg_hba format generator has yet to be added'
+          fi
