@@ -3,7 +3,7 @@
   "version": "REL_19_0",
   "source": "https://codeload.github.com/postgres/postgres/tar.gz/refs/tags/REL_19_0",
   "generator": {
-    "revision": "b6431bb5be0aba67a2f67a1dcc2e6e26e8fcd0cb9f69d00eca7c2f75c4a06352",
+    "revision": "6e2f871926265bb07a6ec9938beccd655262729cced6d260a2041c1a6448169c",
     "method": "GUC tables, hba.c and fe-connect.c"
   },
   "sources": [
@@ -40,6 +40,7 @@
   },
   "files": [
     "UPSTREAM-LICENSE.txt",
+    "pg_hba.format.json",
     "pg_hba.lean.schema.json",
     "pg_hba.schema.json",
     "pg_ident.lean.schema.json",
