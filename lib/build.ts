@@ -2,10 +2,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { folder } from './catalog.ts';
-import { regressions } from './coverage.ts';
+import { type Coverage, regressions } from './coverage.ts';
 import type { Generator } from './generator.ts';
+import { order, parseTag } from './index.ts';
 import { git, load, ROOT } from './repo.ts';
-import { tagName } from './tag.ts';
+import { previousTag, tagName } from './tag.ts';
 import type { Release } from './versions.ts';
 
 export const DIST = path.join(ROOT, 'dist');
@@ -73,6 +74,27 @@ export async function versions(app: string, since: number): Promise<Release[]> {
 
 const message = (error: unknown) => (error instanceof Error ? error.message : String(error));
 
+interface Published {
+  version: string;
+  prerelease?: boolean;
+  coverage?: Record<string, Coverage>;
+}
+
+// Older maintenance releases should be compared with their predecessors, since newer versions may have added docs.
+export function coverageBaseline(
+  app: string,
+  version: string,
+  published: Published | undefined,
+  tags: Set<string>,
+  run = git,
+): Record<string, Coverage> | undefined {
+  const normalized = parseTag(tagName(app, version)).version;
+  if (!published || order(normalized, parseTag(tagName(app, published.version)).version) >= 0)
+    return published?.coverage;
+  const previous = previousTag(app, normalized, tags);
+  return previous ? JSON.parse(run(['show', `${previous}:metadata.json`])).coverage : undefined;
+}
+
 export async function build(apps: string[], { rebuild = false } = {}): Promise<void> {
   const since = Date.now() - DAYS * 86_400_000;
   const tagged = new Set(git(['tag', '--list']).split('\n'));
@@ -80,7 +102,7 @@ export async function build(apps: string[], { rebuild = false } = {}): Promise<v
   for (const app of apps.length ? apps : APPS.filter(app => !MANUAL.includes(app))) {
     if (!APPS.includes(app)) throw new Error(`Unknown app: ${app}`);
     let found: Release[];
-    let published: { version: string; prerelease?: boolean; coverage?: Record<string, never> } | undefined;
+    let published: Published | undefined;
     try {
       const file = path.join(ROOT, folder(app), 'metadata.json');
       published = fs.existsSync(file) ? load(file) : undefined;
@@ -104,7 +126,7 @@ export async function build(apps: string[], { rebuild = false } = {}): Promise<v
         await (await runner()).generate(generator, rebuild ? version : release, staging);
         const file = path.join(staging, 'metadata.json');
         const metadata = load(file);
-        const worse = regressions(published?.coverage, metadata.coverage);
+        const worse = regressions(coverageBaseline(app, metadata.version, published, tagged), metadata.coverage);
         if (worse.length) throw new Error(`Coverage fell: ${worse.join('; ')}`);
         fs.writeFileSync(file, `${JSON.stringify({ ...metadata, prerelease }, null, 2)}\n`);
         const target = path.join(DIST, tagName(app, metadata.version));

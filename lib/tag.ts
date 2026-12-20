@@ -47,17 +47,22 @@ export function holds(tag: string, directory: string, run: Git): boolean {
   );
 }
 
-// changes.json against the newest tag of an older version, with sizes that grew by a quarter and more than 4 KB.
-export function changes(app: string, version: string, tags: Set<string>, directory: string, run: Git) {
-  const older = [...tags]
+// The latest tagged release older than this version, including releases on maintained older lines.
+export function previousTag(app: string, version: string, tags: Set<string>): string | undefined {
+  return [...tags]
     .filter(tag => tag.startsWith(`${app}/`))
     .map(tag => ({ tag, ...parseTag(tag) }))
     .filter(release => order(release.version, version) < 0)
     .sort((a, b) => order(a.version, b.version))
-    .at(-1);
+    .at(-1)?.tag;
+}
+
+// changes.json against the newest tag of an older version, with sizes that grew by a quarter and more than 4 KB.
+export function changes(app: string, version: string, tags: Set<string>, directory: string, run: Git) {
+  const older = previousTag(app, version, tags);
   if (!older) return;
   const before = new Set(
-    run(['ls-tree', '--name-only', older.tag])
+    run(['ls-tree', '--name-only', older])
       .split('\n')
       .filter(file => SCHEMA.test(file)),
   );
@@ -66,10 +71,10 @@ export function changes(app: string, version: string, tags: Set<string>, directo
     schemas: Record<string, ReturnType<typeof diff>>;
     grown: { file: string; before: number; after: number }[];
     removedSchemas?: string[];
-  } = { previous: older.tag, schemas: {}, grown: [] };
+  } = { previous: older, schemas: {}, grown: [] };
   for (const file of schemaFiles(directory)) {
     if (!before.delete(file)) continue;
-    const text = run(['show', `${older.tag}:${file}`]);
+    const text = run(['show', `${older}:${file}`]);
     const size = fs.statSync(path.join(directory, file)).size;
     if (size - text.length > Math.max(4096, text.length / 4))
       out.grown.push({ file, before: text.length, after: size });

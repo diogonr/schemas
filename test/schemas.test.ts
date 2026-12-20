@@ -4,6 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
 import { Ajv } from 'ajv';
+import { coverageBaseline } from '../lib/build.ts';
 import { published } from '../lib/corpus.ts';
 import { regressions } from '../lib/coverage.ts';
 import { flag, metadata, nest, type Schema, write } from '../lib/emit.ts';
@@ -357,6 +358,21 @@ test('coverage: a share that rises fails, unless the property count explains it'
   assert.equal(regressions(before, of(190, 20, 60)).length, 1, 'more, though properties were removed');
   assert.deepEqual(regressions(before, { added: of(10, 10, 10).config }), [], 'a new schema');
   assert.deepEqual(regressions(undefined, before), [], 'a new app');
+});
+
+test('coverage: a maintained release uses the preceding tagged release as its baseline', () => {
+  const latest = { config: { properties: 200, untyped: 10, undescribed: 20, open: 0 } };
+  const older = { config: { properties: 180, untyped: 10, undescribed: 40, open: 0 } };
+  const published = { version: 'v1.114.2', coverage: latest };
+  const tags = new Set(['app/v1.108.31', 'app/v1.112.6', 'app/v1.114.2', 'other/v1.112.8']);
+  const run = (args: string[]) => {
+    assert.deepEqual(args, ['show', 'app/v1.112.6:metadata.json']);
+    return JSON.stringify({ coverage: older });
+  };
+  assert.deepEqual(coverageBaseline('app', 'v1.112.9', published, tags, run), older);
+  assert.deepEqual(coverageBaseline('app', 'v1.114.2', published, tags, run), latest);
+  assert.deepEqual(coverageBaseline('app', 'v1.114.3', published, tags, run), latest);
+  assert.equal(coverageBaseline('app', 'v1.108.0', published, tags, run), undefined);
 });
 
 test('minimize: definitions of two schemas have different names', () => {
