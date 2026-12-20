@@ -64,5 +64,6 @@
       ],
       "view": "{domain: {key: value}}"
     }
-  }
+  },
+  "versions": "https://raw.githubusercontent.com/diogonr/schemas/main/apple/macos/versions.json"
 }

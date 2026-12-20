@@ -83,5 +83,6 @@
       ],
       "view": "{key: value}"
     }
-  }
+  },
+  "versions": "https://raw.githubusercontent.com/diogonr/schemas/main/postgres/versions.json"
 }
