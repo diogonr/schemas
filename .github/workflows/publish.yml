@@ -46,13 +46,20 @@ jobs:
           name: dist
           path: dist
           if-no-files-found: ignore
+      - name: Collect new or changed oracle records
+        if: ${{ !cancelled() }}
+        run: |
+          set -euo pipefail
+          while IFS= read -r record; do
+            [[ "$record" == *.json && -f "$record" ]] || continue
+            mkdir -p "oracle-records/$(dirname "$record")"
+            cp "$record" "oracle-records/$record"
+          done < <(git ls-files --modified --others --exclude-standard -- generate/openssh/observed generate/systemd/repeat)
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:
           name: oracle-records
-          path: |
-            generate/openssh/observed/*.json
-            generate/systemd/repeat/*.json
+          path: oracle-records
           if-no-files-found: ignore
   # Versions that built are published even when others failed. No packages are installed here.
   publish:
@@ -78,7 +85,7 @@ jobs:
         continue-on-error: true
         with:
           name: oracle-records
-          path: generate
+          path: .
       - uses: actions/setup-python@v7
         with:
           python-version: "3.14"
