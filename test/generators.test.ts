@@ -699,12 +699,21 @@ test('macos: reads options per domain and leaves rewritten values untyped', asyn
     `  };\n}\n`;
   const { properties } = await appleMacos.convert([file], '{ dock = userDefaultsToList "com.apple.dock" cfg.dock; }');
   assert.deepEqual(properties['com.apple.dock'].properties.tilesize, {
-    type: 'integer',
+    type: 'number',
     minimum: 16,
     maximum: 128,
     description: 'Size.',
   });
   assert.deepEqual(properties['com.apple.dock'].properties.spacer, {});
+});
+
+test('macos: WindowManager stores window grouping as an integer', async () => {
+  const { properties } = await appleMacos.convert(
+    ['{ system.defaults.WindowManager.AppWindowGroupingBehavior = mkOption { type = types.bool; }; }'],
+    '{ windows = userDefaultsToList "com.apple.WindowManager" cfg.WindowManager; }',
+  );
+  assert.equal(properties['com.apple.WindowManager'].properties.AppWindowGroupingBehavior.type, 'integer');
+  assert.deepEqual(properties['com.apple.WindowManager'].properties.AppWindowGroupingBehavior.enum, [0, 1]);
 });
 
 test('kitty: reads options, choices and deprecations from definition.py', async () => {

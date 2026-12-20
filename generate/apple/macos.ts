@@ -336,6 +336,16 @@ export async function convert(files: string[], writer: string): Promise<Schema> 
       properties[domain].properties[key] = { ...schema };
     }
   }
+  // macOS writes these preferences back using different plist types than the Nix option types (#103).
+  const dock = properties['com.apple.dock']?.properties.tilesize;
+  if (dock) dock.type = 'number';
+  const grouping = properties['com.apple.WindowManager']?.properties.AppWindowGroupingBehavior;
+  if (grouping) {
+    grouping.type = 'integer';
+    grouping.enum = [0, 1];
+    grouping.description =
+      'Grouping strategy when showing windows from an application.\n0 means "One at a time"\n1 means "All at once"';
+  }
   return document({ title: 'macOS defaults', properties: sorted(properties) });
 }
 
