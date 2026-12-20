@@ -140,6 +140,38 @@
             "command"
           ]
         },
+        "x-value-grammar": {
+          "enum": ["quadlet-volume", "quadlet-mount"],
+          "description": "A compound Quadlet storage value, whose host path (if any) occupies only its source component. quadlet-volume: destination or source:destination[:options]. quadlet-mount: comma-separated mount type and options; the source or src option supplies the source. Absolute or dot-relative sources identify paths; named volumes and unit references have distinct meanings. Quoting, escaping and specifier expansion are the consumer's responsibility."
+        },
+        "x-unit-reference": {
+          "type": "object",
+          "description": "Suffixes that select a referenced Quadlet unit. When required is false, a literal resource name is also accepted. Network options follow the name after a colon.",
+          "additionalProperties": false,
+          "required": ["suffixes", "required"],
+          "properties": {
+            "suffixes": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "pattern": "^\\.[a-z]+$"}},
+            "required": {"type": "boolean"}
+          }
+        },
+        "x-command-context": {
+          "enum": ["host", "container"],
+          "description": "Where the command executes. A container command does not identify a host executable."
+        },
+        "x-value-examples": {
+          "type": "array",
+          "description": "Source-derived examples of distinct meanings for a compound value; these do not certify live oracle observations.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["value", "kind"],
+            "properties": {
+              "value": {"type": "string"},
+              "kind": {"enum": ["host-path", "named-volume", "unit-reference", "literal-network"]},
+              "source": {"type": "string"}
+            }
+          }
+        },
         "x-since": {
           "type": "array",
           "description": "The upstream release the key appeared in, then the release that changed it, if any.",

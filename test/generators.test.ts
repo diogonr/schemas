@@ -270,6 +270,46 @@ func convert() {
   assert.equal(properties.Image.anyOf[1].type, 'array');
   assert.deepEqual(properties.ReadOnly.anyOf[0], { type: 'boolean' });
 });
+test('quadlet: distinguishes compound storage sources, references and container commands', async () => {
+  const names = ['Volume', 'Mount', 'Network', 'Pod', 'Exec', 'ReloadCmd'];
+  const source = `const (\n${names.map(name => `Key${name} = "${name}"`).join('\n')}\n)
+var groupsInfo = map[string]*GroupInfo{
+  ContainerGroup: { SupportedKeys: map[string]bool{${names.map(name => `Key${name}: true`).join(', ')}} },
+}
+func addNetworks() { strings.HasSuffix(name, ".network"); strings.HasSuffix(name, ".container") }
+`;
+  const { schemas, formats } = await quadlet.convert(source, {}, {}, 'v6.2.0');
+  const { keys } = formats.container;
+  const validate = new Ajv({ strict: false }).compile(schemas.container);
+  for (const [name, grammar] of [
+    ['Volume', 'quadlet-volume'],
+    ['Mount', 'quadlet-mount'],
+  ]) {
+    assert.equal(keys[name]['x-value-grammar'], grammar);
+    assert.equal(keys[name]['x-value'], undefined);
+    assert.equal(keys[name]['x-source'], 'source');
+    const fixtures = keys[name]['x-value-examples'];
+    assert.deepEqual(
+      fixtures.map((example: Schema) => example.kind),
+      ['host-path', 'named-volume', 'unit-reference'],
+    );
+    for (const fixture of fixtures) {
+      assert.ok(fixture.value.endsWith('ro'));
+      assert.ok(validate({ Container: { [name]: fixture.value } }));
+    }
+  }
+  assert.deepEqual(keys.Pod['x-unit-reference'], { suffixes: ['.pod'], required: true });
+  assert.deepEqual(keys.Network['x-unit-reference'], { suffixes: ['.network', '.container'], required: false });
+  assert.deepEqual(
+    keys.Network['x-value-examples'].map((example: Schema) => example.kind),
+    ['literal-network', 'unit-reference'],
+  );
+  assert.equal(keys.Exec['x-command-context'], 'container');
+  assert.equal(keys.ReloadCmd['x-command-context'], 'container');
+  assert.deepEqual(keys.Volume['x-since'], ['v4.4.0']);
+  assert.deepEqual(keys.Pod['x-since'], ['v5.0.0']);
+  assert.deepEqual(keys.ReloadCmd['x-since'], ['v5.5.0']);
+});
 test('quadlet: reads the value sets of keys Podman takes from a closed list', async () => {
   const files = new Map([
     ['go.mod', 'module github.com/containers/podman/v6\n'],

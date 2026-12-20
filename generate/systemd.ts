@@ -554,6 +554,7 @@ interface UnitFormat {
       'x-source': 'source' | 'observed';
       scope: string[];
       'x-value'?: string;
+      'x-command-context'?: 'host';
       'x-docs'?: string;
       'x-since'?: string[];
     }
@@ -672,6 +673,7 @@ export function unitFormats(
           'x-source': found.decided === 'source' ? 'source' : 'observed',
           scope: [section],
           ...(value && { 'x-value': value }),
+          ...(value === 'command' && { 'x-command-context': 'host' as const }),
           ...(page && { 'x-docs': `${page}(${documented?.volume || 5})#${key}=` }),
           ...(since && { 'x-since': [since] }),
         };
