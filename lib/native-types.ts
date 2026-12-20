@@ -53,6 +53,24 @@ function intersect(left: string[], right: string[]): string[] {
   return types.includes('number') ? types.filter(type => type !== 'integer') : types;
 }
 
+const typesOf = (node: Schema | undefined): string[] =>
+  [node?.type].flat().filter((type): type is string => typeof type === 'string');
+
+// A union provides a useful type bound only if every alternative declares its type explicitly. A branch without
+// such a declaration may admit other types; leave those unions out of the audit.
+function explicitTypes(root: Schema, node: Schema): string[] {
+  const direct = typesOf(node);
+  let types = direct;
+  for (const branches of [node.anyOf, node.oneOf]) {
+    if (!Array.isArray(branches) || !branches.length) continue;
+    const alternatives: string[][] = branches.map(branch => typesOf(resolved(root, branch)));
+    if (alternatives.some(alternative => !alternative.length)) continue;
+    const union = [...new Set(alternatives.flat())];
+    types = types.length ? intersect(types, union) : union;
+  }
+  return types;
+}
+
 // Collect unconditional explicit types from named properties and local references, including allOf conjunctions.
 // Alternative-only and condition-dependent types require more context than a type observation supplies.
 export function declaredProperties(schema: Schema): DeclaredProperty[] {
@@ -61,7 +79,7 @@ export function declaredProperties(schema: Schema): DeclaredProperty[] {
     const value = resolved(schema, node);
     if (!value || ancestors.has(value)) return;
     const seen = new Set([...ancestors, value]);
-    const types = [value.type].flat().filter((type): type is string => typeof type === 'string');
+    const types = explicitTypes(schema, value);
     if (path.length && types.length) {
       const id = JSON.stringify(path);
       const previous = found.get(id);

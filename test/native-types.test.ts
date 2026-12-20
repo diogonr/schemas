@@ -113,3 +113,23 @@ test('native reconciliation leaves property, dependency and object-level constra
     assert.deepEqual(value.properties.flag, flag);
   }
 });
+
+test('native audits recognize explicit type unions emitted by strict schema normalization', () => {
+  const value = {
+    properties: {
+      flag: {
+        anyOf: [{ enum: [false, 0, true, 1] }, { type: 'number' }],
+        allOf: [{ anyOf: [{ type: 'boolean' }, { type: 'integer' }] }],
+      },
+      unspecified: { anyOf: [{ type: 'boolean' }, { enum: ['a'] }] },
+    },
+  };
+  assert.deepEqual(declaredProperties(value), [{ path: ['flag'], types: ['boolean', 'integer'] }]);
+  assert.deepEqual(
+    nativeMismatches(value, [
+      { path: ['flag'], stored: 'integer' },
+      { path: ['unspecified'], stored: 'string' },
+    ]),
+    [],
+  );
+});
