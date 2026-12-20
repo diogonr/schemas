@@ -63,12 +63,29 @@ export function commentAbove(target: Node | readonly string[], at?: string | num
 // and validation branches intact, and do not mutate schema fragments shared by different generators.
 export function undocumented(schema: Schema): Schema {
   const result = structuredClone(schema);
+  // A local reference may be inlined by minimize(), so give its target a marker when it has no text of its own.
+  const mark = (value: Schema) => {
+    if (value.description || value.markdownDescription || value.allOf) return;
+    let target: Schema | undefined = value;
+    const seen = new Set<Schema>();
+    while (target?.$ref?.startsWith('#/') && !target.description && !target.markdownDescription && !seen.has(target)) {
+      seen.add(target);
+      target = target.$ref
+        .slice(2)
+        .split('/')
+        .reduce(
+          (node: Schema | undefined, part: string) => node?.[part.replaceAll('~1', '/').replaceAll('~0', '~')],
+          result,
+        );
+    }
+    if (isObject(target) && !target.$ref && !target.allOf && !target.description && !target.markdownDescription)
+      target.description = 'UNDOCUMENTED.';
+  };
   const visit = (node: unknown): void => {
     if (!isObject(node)) return;
     for (const key of ['properties', 'patternProperties']) {
       for (const value of Object.values(node[key] || {})) {
-        if (isObject(value) && !value.description && !value.markdownDescription && !value.$ref && !value.allOf)
-          value.description = 'UNDOCUMENTED.';
+        if (isObject(value)) mark(value);
       }
     }
     for (const [key, value] of Object.entries(node)) {

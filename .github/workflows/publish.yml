@@ -8,6 +8,10 @@ on:
         description: Generate the current versions again (new output moves their tags)
         type: boolean
         default: false
+      apps:
+        description: Optional space-separated app names (including manually built IDEs)
+        type: string
+        default: ""
   push:
     branches: [main]
     paths: ["**.cjs", "**.ts", "test/check_schemas.py", "package-lock.json", ".github/workflows/publish.yml"]
@@ -36,8 +40,11 @@ jobs:
       - run: |
           sudo apt-get update
           sudo apt-get install -y xvfb xauth dbus-x11 mesa-vulkan-drivers libvulkan1 libxkbcommon-x11-0 libxcb-xkb1 libasound2t64 libsecret-1-0
-      - run: xvfb-run -a dbus-run-session -- node publish.ts build ${REBUILD:+--rebuild}
+      - run: |
+          read -r -a apps <<< "$REQUESTED_APPS"
+          xvfb-run -a dbus-run-session -- node publish.ts build ${REBUILD:+--rebuild} "${apps[@]}"
         env:
+          REQUESTED_APPS: ${{ inputs.apps }}
           REBUILD: ${{ inputs.rebuild == true && '1' || '' }}
           GITHUB_TOKEN: ${{ github.token }}
       - uses: actions/upload-artifact@v7

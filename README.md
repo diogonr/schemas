@@ -223,7 +223,7 @@ node publish.ts verify                 # download what the index and catalog nam
 | `jetbrains/goland`, `jetbrains/idea`  | `tar` and over 1 GB of download, or `IDE_HOME` set to an installed IDE (`GoLand.app/Contents`)                            |
 | `zed`                                 | An installed Zed (`ZED_BIN` if it is somewhere unusual), which ignores the version; without one, on Linux, `tar` and Xvfb |
 
-`vscode` and `zed` open a window with a throwaway profile for a few seconds on macOS. A daily workflow publishes everything except `goland`, `idea` and `zed`, which download a whole IDE or editor: build those by naming them. `GITHUB_TOKEN` avoids GitHub's low anonymous rate limit.
+`vscode` and `zed` open a window with a throwaway profile for a few seconds on macOS. A daily workflow publishes everything except `goland`, `idea` and `zed`, which download a whole IDE or editor. To publish those from the workflow, dispatch **Publish schemas** with space-separated names in `apps` and enable `rebuild` to regenerate the current version. You can also build them locally by naming them. `GITHUB_TOKEN` avoids GitHub's low anonymous rate limit.
 
 ### Generators
 

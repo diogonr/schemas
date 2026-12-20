@@ -273,7 +273,7 @@ const BLOCKS = [
 
 // The top-level parser assigns directly to Options fields. Reuse their Go doc comments and flag help text
 // where the same field backs a command-line option, avoiding guesses based only on key spelling.
-function optionDescriptions(roots: Node[]): Map<string, string> {
+function optionDescriptions(roots: Node[], type = 'Options'): Map<string, string> {
   const descriptions = new Map<string, string>();
   const flags = `(call_expression
     function: (selector_expression field: (field_identifier) @method (#match? @method "Var$"))
@@ -281,8 +281,9 @@ function optionDescriptions(roots: Node[]): Map<string, string> {
       operand: (identifier) @options (#eq? @options "opts") field: (field_identifier) @field))
       . (_) . (_) . (interpreted_string_literal) @help))`;
   for (const root of roots) {
-    for (const { field, help } of matches(root, flags)) descriptions.set(field.text, literal(help));
-    const options = types(root).get('Options')?.childForFieldName('type');
+    if (type === 'Options')
+      for (const { field, help } of matches(root, flags)) descriptions.set(field.text, literal(help));
+    const options = types(root).get(type)?.childForFieldName('type');
     if (options?.type !== 'struct_type') continue;
     for (const field of fields(options)) {
       const inline = field.node.nextSibling;
@@ -298,11 +299,85 @@ function optionDescriptions(roots: Node[]): Map<string, string> {
 }
 
 const OPTION_ASSIGNMENT = `(assignment_statement left: (expression_list (selector_expression
-  operand: (identifier) @options (#eq? @options "o") field: (field_identifier) @field)))`;
+  operand: (_) @receiver field: (field_identifier) @field)))`;
 
-function server(roots: Node[]): Schema {
+// The parser and the exact receiver of the documented Go struct fields it assigns.
+const FIELD_RECEIVERS: Record<string, [string, string]> = {
+  processConfigFileLine: ['Options', 'o'],
+  parseMQTT: ['MQTTOpts', 'o.MQTT'],
+  parseRemoteLeafNodes: ['RemoteLeafOpts', 'remote'],
+  parseGateway: ['GatewayOpts', 'o.Gateway'],
+  parseLeafNodes: ['LeafNodeOpts', 'opts.LeafNode'],
+  parseTLS: ['TLSConfigOpts', 'tc'],
+};
+
+type Documentation = Record<string, Map<string, string>>;
+
+// Read exact property rows only from a named documentation section, bounded by the next heading.
+function tableDescriptions(text: string, headings: string[]): Map<string, string> {
+  const result = new Map<string, string>();
+  let selected = false;
+  for (const line of text.split(/\r?\n/)) {
+    const heading = line.match(/^#+\s+(.+)$/);
+    if (heading) selected = headings.includes(heading[1].replaceAll('`', '').trim());
+    if (!selected) continue;
+    const row = line.match(/^\s*\|\s*(?:\[)?`([\w-]+)`(?:\]\([^)]*\))?\s*\|([^|]+)\|/);
+    if (row) result.set(row[1], row[2].trim().replace(/\[([^\]]+)\]\([^)]+\)/g, '$1'));
+  }
+  return result;
+}
+
+// The introductory paragraph of a guide section describes the named configuration block itself.
+function introduction(text: string, heading: string): string | undefined {
+  const lines = text.split(/\r?\n/);
+  const at = lines.findIndex(line => line.replace(/^#+\s+/, '').trim() === heading);
+  if (at < 0) return;
+  const start = lines.slice(at + 1).findIndex(line => line.trim());
+  if (start < 0) return;
+  const paragraph: string[] = [];
+  for (const line of lines.slice(at + 1 + start)) {
+    if (!line.trim() || /^(#|\||```|{%)/.test(line)) break;
+    paragraph.push(line.trim());
+  }
+  return paragraph.join(' ').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1') || undefined;
+}
+
+const DOCS = 'nats-io/nats.docs';
+const DOC_TABLES: Record<string, [string, string[]]> = {
+  processConfigFileLine: [
+    'README.md',
+    [
+      'Connectivity',
+      'Clustering',
+      'Subject Mappings',
+      'Connection Timeouts',
+      'Limits',
+      'Centralized Authentication and Authorization',
+      'Decentralized Authentication and Authorization',
+      'Runtime Configuration',
+      'Cluster Configuration, Monitoring and Tracing',
+    ],
+  ],
+  parseAccounts: ['securing_nats/accounts.md', ['Accounts']],
+  parseGateway: ['gateways/gateway.md', ['Gateway Configuration Block', 'Gateway Configuration']],
+  parseLeafNodes: ['leafnodes/leafnode_conf.md', ['leafnodes Configuration Block']],
+  parseRemoteLeafNodes: ['leafnodes/leafnode_conf.md', ['LeafNode remotes Entry Block']],
+  parseLeafAuthorization: ['leafnodes/leafnode_conf.md', ['Authorization Block']],
+  parseGateways: ['gateways/gateway.md', ['Gateway Entry']],
+  parseExportStreamOrService: ['securing_nats/accounts.md', ['Export Configuration Map']],
+  parseImportStreamOrService: ['securing_nats/accounts.md', ['Import Configuration Map']],
+  parseUserPermissions: ['securing_nats/authorization.md', ['Permissions Configuration Map']],
+  parseJetStream: ['README.md', ['JetStream Server settings']],
+  parseJetStreamForAccount: ['README.md', ['JetStream Account Settings']],
+  parseJetStreamLimits: ['README.md', ['JetStream Server Limits']],
+  parseAccountMsgTrace: ['README.md', ['Tracing open telemetry style']],
+};
+
+function server(roots: Node[], documented: Documentation): Schema {
   const all = functions(roots);
-  const descriptions = optionDescriptions(roots);
+  const descriptions = new Map(
+    Object.entries(FIELD_RECEIVERS).map(([parser, [type]]) => [parser, optionDescriptions(roots, type)]),
+  );
   const definitions: Record<string, Schema> = {};
 
   const body = (name: string): Node => {
@@ -312,7 +387,10 @@ function server(roots: Node[]): Schema {
   };
 
   // The object a key switch reads. Unknown keys are refused only where its `default` refuses them.
-  function object(found: KeySwitch, topLevel = false): Schema {
+  function object(found: KeySwitch, parser?: string): Schema {
+    const receiver = parser && FIELD_RECEIVERS[parser]?.[1];
+    const fields = parser ? descriptions.get(parser) : undefined;
+    const docs = parser ? documented[parser] : undefined;
     const properties: Record<string, Schema> = {};
     const names: string[] = [];
     let fallback: Node[] = [];
@@ -323,13 +401,20 @@ function server(roots: Node[]): Schema {
       }
       const [first, ...others] = item.names;
       const inferred = properties[first] || infer(item, first);
-      const assigned = topLevel
-        ? [...new Set(within(item.nodes, OPTION_ASSIGNMENT).map(({ field }) => field.text))]
+      const assigned = receiver
+        ? [
+            ...new Set(
+              within(item.nodes, OPTION_ASSIGNMENT)
+                .filter(match => match.receiver.text === receiver || match.receiver.text.startsWith(`${receiver}.`))
+                .map(match => `${match.receiver.text}.${match.field.text}`.slice(receiver.length + 1).split('.')[0]),
+            ),
+          ]
         : [];
       const field =
         assigned.find(name => name.toLowerCase() === first.replaceAll('_', '').toLowerCase()) ??
         (assigned.length === 1 ? assigned[0] : undefined);
-      const description = field && descriptions.get(field);
+      const description =
+        (field && fields?.get(field)) || (docs && item.names.map(name => docs.get(name)).find(Boolean));
       const value = description && !inferred.description ? { ...inferred, description } : inferred;
       for (const name of item.names) {
         properties[name] = value;
@@ -353,7 +438,7 @@ function server(roots: Node[]): Schema {
       definitions[name] = {};
       const found = keySwitch(body(name));
       if (!found) throw new Error(`No key switch in ${name}`);
-      Object.assign(definitions[name], object(found));
+      Object.assign(definitions[name], object(found, name));
     }
     return { $ref: `#/definitions/${name}` };
   };
@@ -457,7 +542,7 @@ function server(roots: Node[]): Schema {
 
   // Latency is read by lookups, and its subject is required.
   definitions.latency = { ...lookups([body('parseServiceLatency')]), required: ['subject'] };
-  const root = object(keySwitch(body('processConfigFileLine')) as KeySwitch, true);
+  const root = object(keySwitch(body('processConfigFileLine')) as KeySwitch, 'processConfigFileLine');
   return document({
     title: 'nats-server.conf',
     description: 'The nats-server configuration as a JSON object, blocks as objects, variables resolved.',
@@ -466,8 +551,22 @@ function server(roots: Node[]): Schema {
   });
 }
 
-export async function convert(sources: string[]): Promise<Schema> {
-  return server(await Promise.all(sources.map(source => parse('go', source))));
+export async function convert(sources: string[], docs: Record<string, string> = {}): Promise<Schema> {
+  const documented = Object.fromEntries(
+    Object.entries(DOC_TABLES).map(([parser, [file, headings]]) => [
+      parser,
+      tableDescriptions(docs[file] || '', headings),
+    ]),
+  );
+  for (const [parser, key, heading] of [
+    ['processConfigFileLine', 'jetstream', 'JetStream Server settings'],
+    ['parseAccounts', 'jetstream', 'JetStream Account Settings'],
+    ['parseAccounts', 'msg_trace', 'Tracing open telemetry style'],
+  ]) {
+    const description = introduction(docs['README.md'] || '', heading);
+    if (description) documented[parser].set(key, description);
+  }
+  return server(await Promise.all(sources.map(source => parse('go', source))), documented);
 }
 
 const generator = defineGenerator({
@@ -481,11 +580,42 @@ const generator = defineGenerator({
     responses: 'server/ocsp_responsecache.go',
     license: 'LICENSE',
   },
-  convert: async ({ options, peer, responses, license }, { release }) => ({
-    schemas: { server: undocumented(await convert([options, peer, responses])) },
-    // The licence names the repository and release it belongs to.
-    license: `${REPOSITORY} ${release.version}\n\n${license}`,
-  }),
+  async convert({ options, peer, responses, license }, { release, download, github }) {
+    // Use the documentation revision published by the server release date, including during rebuilds.
+    const date =
+      release.published ||
+      (await github<{ published_at: string }>(`${REPOSITORY}/releases/tags/${release.version}`).then(
+        result => Date.parse(result.published_at),
+        error => {
+          if (error instanceof Error && error.message.startsWith('404 ')) return 0;
+          throw error;
+        },
+      ));
+    const commits = date
+      ? await github<{ sha: string }[]>(
+          `${DOCS}/commits?per_page=1&until=${encodeURIComponent(new Date(date).toISOString())}`,
+        )
+      : [];
+    const files = [...new Set(Object.values(DOC_TABLES).map(([file]) => file))];
+    const docs: Record<string, string> = {};
+    if (commits.length)
+      await Promise.all(
+        files.map(async file => {
+          try {
+            docs[file] = await download(
+              `https://raw.githubusercontent.com/${DOCS}/${commits[0].sha}/running-a-nats-service/configuration/${file}`,
+            );
+          } catch (error) {
+            if (!(error instanceof Error) || !error.message.startsWith('404 ')) throw error;
+          }
+        }),
+      );
+    return {
+      schemas: { server: undocumented(await convert([options, peer, responses], docs)) },
+      // The licence names the repository and release it belongs to.
+      license: `${REPOSITORY} ${release.version}\n\n${license}`,
+    };
+  },
   expect: { server: { keys: 90, has: ['port', 'jetstream', 'accounts', 'authorization', 'tls'] } },
   source: 'options',
 });

@@ -29,7 +29,7 @@ export const recorded = (): { url: string; sha256: string }[] =>
   [...sources].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)).map(([url, sha256]) => ({ url, sha256 }));
 
 // Retries rate limits and server errors, which raw file hosts return now and then.
-async function request(url: string, options?: RequestInit): Promise<Response> {
+export async function request(url: string, options?: RequestInit): Promise<Response> {
   for (let attempt = 1; ; attempt++) {
     const response = await fetch(url, options);
     if (response.ok) return response;
@@ -39,8 +39,8 @@ async function request(url: string, options?: RequestInit): Promise<Response> {
   }
 }
 
-export async function bytes(url: string): Promise<Buffer> {
-  const content = Buffer.from(await (await request(url)).arrayBuffer());
+export async function bytes(url: string, options?: RequestInit): Promise<Buffer> {
+  const content = Buffer.from(await (await request(url, options)).arrayBuffer());
   record(url, content);
   return content;
 }

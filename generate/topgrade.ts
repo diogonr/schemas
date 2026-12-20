@@ -164,6 +164,13 @@ export function describe(schema: Schema, example: string): Schema {
     const entry = line.match(/^(?:# ?)?([a-z][\w-]*)\s*=\s*\S/);
     if (table) {
       section = table[1];
+      const target = schema.definitions.ConfigFile.properties[section];
+      const text = comment.join(' ').trim();
+      if (target && !target.description && text) {
+        const referenced = schema.definitions[target.$ref?.split('/').pop()];
+        if (referenced && !referenced.description) referenced.description = text;
+        else if (!target.$ref) target.description = text;
+      }
       comment = [];
     } else if (entry) {
       const reference = schema.definitions.ConfigFile.properties[section as string]?.$ref;
