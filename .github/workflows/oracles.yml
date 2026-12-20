@@ -79,10 +79,12 @@ jobs:
         with:
           node-version: 26
       - run: npm ci --ignore-scripts
-      - name: Check published PostgreSQL field layouts
+      - name: Check PostgreSQL field layouts
         run: |
-          if [[ -f postgres/pg_hba.format.json ]]; then
+          if git grep -q '^export function hbaFormat' -- generate/postgres/files.ts; then
+            node test/oracle/pg_hba.ts --format postgres/pg_hba.schema.json
+          elif [[ -f postgres/pg_hba.format.json ]]; then
             node test/oracle/pg_hba.ts --format postgres/pg_hba.format.json
           else
-            echo 'pg_hba format has yet to be published'
+            echo 'pg_hba format generator has yet to be added'
           fi
