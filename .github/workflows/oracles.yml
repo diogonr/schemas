@@ -58,7 +58,15 @@ jobs:
             rm "$record"
             node "$GENERATOR" "$version"
             test -s "$record"
-            git diff --exit-code HEAD -- "$record"
+            node --input-type=module - "$record" <<'JS'
+          import assert from 'node:assert/strict';
+          import { execFileSync } from 'node:child_process';
+          import fs from 'node:fs';
+          const file = process.argv[2];
+          const expected = JSON.parse(execFileSync('git', ['show', `HEAD:${file}`], { encoding: 'utf8' }));
+          const actual = JSON.parse(fs.readFileSync(file, 'utf8'));
+          assert.deepEqual(actual, expected, `Live oracle differs: ${file}`);
+          JS
           done
   pg-hba:
     runs-on: ubuntu-24.04
