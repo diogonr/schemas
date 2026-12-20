@@ -1,0 +1,1370 @@
+{
+  "$schema": "https://raw.githubusercontent.com/diogonr/schemas/main/metadata.schema.json",
+  "version": "v259.12",
+  "source": "https://github.com/systemd/systemd/tree/v259.12",
+  "generator": {
+    "revision": "b85b089942db924f5ef5ecc9c4f5cdd4aab86a65fa3239597e7a375b43ef26ae",
+    "method": "parser tables and manuals"
+  },
+  "sources": [
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/man/coredump.conf.xml",
+      "sha256": "ef3560de0948883167a71e19c5a1bbd9d9dce9b6ee69f81fbd89595098ceafcb"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/man/homed.conf.xml",
+      "sha256": "13275add587339066b3b0e24f57d6619f999f18b8713b5204314a096183253c3"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/man/journal-remote.conf.xml",
+      "sha256": "f994e9d539f6a356c306229a033a2e56e30d3414d8f2ad8c1f363219f086a72f"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/man/journal-upload.conf.xml",
+      "sha256": "30ca0d9379378bf094bcfdbfde22a8a64b313c4b1d580924aabb16ea09e6d710"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/man/journald.conf.xml",
+      "sha256": "27ac34702ff22db282ccb79886dc2f9263fe73d4944d1d1ef3f19271c747c1a0"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/man/logind.conf.xml",
+      "sha256": "1a9397332662bd66bf40a2364506afe41a16093ce76dd38354104350f6394fd4"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/man/networkd.conf.xml",
+      "sha256": "433abcdec119577af85fba6e4fe226c3bfc3c209f56a29d2ffd5b6c400395775"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/man/oomd.conf.xml",
+      "sha256": "5e98b807cb86fede771f59bba5623e0725a664114794d4a6cc81c8951b52131d"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/man/pstore.conf.xml",
+      "sha256": "4b93d74e73039967e6780e1c4c5640990d65fd3d784d5060366fbd9159fe2bfd"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/man/resolved.conf.xml",
+      "sha256": "27458bdda71f39a5a22ac15cfcac68dd9626d6522939e55569a6751c7c9c093c"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/man/systemd-sleep.conf.xml",
+      "sha256": "8f5a376c79c0b3148c8f9ad0994b98b319be65feb8d0b327c7aa54f4d613079b"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/man/systemd-system.conf.xml",
+      "sha256": "fa18e2571287c51743bf9790f9da56b54a61736eb88cb0cad611867d4b240992"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/man/systemd.automount.xml",
+      "sha256": "d5ee19e36e7b19b985a5b2fb5e19fd80d3c917d1b29171b4e3f321390cdeb953"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/man/systemd.dns-delegate.xml",
+      "sha256": "a2c1d701108116d5f15d9bd2e0e94411c563131f5b6f7a124ef79a0560aca70b"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/man/systemd.dnssd.xml",
+      "sha256": "60bd494360954ad4e2451ccad28738dcc3837376b98fd2168e944ead1dd5a360"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/man/systemd.exec.xml",
+      "sha256": "2c21fdebd54441da4c45c5ae1297d603e9da9c2771ab810bfd0b5e941ffdbafa"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/man/systemd.kill.xml",
+      "sha256": "448322830dbbd02c64cca99941ba92705afe9648241fc917db7a8d6ae7910e72"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/man/systemd.link.xml",
+      "sha256": "1a2335aa89d6007a9d2d64b228803d20d21633b80de30103c3583a906e910693"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/man/systemd.mount.xml",
+      "sha256": "afbf3be663b139422b38217cd17083a96fa08507a1a3e58a844cbb2f67652394"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/man/systemd.netdev.xml",
+      "sha256": "30dea0be44a6652c020bb442c59d27ea27dd7cd08383208ce4c94bb080695355"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/man/systemd.network.xml",
+      "sha256": "810f9482b72c9bd903166380c9e1cf6bb888b978257d49592bfb3806acfc1ab6"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/man/systemd.nspawn.xml",
+      "sha256": "532527ca71d6b473eaa00fcf70014dbc1a0ad1aec3c79c8cb4c9e0a25cf18718"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/man/systemd.path.xml",
+      "sha256": "f8242563da17f614706067b274bb9ec03ef24d44969b01ff15deb35894ba45f7"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/man/systemd.resource-control.xml",
+      "sha256": "007fd2a0265919f28473b0f40dabbde03b00c4de3892dd4d2a513565261969c7"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/man/systemd.scope.xml",
+      "sha256": "266529b134eaf133ed1df8efa8ce5e069fda76ec06818142b3a3e542d7b09d3c"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/man/systemd.service.xml",
+      "sha256": "cf453ba24d4938e9e64752ae6aaf0d1e83c69a8453e396a942db7c1209a3e65e"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/man/systemd.slice.xml",
+      "sha256": "1b9b4626002b7cb77c60236312d65c093fc2ea71e06bcda4b34cfab857f69a11"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/man/systemd.socket.xml",
+      "sha256": "a50ec7945a58c65c9c50d01763f200e81d3cefeae4315405386d28aa65cf4d29"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/man/systemd.swap.xml",
+      "sha256": "9ee572473977571232dbc6b471d6cce5b6b51ae2eed89dd50008afbab8a6b5e0"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/man/systemd.timer.xml",
+      "sha256": "c60ae50a90a2045354e1f34080939bb594e4b790f60385ee5c4c279070483147"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/man/systemd.unit.xml",
+      "sha256": "cd547f7822067c769f39b289364488a2af90fe1923a9759fb6dd2ed996e9e0b6"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/man/timesyncd.conf.xml",
+      "sha256": "3d3ea9b1c3e994e1af229b10389db8cd0789e590c040b1e4031685dc9f3fde31"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/basic/cgroup-util.c",
+      "sha256": "0e7d8711de78984dc48011619bad34fd01e562079e00853640ac8b8b4cce8d30"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/basic/errno-list.c",
+      "sha256": "66ac1950df9cf72854719ff6561df670ef429d2de4792b6b65b178709fe3af2c"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/basic/escape.c",
+      "sha256": "05dfdbe4de2f5b8935cc0865b06b47071617206b69c5c8cb99843983e646dce5"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/basic/escape.h",
+      "sha256": "03ac0f142336d8a312dd0be423ca8c5b8543f0b0ec45c1c4333d7d4424545e6b"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/basic/ether-addr-util.c",
+      "sha256": "33121211a422f9c92b02a89688c128e999c683b04366dd81dfe525043e1117e7"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/basic/hashmap.c",
+      "sha256": "8f077f1b2cc2e39f5dc53ace62da9faa7f1b4967fe7fd89bcbcf64ebe2a18f18"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/basic/hashmap.h",
+      "sha256": "7a663ead80018810906b8cee511507b079b3498525217484e281073d9d3f054c"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/basic/hexdecoct.c",
+      "sha256": "8c8d5498123323feec7072bc2a561975843ba6f18de5c26602f1d3760420fefc"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/basic/hexdecoct.h",
+      "sha256": "137dec61e87377dc43b6a8cbb3ca2058af0ab530fbe217d83f617c23dea59ff6"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/basic/hostname-util.c",
+      "sha256": "d3aba8b9ee3bbcf9239ac2dddf296b3b4d05abcec643e633501ff83ca3a815c0"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/basic/in-addr-util.c",
+      "sha256": "b26bdea3595a89853f57aec77a329a87cad9c1034babd19470d0ac283536eed8"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/basic/log.c",
+      "sha256": "2d578efd6b1f5a1acb85f82ad88901e44b9a6845496f15c470fbbd153355fd42"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/basic/mountpoint-util.c",
+      "sha256": "d48f7cdf9927782480943aa4c6ab5c6c3f5e4686d562223b7a9fd66a1b1256b9"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/basic/parse-util.c",
+      "sha256": "c62ddef8c8e2a2a854c68fc432fc6dd4260df6a6593b80b205c29a2ad8f851a3"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/basic/parse-util.h",
+      "sha256": "b0ee0b20b175bcc3f82df02ee46812a981c4c301bbf0dfb2b29935936bb156d3"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/basic/path-util.c",
+      "sha256": "d365bec66cc1e0fc7f189fd5feffe26d1c8a198dbbd9e1556ee7c73ecec6ee63"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/basic/path-util.h",
+      "sha256": "7224863539a9c70f426a547bf194202841b9282efbe19cf388c24ebc6b815358"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/basic/percent-util.c",
+      "sha256": "7e9bf5c9bb96939308c76dad0e3ff508eba7a92aac7e2f9c210e0521159b9e3b"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/basic/process-util.c",
+      "sha256": "26eb1c5240795b368b69fe89cbe0c9118680ab10181098cd4d835586a9b4c1ea"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/basic/rlimit-util.c",
+      "sha256": "1adce3bdc0d77d54237b7115b5688c9cd38bf0e691311680e3ea044ccebcd251"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/basic/signal-util.c",
+      "sha256": "e8318a4b7bedcaf31af688508db2c38c7a6b8a53fc1b37643a068b21642dd178"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/basic/socket-util.c",
+      "sha256": "d40ad8285ea0570857b3290a7b0dc7bb9debffe787df0d232293d0c3f3292a38"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/basic/socket-util.h",
+      "sha256": "0d5ac5d6e71707ac73b175173d51b9ebeab6c8b4fd0b502226e84a373deb9d3c"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/basic/string-util.c",
+      "sha256": "d6c5e7b276bb7ac966e64530cd30277650b848c08aa09d3ce4ac7f1f1c76cfdd"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/basic/string-util.h",
+      "sha256": "65c891968f7b58f3a2914e471f76f2d4602c3e3a004b97d2c9004850f5be8b6c"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/basic/strv.c",
+      "sha256": "ef9e2c4258bbedafc661bc4674ba1554097a5eb4bd94f4599385662d68ad9168"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/basic/syslog-util.c",
+      "sha256": "476bf02f877078eb00e4b4b5fced4e4f1170d4dea35032d5aa15b5efb0da2e23"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/basic/time-util.c",
+      "sha256": "1954298236e538637f135cf5a9cb38974154a3ff360f07a5fc4a118d8471c2b2"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/basic/unit-def.c",
+      "sha256": "889b0f228ed404f83725e8403b8b0914b0c14592b16b8ba35fb004053cf9c9e7"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/basic/utf8.c",
+      "sha256": "d78bec77a0d03edf66a5e22975d5e42b879b95fded3b9344b41a93cb160a88d6"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/basic/utf8.h",
+      "sha256": "084df7d9868173c2d3fa5780de68c9c915bcbd67e4697c4fa855e587fdafd7dd"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/core/cgroup.c",
+      "sha256": "33c7a665d62401de947c49609079d8b6f03cf0bad5c3e361ef56132341e7796f"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/core/crash-handler.c",
+      "sha256": "b5bea79fad555fd57198cf24fb39a830199799a254802ce78c3792df6dc1a883"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/core/emergency-action.c",
+      "sha256": "36949a0273ca1f4c33931f9445b94c566fd228a4b264b39e43c25554e70b9b9d"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/core/execute.c",
+      "sha256": "58a13691e366255cf4a203984db5662e92ac0ff1df15c5f29ca4f21a07cd6a68"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/core/kill.c",
+      "sha256": "1db97e33f98e21dd51179bdc9e261653e8d59dc75c1e73b0898d25a2dcaf067f"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/core/load-fragment-gperf.gperf.in",
+      "sha256": "bb8835ede6dc89ed13374693936d11aacd6bcacdbad22b0fb6f5443b09e0c97a"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/core/load-fragment.c",
+      "sha256": "0dacb3186dcc44db9f817c0e8425bd1f876ef2d7e4800b1fd037815ad7918b48"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/core/main.c",
+      "sha256": "664381bb90fcbae37e2d66a27ef7eaca628e10effd541979b5e10708e3a4842d"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/core/namespace.c",
+      "sha256": "533b9b9ae8b15c54f4335b0592627d23d66fda753953daa9cda56cbd786b942d"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/core/namespace.h",
+      "sha256": "482895ae22ca743eb651314d446eb114a5e54c5441183a7b14e5d144ff538181"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/core/service.c",
+      "sha256": "9037cd5e76373aa9a831f74db3def65644685bb61e72a8ac32fcbb33ecdb4d8a"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/core/show-status.c",
+      "sha256": "7a53dbe36b862ba1e5a80a1d5887c81e696cfe0266918baa517f515d36b9ce9a"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/core/socket.c",
+      "sha256": "1ac4246877d8c624efb5a19c470402414a3dc1d560729819f2265f7b6bcd0091"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/core/unit-printf.c",
+      "sha256": "3b5600efc90d6caee0daad04b9fa50410798b7358e536c4dc1e816bef4135889"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/core/unit.c",
+      "sha256": "7e15ff75431487cddddd8f9c17bb32d0969b4d946a7d1a16f00022d9c8bd4ec0"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/coredump/coredump-config.c",
+      "sha256": "cb0b1d2705e82b1c1ba303caccf6d0b2185096f35bf01af7b9dbfa437c63bf3f"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/coredump/coredump-gperf.gperf",
+      "sha256": "4a9b0fcbaf6df6ed018c41e2abce4f902ad4ab9eede77604836a4bedc56c6564"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/fundamental/string-util-fundamental.h",
+      "sha256": "21fa656ab171abe3bd5bb1b275fb530b53dade8251393562d0f0675a9e359f81"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/home/home-util.c",
+      "sha256": "fbd198728395aa9d06ca600c51daa64c0aeeb53c687a6f49d3517d20e8870144"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/home/homed-conf.c",
+      "sha256": "b276687f1b08d3f0713017aa958b82686f115a29aea159a6f59e56ff98db9c86"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/home/homed-gperf.gperf",
+      "sha256": "f5af4a5a9a547d425d499fab8a8e6c8ec2e06219f923832422c69c46c07e6e57"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/journal-remote/journal-compression-util.c",
+      "sha256": "de8d6b935d835d5089cc9af564a40ff32d74e1dce6e58dc294b89f1d7072dd24"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/journal-remote/journal-header-util.c",
+      "sha256": "a0683946bac2dbb101b9988df1e98d0876c1bc3d5a7bf94535d0ad21982f18f8"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/journal-remote/journal-remote-main.c",
+      "sha256": "a70a29e2efe4ea08b0bb0fccf2dafe53d1b59cde58dd51818826da8f55124184"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/journal-remote/journal-upload.c",
+      "sha256": "2cdd23cb7e8c2ef456e2c16b5688749406175730b87a7c4bc55afb81f156d215"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/journal/journald-config.c",
+      "sha256": "99f3e972cc639985ff60f637a505938a65b164e9510fdcc30b15d9634bf81a9d"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/journal/journald-gperf.gperf",
+      "sha256": "1ef04d63f19dacdd25055840fd76f4cf976a152819378c10b799ee97e133cf27"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/libsystemd/sd-id128/id128-util.c",
+      "sha256": "de7e86034d0c1935a8c583501f82f7989e419d5f5cc6ecf9636d89847179551a"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/libsystemd/sd-network/network-util.c",
+      "sha256": "70038e1cbcd5786e6a27826e946548cb9ffaa4ae9a2da1a821ba6f223cb93097"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/login/logind-action.c",
+      "sha256": "7c2ef61a26351e8489c5184d021cf2a592b2c5b60b815dfce938dcc77da0f435"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/login/logind-core.c",
+      "sha256": "36cc5d047b7041f23c8ee94820c49369781641441793899b81eaecb9e70da949"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/login/logind-gperf.gperf",
+      "sha256": "b35901131e52fd2f90b0156995ba713d558da6716246e09b6cd8cc7386c73633"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/login/logind-user.c",
+      "sha256": "e1440a83072dcf651d3390d998f8d7b4e816d5b936f2766a2752dd1299a662c0"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/network/netdev/bareudp.c",
+      "sha256": "26f1f5d4fbe2588f50a621c137c28f8bf9e7a4e67d1ae6efae29b272e4e8855e"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/network/netdev/batadv.c",
+      "sha256": "23b134670a5c374feb09c83e02afc2db43428fff88a4249c0357bc44bfbfd0a3"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/network/netdev/bond.c",
+      "sha256": "8c416847716c42572928ba2f6fac343f8367e37d71a2abb6e727d4422b0faab7"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/network/netdev/bridge.c",
+      "sha256": "6784d72ba0cf2bb7d3df4229e488246dfc127c0d222bed3b5250a14bf26aa254"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/network/netdev/fou-tunnel.c",
+      "sha256": "4426b379c586a52ec4c7b5dca67ab4dcfd2bdfb14ca2c8a3fc7d2f2d4d66b5d1"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/network/netdev/geneve.c",
+      "sha256": "ab7d29492bc4bd04302ac4e86107dd32122c8a1951559d7ce1df8bbcae1a9421"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/network/netdev/hsr.c",
+      "sha256": "cb2fd6a4d5c4a6bc23c62c3886432afb5ff2e087bcc78299b84589ee41a59d39"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/network/netdev/ipoib.c",
+      "sha256": "bf0c76112ab29938907c29f7e7f8db9b8a17e525f66fc5079a56190c1041e7fe"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/network/netdev/ipvlan.c",
+      "sha256": "62416f55d19d5125ec19b5728df9986e973cc1523849c668ada916034e7b114d"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/network/netdev/l2tp-tunnel.c",
+      "sha256": "8f153e285e8177158ced47762fc67321eca681df3f61c0bdc0857b2f35f9af6a"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/network/netdev/macsec.c",
+      "sha256": "8025f856990a950862674aadf22649cae91522c044ce44cf7990afc16dd34102"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/network/netdev/macvlan.c",
+      "sha256": "b8499f3b1d660364dd3d68141443dc4906cdc44504b6697fe3b988cfe1f498e7"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/network/netdev/netdev-gperf.gperf",
+      "sha256": "9d4d22ad7e337f79f7e4fa95ba0684a2ecd4dd06c0903101fc453c18334ac571"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/network/netdev/netdev-util.c",
+      "sha256": "2397dc04d0119ba4e6bbb682c9c7c802216f9aefa6ebd837408cbf8a0bab3c06"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/network/netdev/netdev.c",
+      "sha256": "ee5504fd82704e4a4e4275c601f9b089d887fe811e4821a76a6a12bc246e747d"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/network/netdev/tunnel.c",
+      "sha256": "60a7d5f183c8554418d250e840ab045edf2876a97f4fe93b6f7a880c60845d64"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/network/netdev/vlan.c",
+      "sha256": "9aeba24d4eafa203297853d7d698182cf5c5279de7363f0b8535e8270ca36814"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/network/netdev/vrf.c",
+      "sha256": "048fba9320349888298a7f51669b109a545f43ce4cb1386258d3f271206699d2"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/network/netdev/vxlan.c",
+      "sha256": "39c940ea6d51887c4184daf14ad531522048de7b8855b0fe56b47a4dc30d1aff"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/network/netdev/wireguard.c",
+      "sha256": "86e91b373d729343e08ee5a51f017356794be60fd85ea29d90b2a46a3f4bb81b"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/network/netdev/wlan.c",
+      "sha256": "85bccc2342cc55f386b986bea13009d8dc315205caf692770b3d53d0759b7375"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/network/networkd-address-generation.c",
+      "sha256": "5e56f8a725d160684719e0bf8724724da541c342a84fa5497ab84e31d0e1e79c"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/network/networkd-address-label.c",
+      "sha256": "85265df90a0280cfc1ceae201f5f5d877c065637999c936be4297d09e58551f9"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/network/networkd-address.c",
+      "sha256": "48c37677c3f6c2d6de7cfaead61f02f719d74bc7b3f35c98e0548599fe9a79a7"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/network/networkd-bridge-fdb.c",
+      "sha256": "834999cf86188b97435724c6521e5f2b74b8c8605912b79ee53e0a28326beb88"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/network/networkd-bridge-mdb.c",
+      "sha256": "910431d820c5f9fc13a8940688d64f7d04f95a0788b21e953b27e85facb861b2"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/network/networkd-bridge-vlan.c",
+      "sha256": "a31e22d22f9d38e16d40f90ac843ec2524f50770c5a70d97e909a71e27c5a17b"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/network/networkd-can.c",
+      "sha256": "ba0d93dc61b95859f83b5ec3c4bef2d37ce9886324759fde86ab2a1379e32215"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/network/networkd-dhcp-common.c",
+      "sha256": "bf45d82ac105a438209fa9448386544d32c4a7bdf8e4911aaf5c21819639ec09"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/network/networkd-dhcp-prefix-delegation.c",
+      "sha256": "89def5a737f00529bdf76ef859e7477c9d4171d42e4edde9673f36feb68d5e62"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/network/networkd-dhcp-server-static-lease.c",
+      "sha256": "e1995d42eeca9c8725c5bb629cd48763b519f35651144b269c951dbefb7a2480"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/network/networkd-dhcp-server.c",
+      "sha256": "f45d290a8b4a9c51f10c138ad900671bcb2a8d808f743ce840f5b295317e5e59"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/network/networkd-dhcp4.c",
+      "sha256": "7a91618582508520bffa8cd97cdd40ed948dbc9f52915de984fa2e3e3a832edc"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/network/networkd-dhcp6.c",
+      "sha256": "cceb01f1ed53df1f749bdd09c3d9b48cc10b843bb73dfef394e0f4a481e256c4"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/network/networkd-dns.c",
+      "sha256": "179480c07b8c650d9615736ebc591055dd31950a2e29f4cb416ebef31668070c"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/network/networkd-gperf.gperf",
+      "sha256": "0eef68a47020aeef0531668f2fb926c7313f938312ab531fd7b2ba94619f619e"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/network/networkd-ipv4ll.c",
+      "sha256": "c9c80f2d56042322f3fe86636e1b6c4a12e19a9651a8f33ee8d6be3f4837ef0d"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/network/networkd-ipv6-proxy-ndp.c",
+      "sha256": "93aaeac7c5f5802749a122337dc81dce45bfeb8eed5af2f7d6cbacfe6a599805"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/network/networkd-ipv6ll.c",
+      "sha256": "03a2e013a70619996fafe1d17ca6b23b6c91a404fe5063f8f26d53362f75f834"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/network/networkd-lldp-rx.c",
+      "sha256": "3f68dff1f3b8a98fbe549401200e73a66914025f75773d5c785debae35cb7813"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/network/networkd-lldp-tx.c",
+      "sha256": "93f71e51acf3b8d68455e6c1b42048073a76c45505aa220ec5b7ac8147fc887c"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/network/networkd-ndisc.c",
+      "sha256": "8f65bd7ef15e97217f5673a4bb9676d5336512f9fc85efa319692a900e4efa08"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/network/networkd-neighbor.c",
+      "sha256": "bcb7fc7830049840c1086a96201978aae74a78ce45da67d467eed85cd66b8b7f"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/network/networkd-network-gperf.gperf",
+      "sha256": "a389a547698286ebd1f75f227940f8977ca0f81c9b88a246368e114f3fbbe8a7"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/network/networkd-network.c",
+      "sha256": "19bc6bd1467ada0376b6198aaefeecb612064ddcd3332b935b9e00b17f9ff513"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/network/networkd-nexthop.c",
+      "sha256": "1e60f02438e03b814f7fbafdc226ab4005225bc7dfbc2d5f4f7b658edbc0b522"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/network/networkd-ntp.c",
+      "sha256": "c04ef53aba088830f63517ebd028b19cb54c33a9bc7bc942beef6b06ac50aee4"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/network/networkd-radv.c",
+      "sha256": "10b87aa9f9026eb489ba838b7c0b290cd5f2669209bc0e0bbdf35a2103246850"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/network/networkd-route-metric.c",
+      "sha256": "533004316bae5f211a64dc4e21de0f56da2984993542e37bf3cd8eec613c1cc7"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/network/networkd-route-util.c",
+      "sha256": "ee652861938eb585df1c73a0cb9a68eb606d760e47eb47376c42166baea9ee3b"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/network/networkd-route.c",
+      "sha256": "e836a797e5bc5ddb7ae819cd348c84d45079dd18a9f0158ad983535b3910bd5e"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/network/networkd-routing-policy-rule.c",
+      "sha256": "a5f954088de25313d6644ed2d51ed436f9ff3fb0db60ef95465f676b1ff791ed"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/network/networkd-sysctl.c",
+      "sha256": "cf9b0d4c1a8ae3fef9183b4c626738db6571c0d704ec5ef14ffd3091fceda50d"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/network/networkd-util.c",
+      "sha256": "9b84e1c914cf81afe050fc038c0138112d63af820f69270c47323bc4e301e336"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/network/tc/cake.c",
+      "sha256": "da2924d9c19e28f88308393f68c265f1567729c3ed7089227f150f1dca65c4b5"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/network/tc/codel.c",
+      "sha256": "df92858e359a536d8b7389bbe43165b568a41ee9159cc79a2ddc4f6c88021b0f"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/network/tc/drr.c",
+      "sha256": "90d863e02135a0322b96f113fb51abdac010f832d384837b7cc4525c7aada107"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/network/tc/ets.c",
+      "sha256": "8586c999c5db71447add975f54397543d7f883f9c19ed94010000e39cbc123a4"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/network/tc/fifo.c",
+      "sha256": "291b7df72e59d5c37b492e7b3a836ad2145e7b7f25537e4c8c8a3ce15dd993e6"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/network/tc/fq-codel.c",
+      "sha256": "f2ab25ba7c27f99bdf666cc8cbc63d0024906e34dc8e0c66bb32802ca1612d09"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/network/tc/fq-pie.c",
+      "sha256": "12456aa68c47e8013359a9461e8ac50634dc1f06e0eaa754942d5f4b7a4c05f2"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/network/tc/fq.c",
+      "sha256": "0681f5731278032c112be0f821a48f64d081b6d053b02141db2256debcbc27e1"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/network/tc/gred.c",
+      "sha256": "b47dfa1f0c09d2044e12325b8d04e17e217bc02dd44ef7d2bbd6ee82fc4b4bf4"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/network/tc/hhf.c",
+      "sha256": "eb91503c0b270616f25a68ba4a9a8c416b5e9b1008a30a931adfda031ae9732b"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/network/tc/htb.c",
+      "sha256": "75143c622328734e177bcb50ddefc0cd84d9c546597a653fb007f0efc968de97"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/network/tc/netem.c",
+      "sha256": "7d49b756727fd3777374377bad2e3257a68e2d0f917197adc0ba1a5f6509373b"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/network/tc/pie.c",
+      "sha256": "f294ff0dfc715243bb149f45565bde1ee186c4320b96603bb0bf68d06d692390"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/network/tc/qdisc.c",
+      "sha256": "dfdc1e885b51c8973845dddc56840d32125048d46b067905592ac5d81eec9ef5"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/network/tc/qfq.c",
+      "sha256": "463a6410a213954fa1e13ef61e385e68a5c950b801278575570acac019e35547"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/network/tc/sfb.c",
+      "sha256": "0726dca62b49eceacb976fc840077af85a0db0eae49ebfbda98750654af6aa80"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/network/tc/sfq.c",
+      "sha256": "6a192dc9fa749747271c63aa0bc876d68b09caa7ce9a7b4a58578b2b5f42c890"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/network/tc/tbf.c",
+      "sha256": "e1e0adffa9c303d0ecce9577fde7bb8e238d0bc6cbf06a2b2ac6f3e5ccbe21c3"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/network/tc/tc-util.c",
+      "sha256": "f806c33f2176a2d45d22137a6c043ac63f7050fb2d6feefe72f0a82aab19d659"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/network/tc/tclass.c",
+      "sha256": "58dda40539c7e14f2b0468feacc5f2aede097fdceb3c8533bdfe1fc3c613b4a9"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/network/tc/teql.c",
+      "sha256": "92bac42ae170e10dae297e19bb6beae0861c608ba45e4461c30ae9903d2046ee"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/nspawn/nspawn-expose-ports.c",
+      "sha256": "40f4b34ae6296d54b2e0e044b98f111d18dc976dab264c3a5a9c2836fc4921bc"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/nspawn/nspawn-gperf.gperf",
+      "sha256": "2d9370c52fb1641067dde07dcd52abebd7032411cef66d7616a2322089c844c2"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/nspawn/nspawn-mount.c",
+      "sha256": "1cfb769365fbe5e6a7d356812471e29feb3b55c61c6d1c0f74fa5911087cce99"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/nspawn/nspawn-network.c",
+      "sha256": "2cceaa0b9eb2b880e9c270e04a40a133bb6bb2d2e03a4f41c5582ff33b12d5ae"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/nspawn/nspawn-settings.c",
+      "sha256": "a8a75c9ca89bf98f5da192c9fbb8464fe337801964de5c1ba7e71a020bf10828"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/oom/oomd-conf.c",
+      "sha256": "622b66386d5f326e853acb78508382a745beeb2bdca30b18efdd1eae0e6c88dc"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/pstore/pstore.c",
+      "sha256": "7ca4eda7ac3957032ac4ecba66d503b894248ef3457bb5bc8dca928db6c020de"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/resolve/resolved-conf.c",
+      "sha256": "b3bcff5130ee0cb596f340fa481e20891cfbfd4648b5a92c1b541624f2af7d86"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/resolve/resolved-dns-delegate-gperf.gperf",
+      "sha256": "296f11161b350e4bb074b963944a750377e67153f9f3e98ce7f6c387e53a8bea"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/resolve/resolved-dns-delegate.c",
+      "sha256": "dd0a9aef286c4ccf241ff62f16d483ee26e71005f4c9b40e853d500d8be636ee"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/resolve/resolved-dns-server.c",
+      "sha256": "59b52fd3076acb4d6ed2193c9ab8d1f6c8389d484259087d9218e0fdeea6a882"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/resolve/resolved-dns-stub.c",
+      "sha256": "1a07439bbdd56ffe814d77188fb9fe7c79426592e2dda2f4088bcbfaae7e650d"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/resolve/resolved-dnssd-gperf.gperf",
+      "sha256": "2e783b5afd74fa763260a0eefb27a8e5acd02e5b7f3a55820eb1e3f1a1da012a"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/resolve/resolved-dnssd.c",
+      "sha256": "166f3dd0da38a3eb27302be59ffab7c26489912a4d7770a6919bd451cd6919c1"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/resolve/resolved-gperf.gperf",
+      "sha256": "225a4a9017b8a64a8281aae084f5703d0c39f771dd4bb1e59434cc18731fe801"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/shared/bond-util.c",
+      "sha256": "ce211050eb3098090e455b1f03bd0097c161939f58b091040c057f57b9e6c921"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/shared/calendarspec.c",
+      "sha256": "b7135210e35515d3dfd8eb8efb27ba618019fff3c629bf70af30e42cf824358c"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/shared/calendarspec.h",
+      "sha256": "0d696207dcc035931f1f5e889059a5dee13eafe736fc200f6e469ad1b542ff7c"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/shared/cgroup-setup.c",
+      "sha256": "30100a9e0bdc6bbebedc19ab8bc03f936cc3092aeee559282b8351188ca11b0a"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/shared/conf-parser.c",
+      "sha256": "08164bf2eeab968a38eb4160759235d5a3229b7abaf0a7d14627233a8799db0e"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/shared/coredump-util.c",
+      "sha256": "5ed376b6c4e0c7d59a94e92d0a50b8facf6883e76b3fb52c380e7fb2a0aedcde"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/shared/cpu-set-util.c",
+      "sha256": "2c86cbce8a797deac0a91c993663fdfaf75ae15170c5866544a55fc0b58241fb"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/shared/dns-domain.c",
+      "sha256": "9cc91d739a7752e6b89006e442e300fb767b1c65034888a041f7638f67d331aa"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/shared/dns-domain.h",
+      "sha256": "197c0642b2159096267a3972f9fce1ad878ea1960acf0893f7d57ec948c5c81b"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/shared/ethtool-util.c",
+      "sha256": "d4b056e601e450b32be87be7c1f44a8f5ebb77b8bd889e75ded307d3c018eaa6"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/shared/firewall-util.c",
+      "sha256": "7c601073eb2a08d9f13a54de1befecac1e807f4a7362baec7f69d230f04dd1c5"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/shared/image-policy.c",
+      "sha256": "61680ee4c23854a8aa0d6dcdd10dc6b70605831321dd0c5d7346910c4a6aa99e"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/shared/in-addr-prefix-util.c",
+      "sha256": "8bc688796a6af66c0a806c7aec99b890fda719137b463cac706d6fb24840a4b2"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/shared/ioprio-util.c",
+      "sha256": "b595c2e439b3a905ac9fc23e5ea9541379af94222a54f142aff17e98a5e99705"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/shared/ioprio-util.h",
+      "sha256": "0d343de04245b92629c72d9de8c5723e459b70a0c063ef2d105a24a689710db2"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/shared/ip-protocol-list.c",
+      "sha256": "23b26db276e27ea978a467d1acfa9248d92d33ef025defa3dc81686c10414754"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/shared/ip-protocol-list.h",
+      "sha256": "73e8c93f1d68933b06c806ecad18563f5876cfcad6f21769bc3d6fde3a2d7841"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/shared/ipvlan-util.c",
+      "sha256": "71404866de471ba7d74440a8859729d03e5d13cf734d7d7d8bc2b7d9a945aeed"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/shared/macvlan-util.c",
+      "sha256": "4550b84fbe9570fcd4c8854ee8a09391d5eee69c6e64ed7b583f6882af34513e"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/shared/net-condition.c",
+      "sha256": "4e3f56b9d5a324b59899b8d9025d82d16cd75275f3fb4b7a128913e4c68a5ba7"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/shared/netif-sriov.c",
+      "sha256": "934a1e344d70760742608595971332ed75b10fc10673b7c8dd8af20974a6b6ee"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/shared/numa-util.c",
+      "sha256": "f53ed7e2f850d3bf1236cc5ee5cae5f9b7e7d49496f0bfd464df719de060c884"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/shared/open-file.c",
+      "sha256": "07bbff99afba79da95ee4681c2c0b966499546d6817ab33766ac30e00e380a29"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/shared/parse-helpers.c",
+      "sha256": "a5faccf0f7e3ffe156db7dfe493624a113071ee063b9afb089c2f746814b0fea"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/shared/resolve-util.c",
+      "sha256": "6280c558ebfb7f7f70f1b5f62d7f23932078e366e9dc72b94a2a0ce05572f732"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/shared/securebits-util.c",
+      "sha256": "a8e242c8945642373f1d55b52edeeb53c7dc162496bbc5f4305c14b6accc3c2e"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/shared/sleep-config.c",
+      "sha256": "3e6c50e794e7f08c1b7254fb2ce7775a702d0508ccef21bb1e2b1100fca60d6e"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/shared/socket-label.c",
+      "sha256": "fbc80df467018dbcf638795b01336fe28ad863296477fa290c7e43becf13a301"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/shared/socket-netlink.c",
+      "sha256": "804a4abac1cbc831bbdd4f20da55da442ff53828ddc847746254cae7ef924c5d"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/shared/specifier.c",
+      "sha256": "9df27c7891b4c313a476b23087130d76e59fdbc151a8f0078f71f8ee0ce9a41d"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/shared/user-record.c",
+      "sha256": "acc61ee7ecd15f37365fbc610d43939e53c2990c6b448c17da4f737bc0c17cc4"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/shared/vlan-util.c",
+      "sha256": "3f0a1a13228d959fc086bb7615186d507eb871ab3f7cb713db0a8dbabf7b8aad"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/shared/vlan-util.h",
+      "sha256": "cc4f0080967d5dee49044ad471c82349d56a3c0f00ee80092271645914973025"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/shared/volatile-util.c",
+      "sha256": "0010593e7c2b4c78d3174eb199c2bc7819d256cacc010a640c602eed5bf4a317"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/shared/wifi-util.c",
+      "sha256": "0e5557f9ff050feec119f53cfbc297290dd7cbdfeccd4a4c70f852beeb87e06c"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/timesync/timesyncd-conf.c",
+      "sha256": "655a8c2e2ed67f5a9638346bd200fbba949a00de63a0c747855fe13fe93231cc"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/timesync/timesyncd-gperf.gperf",
+      "sha256": "395a09c2ccfe0e91ce8bd87667221469d8a962b8aaf241e612020c7ff8b2e24e"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/udev/net/link-config-gperf.gperf",
+      "sha256": "9a2064d91a390267d1fad10e8ac0a2e37a1ce2acd31231f8c8fb41966b42ec1f"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/systemd/systemd/v259.12/src/udev/net/link-config.c",
+      "sha256": "e7007e4a4e6f2daf9c8bdb46269a6ea5b97f28beb607292bfffa0c4c8db44462"
+    }
+  ],
+  "coverage": {
+    "automount": {
+      "properties": 133,
+      "untyped": 0,
+      "undescribed": 3,
+      "open": 4
+    },
+    "coredump": {
+      "properties": 9,
+      "untyped": 0,
+      "undescribed": 1,
+      "open": 2
+    },
+    "dns-delegate": {
+      "properties": 4,
+      "untyped": 0,
+      "undescribed": 1,
+      "open": 2
+    },
+    "dnssd": {
+      "properties": 9,
+      "untyped": 0,
+      "undescribed": 1,
+      "open": 2
+    },
+    "homed": {
+      "properties": 3,
+      "untyped": 0,
+      "undescribed": 1,
+      "open": 2
+    },
+    "journal-remote": {
+      "properties": 11,
+      "untyped": 0,
+      "undescribed": 1,
+      "open": 2
+    },
+    "journal-upload": {
+      "properties": 9,
+      "untyped": 0,
+      "undescribed": 1,
+      "open": 2
+    },
+    "journald": {
+      "properties": 34,
+      "untyped": 0,
+      "undescribed": 1,
+      "open": 2
+    },
+    "link": {
+      "properties": 109,
+      "untyped": 0,
+      "undescribed": 4,
+      "open": 5
+    },
+    "logind": {
+      "properties": 38,
+      "untyped": 0,
+      "undescribed": 1,
+      "open": 2
+    },
+    "mount": {
+      "properties": 380,
+      "untyped": 0,
+      "undescribed": 3,
+      "open": 4
+    },
+    "netdev": {
+      "properties": 277,
+      "untyped": 0,
+      "undescribed": 37,
+      "open": 33
+    },
+    "network": {
+      "properties": 659,
+      "untyped": 0,
+      "undescribed": 56,
+      "open": 54
+    },
+    "networkd": {
+      "properties": 30,
+      "untyped": 0,
+      "undescribed": 7,
+      "open": 8
+    },
+    "nspawn": {
+      "properties": 66,
+      "untyped": 0,
+      "undescribed": 3,
+      "open": 4
+    },
+    "oomd": {
+      "properties": 4,
+      "untyped": 0,
+      "undescribed": 1,
+      "open": 2
+    },
+    "path": {
+      "properties": 139,
+      "untyped": 0,
+      "undescribed": 3,
+      "open": 4
+    },
+    "pstore": {
+      "properties": 3,
+      "untyped": 0,
+      "undescribed": 1,
+      "open": 2
+    },
+    "resolved": {
+      "properties": 16,
+      "untyped": 0,
+      "undescribed": 1,
+      "open": 2
+    },
+    "scope": {
+      "properties": 203,
+      "untyped": 0,
+      "undescribed": 4,
+      "open": 3
+    },
+    "service": {
+      "properties": 420,
+      "untyped": 0,
+      "undescribed": 4,
+      "open": 4
+    },
+    "sleep": {
+      "properties": 15,
+      "untyped": 0,
+      "undescribed": 1,
+      "open": 2
+    },
+    "slice": {
+      "properties": 201,
+      "untyped": 0,
+      "undescribed": 3,
+      "open": 4
+    },
+    "socket": {
+      "properties": 437,
+      "untyped": 0,
+      "undescribed": 3,
+      "open": 4
+    },
+    "swap": {
+      "properties": 374,
+      "untyped": 0,
+      "undescribed": 3,
+      "open": 4
+    },
+    "system": {
+      "properties": 75,
+      "untyped": 0,
+      "undescribed": 1,
+      "open": 2
+    },
+    "timer": {
+      "properties": 146,
+      "untyped": 0,
+      "undescribed": 3,
+      "open": 4
+    },
+    "timesyncd": {
+      "properties": 9,
+      "untyped": 0,
+      "undescribed": 1,
+      "open": 2
+    }
+  },
+  "files": [
+    "automount.format.examples.json",
+    "automount.format.json",
+    "automount.lean.schema.json",
+    "automount.schema.json",
+    "coredump.lean.schema.json",
+    "coredump.schema.json",
+    "dns-delegate.lean.schema.json",
+    "dns-delegate.schema.json",
+    "dnssd.lean.schema.json",
+    "dnssd.schema.json",
+    "homed.lean.schema.json",
+    "homed.schema.json",
+    "journal-remote.lean.schema.json",
+    "journal-remote.schema.json",
+    "journal-upload.lean.schema.json",
+    "journal-upload.schema.json",
+    "journald.lean.schema.json",
+    "journald.schema.json",
+    "link.lean.schema.json",
+    "link.schema.json",
+    "logind.lean.schema.json",
+    "logind.schema.json",
+    "mount.format.examples.json",
+    "mount.format.json",
+    "mount.lean.schema.json",
+    "mount.schema.json",
+    "netdev.lean.schema.json",
+    "netdev.schema.json",
+    "network.lean.schema.json",
+    "network.schema.json",
+    "networkd.lean.schema.json",
+    "networkd.schema.json",
+    "nspawn.lean.schema.json",
+    "nspawn.schema.json",
+    "oomd.lean.schema.json",
+    "oomd.schema.json",
+    "path.format.examples.json",
+    "path.format.json",
+    "path.lean.schema.json",
+    "path.schema.json",
+    "pstore.lean.schema.json",
+    "pstore.schema.json",
+    "resolved.lean.schema.json",
+    "resolved.schema.json",
+    "scope.format.examples.json",
+    "scope.format.json",
+    "scope.lean.schema.json",
+    "scope.schema.json",
+    "service.format.examples.json",
+    "service.format.json",
+    "service.lean.schema.json",
+    "service.schema.json",
+    "sleep.lean.schema.json",
+    "sleep.schema.json",
+    "slice.format.examples.json",
+    "slice.format.json",
+    "slice.lean.schema.json",
+    "slice.schema.json",
+    "socket.format.examples.json",
+    "socket.format.json",
+    "socket.lean.schema.json",
+    "socket.schema.json",
+    "swap.format.examples.json",
+    "swap.format.json",
+    "swap.lean.schema.json",
+    "swap.schema.json",
+    "system.lean.schema.json",
+    "system.schema.json",
+    "timer.format.examples.json",
+    "timer.format.json",
+    "timer.lean.schema.json",
+    "timer.schema.json",
+    "timesyncd.lean.schema.json",
+    "timesyncd.schema.json"
+  ],
+  "prerelease": false,
+  "app": "systemd",
+  "schemas": {
+    "automount": {
+      "format": "ini",
+      "filenames": [
+        "*.automount"
+      ],
+      "view": "{section: {key: value}}"
+    },
+    "coredump": {
+      "format": "ini",
+      "filenames": [
+        "**/systemd/coredump.conf",
+        "**/systemd/coredump.conf.d/*.conf"
+      ],
+      "view": "{section: {key: value}}"
+    },
+    "dns-delegate": {
+      "format": "ini",
+      "filenames": [
+        "*.dns-delegate"
+      ],
+      "view": "{section: {key: value}}"
+    },
+    "dnssd": {
+      "format": "ini",
+      "filenames": [
+        "*.dnssd"
+      ],
+      "view": "{section: {key: value}}"
+    },
+    "homed": {
+      "format": "ini",
+      "filenames": [
+        "**/systemd/homed.conf",
+        "**/systemd/homed.conf.d/*.conf"
+      ],
+      "view": "{section: {key: value}}"
+    },
+    "journal-remote": {
+      "format": "ini",
+      "filenames": [
+        "**/systemd/journal-remote.conf",
+        "**/systemd/journal-remote.conf.d/*.conf"
+      ],
+      "view": "{section: {key: value}}"
+    },
+    "journal-upload": {
+      "format": "ini",
+      "filenames": [
+        "**/systemd/journal-upload.conf",
+        "**/systemd/journal-upload.conf.d/*.conf"
+      ],
+      "view": "{section: {key: value}}"
+    },
+    "journald": {
+      "format": "ini",
+      "filenames": [
+        "**/systemd/journald.conf",
+        "**/systemd/journald.conf.d/*.conf"
+      ],
+      "view": "{section: {key: value}}"
+    },
+    "link": {
+      "format": "ini",
+      "filenames": [
+        "*.link"
+      ],
+      "view": "{section: {key: value}}"
+    },
+    "logind": {
+      "format": "ini",
+      "filenames": [
+        "**/systemd/logind.conf",
+        "**/systemd/logind.conf.d/*.conf"
+      ],
+      "view": "{section: {key: value}}"
+    },
+    "mount": {
+      "format": "ini",
+      "filenames": [
+        "*.mount"
+      ],
+      "view": "{section: {key: value}}"
+    },
+    "netdev": {
+      "format": "ini",
+      "filenames": [
+        "*.netdev"
+      ],
+      "view": "{section: {key: value}}"
+    },
+    "network": {
+      "format": "ini",
+      "filenames": [
+        "*.network"
+      ],
+      "view": "{section: {key: value}}"
+    },
+    "networkd": {
+      "format": "ini",
+      "filenames": [
+        "**/systemd/networkd.conf",
+        "**/systemd/networkd.conf.d/*.conf"
+      ],
+      "view": "{section: {key: value}}"
+    },
+    "nspawn": {
+      "format": "ini",
+      "filenames": [
+        "*.nspawn"
+      ],
+      "view": "{section: {key: value}}"
+    },
+    "oomd": {
+      "format": "ini",
+      "filenames": [
+        "**/systemd/oomd.conf",
+        "**/systemd/oomd.conf.d/*.conf"
+      ],
+      "view": "{section: {key: value}}"
+    },
+    "path": {
+      "format": "ini",
+      "filenames": [
+        "*.path"
+      ],
+      "view": "{section: {key: value}}"
+    },
+    "pstore": {
+      "format": "ini",
+      "filenames": [
+        "**/systemd/pstore.conf",
+        "**/systemd/pstore.conf.d/*.conf"
+      ],
+      "view": "{section: {key: value}}"
+    },
+    "resolved": {
+      "format": "ini",
+      "filenames": [
+        "**/systemd/resolved.conf",
+        "**/systemd/resolved.conf.d/*.conf"
+      ],
+      "view": "{section: {key: value}}"
+    },
+    "scope": {
+      "format": "ini",
+      "filenames": [
+        "*.scope"
+      ],
+      "view": "{section: {key: value}}"
+    },
+    "service": {
+      "format": "ini",
+      "filenames": [
+        "*.service"
+      ],
+      "view": "{section: {key: value}}"
+    },
+    "sleep": {
+      "format": "ini",
+      "filenames": [
+        "**/systemd/sleep.conf",
+        "**/systemd/sleep.conf.d/*.conf"
+      ],
+      "view": "{section: {key: value}}"
+    },
+    "slice": {
+      "format": "ini",
+      "filenames": [
+        "*.slice"
+      ],
+      "view": "{section: {key: value}}"
+    },
+    "socket": {
+      "format": "ini",
+      "filenames": [
+        "*.socket"
+      ],
+      "view": "{section: {key: value}}"
+    },
+    "swap": {
+      "format": "ini",
+      "filenames": [
+        "*.swap"
+      ],
+      "view": "{section: {key: value}}"
+    },
+    "system": {
+      "format": "ini",
+      "filenames": [
+        "**/systemd/system.conf",
+        "**/systemd/system.conf.d/*.conf"
+      ],
+      "view": "{section: {key: value}}"
+    },
+    "timer": {
+      "format": "ini",
+      "filenames": [
+        "*.timer"
+      ],
+      "view": "{section: {key: value}}"
+    },
+    "timesyncd": {
+      "format": "ini",
+      "filenames": [
+        "**/systemd/timesyncd.conf",
+        "**/systemd/timesyncd.conf.d/*.conf"
+      ],
+      "view": "{section: {key: value}}"
+    }
+  }
+}
