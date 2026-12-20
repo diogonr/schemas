@@ -86,18 +86,37 @@ jobs:
         continue-on-error: true
         with:
           name: oracle-records
-          path: .
-      - name: Require oracle records for generated formats
+          path: ${{ runner.temp }}/oracle-records
+      - name: Import and require oracle records for generated formats
         run: |
           set -euo pipefail
           shopt -s nullglob
+          # The build runs downloaded code. Only import record data for the exact built releases.
+          artifact="$RUNNER_TEMP/oracle-records"
+          import_record() {
+            local record=$1 version=$2 kind=$3 source="$artifact/$1"
+            if [[ -e "$source" || -L "$source" ]]; then
+              [[ ! -L "$artifact" && -f "$source" && ! -L "$source" ]]
+              [[ "$(realpath -e "$source")" == "$(realpath -e "$artifact")/$record" ]]
+              if [[ "$kind" == observed ]]; then
+                jq -e --arg version "$version" 'type == "object" and .version == $version and (.observed | type == "object")' "$source" >/dev/null
+              else
+                jq -e 'type == "object" and all(.[]; type == "object" and has("repeat") and has("decided"))' "$source" >/dev/null
+              fi
+              install -m 0644 "$source" "$record"
+            fi
+            if [[ "$kind" == observed ]]; then test -s "$record"; fi
+          }
           for metadata in dist/openssh/*/metadata.json; do
-            version=$(jq -r '.version' "$metadata")
-            test -s "generate/openssh/observed/$version.json"
+            version=$(jq -er '.version | strings' "$metadata")
+            [[ "$version" =~ ^V_[0-9]+_[0-9]+_P[0-9]+$ && "$version" == "$(basename "$(dirname "$metadata")")" ]]
+            import_record "generate/openssh/observed/$version.json" "$version" observed
           done
           for metadata in dist/systemd/*/metadata.json; do
-            version=$(jq -r '.version' "$metadata")
-            test -s "generate/systemd/repeat/$version.json"
+            version=$(jq -er '.version | strings' "$metadata")
+            [[ "$version" =~ ^v[0-9]+(\.[0-9]+)*(-rc[0-9]+)?$ && "$version" == "$(basename "$(dirname "$metadata")")" ]]
+            import_record "generate/systemd/repeat/$version.json" "$version" observed
+            import_record "generate/systemd/repeat/$version.decided.json" "$version" decided
           done
       - uses: actions/setup-python@v7
         with:
