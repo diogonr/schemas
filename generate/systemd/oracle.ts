@@ -274,10 +274,15 @@ function normal(block: string, name: string, noisy = new Set<string>()): string 
     .sort()
     .join('\n');
 }
-// The properties two units print differently, each unit's own name read as the same.
-function differing([one, two]: [string, string], names: [string, string]): Set<string> {
+// The properties two controls print differently after the same canonicalization used for probe units.
+// Unordered dependencies such as After must not be discarded merely because their words print in a different order.
+export function differing([one, two]: [string, string], names: [string, string]): Set<string> {
   const values = (block: string, name: string) =>
-    new Map(block.split('\n').map(line => line.replaceAll(name, '@').split(/=(.*)/s) as [string, string]));
+    new Map(
+      normal(block, name)
+        .split('\n')
+        .map(line => line.split(/=(.*)/s) as [string, string]),
+    );
   const [a, b] = [values(one, names[0]), values(two, names[1])];
   return new Set([...a.keys(), ...b.keys()].filter(property => a.get(property) !== b.get(property)));
 }
