@@ -1,5 +1,6 @@
 // OpenSSH has no schema for sshd_config and ssh_config. The keywords come from the parser's tables, their types from
 // what its switch does with the argument, and their descriptions from the manual pages.
+import fs from 'node:fs';
 import path from 'node:path';
 import { unwrap } from '../lib/docs.ts';
 import type { Schema } from '../lib/emit.ts';
@@ -131,6 +132,11 @@ async function keywords(root: Node, header: string): Promise<Keywords> {
     if (/alias|obsolete/.test(rowComment(row))) aliases.add(keyword);
   }
   return { found, aliases, spelling, flags };
+}
+
+// All accepted keywords, including aliases, used when reading historical release tables.
+export async function serverKeywords(source: string, header = ''): Promise<string[]> {
+  return [...(await keywords(await parse('c', source), header)).found.keys()];
 }
 
 // `switch (opcode) { … }` in the function that parses a line.
@@ -486,6 +492,10 @@ export async function read(
   const states = multistates(root);
   const documented = manual(page);
   const labels = labelled(handlers);
+  const introductions: Record<string, string> =
+    title === 'sshd_config'
+      ? JSON.parse(fs.readFileSync(path.join(import.meta.dirname, 'openssh/since.json'), 'utf8'))
+      : {};
   const properties: Record<string, Schema> = {};
   const keys: Record<string, Schema> = {};
   const unnamed: string[] = [];
@@ -512,6 +522,7 @@ export async function read(
       // An array of a keyword whose lines do not add up is the values of one line, separated by spaces.
       ...(properties[name].anyOf && ['first-wins', 'last-wins'].includes(repeat) && { join: ' ' }),
       ...value,
+      ...(introductions[lower] && { 'x-since': [introductions[lower]] }),
       ...(documented.has(lower) && { 'x-docs': `${title}(5)#${documented.get(lower)?.name}` }),
     };
   }

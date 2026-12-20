@@ -381,6 +381,9 @@ test('openssh: reads how repeated lines combine, where keywords may stand and wh
   assert.equal(keys.Subsystem['x-value'], undefined);
   assert.equal(keys.AllowUsers['x-value'], undefined);
   assert.equal(keys.PidFile['x-docs'], 'sshd_config(5)#PidFile');
+  assert.deepEqual(keys.AuthenticationMethods['x-since'], ['V_6_2_P1']);
+  assert.deepEqual(keys.ForceCommand['x-since'], ['V_4_4_P1']);
+  assert.equal(keys.AllowUsers['x-since'], undefined);
   assert.deepEqual(Object.keys(keys).sort(), Object.keys(schema.properties).sort());
 });
 
@@ -414,6 +417,7 @@ SSHCONF_STRARRAY(allow_users, num_allow_users, AllowUsers, SSHCFG_ALL, SSHCFG_CO
     repeat: 'first-wins',
     'x-source': 'source',
     'x-value': 'path',
+    'x-since': ['V_2_1_0'],
     'x-docs': 'sshd_config(5)#PidFile',
   });
   assert.deepEqual(keys.AllowUsers, {
