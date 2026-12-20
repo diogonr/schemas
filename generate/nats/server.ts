@@ -1,7 +1,9 @@
 // NATS publishes no schema of nats-server.conf: its keys are read from the parser, the `switch` statements of
 // server/opts.go.
+import { undocumented } from '../../lib/docs.ts';
 import type { Schema } from '../../lib/emit.ts';
 import { cli, defineGenerator } from '../../lib/generator.ts';
+import { fields, types } from '../../lib/go.ts';
 import { anyCase, choice, document, many } from '../../lib/shape.ts';
 import { string as literal, matches, type Node, parse, within } from '../../lib/source.ts';
 import { githubReleases, semverVersioning } from '../../lib/versions.ts';
@@ -269,8 +271,38 @@ const BLOCKS = [
   'parseOCSPPeer',
 ];
 
+// The top-level parser assigns directly to Options fields. Reuse their Go doc comments and flag help text
+// where the same field backs a command-line option, avoiding guesses based only on key spelling.
+function optionDescriptions(roots: Node[]): Map<string, string> {
+  const descriptions = new Map<string, string>();
+  const flags = `(call_expression
+    function: (selector_expression field: (field_identifier) @method (#match? @method "Var$"))
+    arguments: (argument_list . (unary_expression operator: "&" operand: (selector_expression
+      operand: (identifier) @options (#eq? @options "opts") field: (field_identifier) @field))
+      . (_) . (_) . (interpreted_string_literal) @help))`;
+  for (const root of roots) {
+    for (const { field, help } of matches(root, flags)) descriptions.set(field.text, literal(help));
+    const options = types(root).get('Options')?.childForFieldName('type');
+    if (options?.type !== 'struct_type') continue;
+    for (const field of fields(options)) {
+      const inline = field.node.nextSibling;
+      const text =
+        field.doc ||
+        (inline?.type === 'comment' && inline.startPosition.row === field.node.endPosition.row
+          ? inline.text.replace(/^\/\/\s*/, '')
+          : '');
+      if (text) for (const name of field.names) descriptions.set(name, text);
+    }
+  }
+  return descriptions;
+}
+
+const OPTION_ASSIGNMENT = `(assignment_statement left: (expression_list (selector_expression
+  operand: (identifier) @options (#eq? @options "o") field: (field_identifier) @field)))`;
+
 function server(roots: Node[]): Schema {
   const all = functions(roots);
+  const descriptions = optionDescriptions(roots);
   const definitions: Record<string, Schema> = {};
 
   const body = (name: string): Node => {
@@ -280,7 +312,7 @@ function server(roots: Node[]): Schema {
   };
 
   // The object a key switch reads. Unknown keys are refused only where its `default` refuses them.
-  function object(found: KeySwitch): Schema {
+  function object(found: KeySwitch, topLevel = false): Schema {
     const properties: Record<string, Schema> = {};
     const names: string[] = [];
     let fallback: Node[] = [];
@@ -290,7 +322,15 @@ function server(roots: Node[]): Schema {
         continue;
       }
       const [first, ...others] = item.names;
-      const value = properties[first] || infer(item, first);
+      const inferred = properties[first] || infer(item, first);
+      const assigned = topLevel
+        ? [...new Set(within(item.nodes, OPTION_ASSIGNMENT).map(({ field }) => field.text))]
+        : [];
+      const field =
+        assigned.find(name => name.toLowerCase() === first.replaceAll('_', '').toLowerCase()) ??
+        (assigned.length === 1 ? assigned[0] : undefined);
+      const description = field && descriptions.get(field);
+      const value = description && !inferred.description ? { ...inferred, description } : inferred;
       for (const name of item.names) {
         properties[name] = value;
         names.push(name);
@@ -417,7 +457,7 @@ function server(roots: Node[]): Schema {
 
   // Latency is read by lookups, and its subject is required.
   definitions.latency = { ...lookups([body('parseServiceLatency')]), required: ['subject'] };
-  const root = object(keySwitch(body('processConfigFileLine')) as KeySwitch);
+  const root = object(keySwitch(body('processConfigFileLine')) as KeySwitch, true);
   return document({
     title: 'nats-server.conf',
     description: 'The nats-server configuration as a JSON object, blocks as objects, variables resolved.',
@@ -442,7 +482,7 @@ const generator = defineGenerator({
     license: 'LICENSE',
   },
   convert: async ({ options, peer, responses, license }, { release }) => ({
-    schemas: { server: await convert([options, peer, responses]) },
+    schemas: { server: undocumented(await convert([options, peer, responses])) },
     // The licence names the repository and release it belongs to.
     license: `${REPOSITORY} ${release.version}\n\n${license}`,
   }),

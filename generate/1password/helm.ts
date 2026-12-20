@@ -1,6 +1,6 @@
 // What the 1Password Helm chart and operator generators share. A chart that publishes no values.schema.json is
 // described from its values.yaml: the comment above each key, and a type from its default.
-import { type Document, isMap, LineCounter, parse, parseDocument, type Scalar, type YAMLMap } from 'yaml';
+import { type Document, isMap, isScalar, LineCounter, parse, parseDocument, type Scalar, type YAMLMap } from 'yaml';
 import type { Schema } from '../../lib/emit.ts';
 
 export const yaml = (text: string): unknown =>
@@ -31,6 +31,11 @@ export function comments(source: string, document: Document, counter: LineCounte
         const comment = lines[index].match(/^(\s*)#\s?(.*)$/);
         if (!comment || /^(- |[\w-]+:(\s|$))/.test(comment[2])) break;
         if (comment[1].length === col - 1) above.unshift(comment[2]);
+      }
+      if (isScalar(pair.value) && pair.value.range) {
+        const end = counter.linePos(pair.value.range[1]);
+        const inline = end.line === line && lines[line - 1].slice(end.col - 1).match(/^\s+#\s*(.+)$/)?.[1];
+        if (inline) above.push(inline);
       }
       if (above.length) found.set(here.join('\0'), above);
       if (isMap(pair.value)) walk(pair.value, here);

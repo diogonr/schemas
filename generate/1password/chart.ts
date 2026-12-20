@@ -1,4 +1,5 @@
 // The generator of a 1Password Helm chart that publishes no values.schema.json, from its values.yaml at a release tag.
+import { undocumented } from '../../lib/docs.ts';
 import { defineGenerator } from '../../lib/generator.ts';
 import { tagged } from '../../lib/versions.ts';
 import { values } from './helm.ts';
@@ -25,7 +26,8 @@ export const chart = ({ app, repository, directory, prefix, title }: Chart) =>
         () => false,
       );
       if (own) throw new Error(`${repository} ${directory} publishes values.schema.json`);
-      return { schemas: { values: values(source, `${title} Helm chart values`) } };
+      const schema = values(source, `${title} Helm chart values`);
+      return { schemas: { values: app === '1password-scim-bridge' ? undocumented(schema) : schema } };
     },
     expect: { values: {} },
     license: 'LICENSE',

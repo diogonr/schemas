@@ -1,6 +1,7 @@
 // KDE publishes no schema for its rc files. The KConfigXT (.kcfg) files that generate the settings classes declare
 // most groups and keys; the rest are read by hand in C++, and listed below with the file that reads them. Applications
 // write more than that, so unknown ones are allowed. A group `[A][B]` is the object `A.B`.
+import { undocumented } from '../lib/docs.ts';
 import { DIALECT, type Schema } from '../lib/emit.ts';
 import { type Context, cli, defineGenerator } from '../lib/generator.ts';
 import { deprecated, integer } from '../lib/shape.ts';
@@ -69,8 +70,9 @@ const firstText = (entry: Element, name: string) =>
 // The label and the longer explanation of an entry.
 function describeEntry(entry: Element): string {
   const label = firstText(entry, 'label');
-  const help = firstText(entry, 'whatsthis') || firstText(entry, 'tooltip');
-  return [...new Set([label, help].filter(Boolean))].join('\n');
+  const help = firstText(entry, 'whatsthis');
+  const tooltip = firstText(entry, 'tooltip');
+  return [...new Set([label, help, tooltip].filter(Boolean))].join('\n');
 }
 
 type Choice = Record<string, string>;
@@ -402,7 +404,10 @@ const generator = defineGenerator({
     }
     const texts = await declaringTexts(releases, download);
     const schemas = declare(convert(sources), file => texts.get(file) as string);
-    return { schemas, details: { releases } };
+    return {
+      schemas: Object.fromEntries(Object.entries(schemas).map(([name, schema]) => [name, undocumented(schema)])),
+      details: { releases },
+    };
   },
   // Keys in groups of any depth. kwalletrc has a kcfg only in newer releases.
   expect: Object.fromEntries(

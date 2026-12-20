@@ -7,6 +7,7 @@ import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import JSZip from 'jszip';
+import { undocumented } from '../lib/docs.ts';
 import { DIALECT, type Schema } from '../lib/emit.ts';
 import { type Context, defineGenerator } from '../lib/generator.ts';
 import { document, sorted } from '../lib/shape.ts';
@@ -122,7 +123,7 @@ export function convert({
     // An enum's constants are in a class file: only its default name is known here.
     const schema = enumClass ? { type: 'string', default: value } : typed(value);
     const title = messages.get(`advanced.setting.${id}`);
-    const description = messages.get(`advanced.setting.${id}.description`);
+    const description = messages.get(`advanced.setting.${id}.description`) || title;
     return [id, { ...schema, ...(title && { title }), ...(description && { description }) }];
   });
   return {
@@ -333,9 +334,15 @@ export function jetbrains(app: string, code: string) {
       return {
         schemas: {
           ...schemas,
+          'advanced-settings': undocumented(schemas['advanced-settings']),
           'idea-properties': platform(fs.readFileSync(path.join(home, 'bin/idea.properties'), 'utf8'), reference(page)),
-          options: options(dump(home, info, context.work, found.stateClasses)),
-          ...found.bundled,
+          options: undocumented(options(dump(home, info, context.work, found.stateClasses))),
+          ...Object.fromEntries(
+            Object.entries(found.bundled).map(([name, schema]) => [
+              name,
+              name.startsWith('http-client') ? undocumented(schema) : schema,
+            ]),
+          ),
         },
         // An installed IDE is whatever build it is.
         details: { version: info.buildNumber, release: info.version, product: code },

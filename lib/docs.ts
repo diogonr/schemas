@@ -1,4 +1,6 @@
 // Upstream documentation as the plain text a description holds.
+import type { Schema } from './emit.ts';
+import { isObject, LISTS, MAPS, SINGLE } from './minimize.ts';
 import type { Node } from './source.ts';
 
 export interface UnwrapOptions {
@@ -55,4 +57,26 @@ export function commentAbove(target: Node | readonly string[], at?: string | num
     below = comment;
   }
   return out;
+}
+
+// Mark keys still lacking upstream text after the generator has looked for it. Keep referenced documentation
+// and validation branches intact, and do not mutate schema fragments shared by different generators.
+export function undocumented(schema: Schema): Schema {
+  const result = structuredClone(schema);
+  const visit = (node: unknown): void => {
+    if (!isObject(node)) return;
+    for (const key of ['properties', 'patternProperties']) {
+      for (const value of Object.values(node[key] || {})) {
+        if (isObject(value) && !value.description && !value.markdownDescription && !value.$ref && !value.allOf)
+          value.description = 'UNDOCUMENTED.';
+      }
+    }
+    for (const [key, value] of Object.entries(node)) {
+      if (MAPS.has(key) || key === 'definitions' || key === '$defs') Object.values(value as object).forEach(visit);
+      else if (LISTS.has(key) || (key === 'items' && Array.isArray(value))) (value as unknown[]).forEach(visit);
+      else if (SINGLE.has(key)) visit(value);
+    }
+  };
+  visit(result);
+  return result;
 }
