@@ -46,6 +46,14 @@ jobs:
           name: dist
           path: dist
           if-no-files-found: ignore
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: oracle-records
+          path: |
+            generate/openssh/observed/*.json
+            generate/systemd/repeat/*.json
+          if-no-files-found: ignore
   # Versions that built are published even when others failed. No packages are installed here.
   publish:
     needs: build
@@ -66,6 +74,11 @@ jobs:
         with:
           name: dist
           path: dist
+      - uses: actions/download-artifact@v7
+        continue-on-error: true
+        with:
+          name: oracle-records
+          path: generate
       - uses: actions/setup-python@v7
         with:
           python-version: "3.14"

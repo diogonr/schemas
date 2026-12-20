@@ -3,22 +3,22 @@ on:
   workflow_dispatch:
   pull_request:
     paths:
-      - 'generate/openssh.ts'
-      - 'generate/openssh/**'
-      - 'generate/systemd.ts'
-      - 'generate/systemd/**'
-      - 'generate/postgres.ts'
-      - 'generate/postgres/**'
-      - 'lib/**'
-      - 'test/oracle/**'
-      - 'package-lock.json'
-      - '.github/workflows/oracles.yml'
+      - "generate/openssh.ts"
+      - "generate/openssh/**"
+      - "generate/systemd.ts"
+      - "generate/systemd/**"
+      - "generate/postgres.ts"
+      - "generate/postgres/**"
+      - "lib/**"
+      - "test/oracle/**"
+      - "package-lock.json"
+      - ".github/workflows/oracles.yml"
   push:
     branches: [main]
     paths:
-      - 'generate/openssh/observed/**'
-      - 'generate/systemd/repeat/**'
-      - 'postgres/pg_hba.format.json'
+      - "generate/openssh/observed/**"
+      - "generate/systemd/repeat/**"
+      - "postgres/pg_hba.format.json"
 permissions:
   contents: read
 jobs:
