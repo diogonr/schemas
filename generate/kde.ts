@@ -1,6 +1,7 @@
 // KDE publishes no schema for its rc files. The KConfigXT (.kcfg) files that generate the settings classes declare
 // most groups and keys; the rest are read by hand in C++, and listed below with the file that reads them. Applications
 // write more than that, so unknown ones are allowed. A group `[A][B]` is the object `A.B`.
+import path from 'node:path';
 import { undocumented } from '../lib/docs.ts';
 import { DIALECT, type Schema } from '../lib/emit.ts';
 import { type Context, cli, defineGenerator } from '../lib/generator.ts';
@@ -27,6 +28,7 @@ const REPOSITORIES = [
   'kscreenlocker',
   'dolphin',
   'kwallet',
+  'kwalletmanager',
   'kio',
   'kxmlgui',
   'kded',
@@ -205,6 +207,11 @@ const WALLPAPER = 'plasma-workspace/wallpapers/image/imagepackage/contents/confi
 const DEVICE = 'kwin/src/backends/libinput/device.cpp';
 const DEVICE_UI = ['plasma-desktop/kcms/mouse/ui/main.qml', 'plasma-desktop/kcms/touchpad/ui/main.qml'];
 const REGION_MODEL = 'plasma-workspace/kcms/region_language/optionsmodel.cpp';
+const WALLET_UI = 'kwalletmanager/src/konfigurator/walletconfigwidget.ui';
+const WALLET_CONFIG = 'kwalletmanager/src/konfigurator/konfigurator.cpp';
+const TERMINAL_UI = 'plasma-workspace/kcms/componentchooser/components/componentchooserterminal.cpp';
+const SOUND_UI = 'plasma-workspace/kcms/soundtheme/ui/main.qml';
+const SOUND_META = 'plasma-workspace/kcms/soundtheme/kcm_soundtheme.json';
 const CPP: Record<string, Schema> = {
   bool,
   quint32: integer({ unsigned: true }),
@@ -234,7 +241,7 @@ function deviceKeys(text: string, labels: Map<string, string>): Record<string, S
     rows
       .filter(([, type]) => CPP[type])
       .map(([, type, key, setter]) => {
-        const description = setter && labels.get(setter.toLowerCase());
+        const description = setter && labels.get(setter.replace(/FromString$/, '').toLowerCase());
         return [key, { ...CPP[type], ...(description && { description }) }];
       }),
   );
@@ -253,6 +260,24 @@ function libinputSchema(keys: Record<string, Schema>): Schema {
   };
 }
 
+// Follow the exact QAction whose checked state KDirOperator writes to a config key back to its translated text.
+function dialogDescriptions(code: string): Map<string, string> {
+  const actions = new Map(
+    [
+      ...code.matchAll(
+        /KToggleAction\s*\*\s*(\w+)\s*=\s*new KToggleAction\(i18n\("([^"]+)"\),\s*this\);\s*d->m_actions\[(\w+)\]\s*=\s*\1;/g,
+      ),
+    ].map(([, , label, action]) => [action, label]),
+  );
+  return new Map(
+    [
+      ...code.matchAll(
+        /configGroup\.writeEntry\(QStringLiteral\("([^"]+)"\),\s*action\(KDirOperator::(\w+)\)->isChecked\(\)\);/g,
+      ),
+    ].flatMap(([, key, action]) => (actions.has(action) ? [[key, actions.get(action) as string]] : [])),
+  );
+}
+
 // Adds what kcfg files do not declare. `read` returns the text of a file, failing when there is none.
 export function declare(
   files: Record<string, Schema>,
@@ -263,9 +288,11 @@ export function declare(
     files[rc] ||= { $schema: DIALECT, title: rc, type: 'object', properties: {} };
     return group(files[rc], parts);
   };
+  const dialogLabels = dialogDescriptions(read(DIALOG));
   for (const [rc, parts, key, schema, file] of DECLARED) {
     if (!read(file).includes(`"${key}"`)) throw new Error(`${file} no longer names "${key}"`);
-    at(rc, parts).properties[key] = schema;
+    const description = file === DIALOG && dialogLabels.get(key);
+    at(rc, parts).properties[key] = description && !schema.description ? { ...schema, description } : schema;
   }
   const wallpaper = at('kscreenlockerrc', ['Greeter', 'Wallpaper', 'org.kde.image', 'General']);
   for (const entry of parse(read(WALLPAPER)).find('entry'))
@@ -295,6 +322,20 @@ export function deviceLabels(pages: string[]): Map<string, string> {
         const name = assigned.toLowerCase();
         if (!labels.has(name)) labels.set(name, label);
       }
+    }
+  }
+  // A slider/spinbox's form label belongs to the single device field its value reads and its controls set.
+  for (const page of pages) {
+    const lines = page.split('\n');
+    for (const [index, line] of lines.entries()) {
+      const label = line.match(/^(\s*)Kirigami\.FormData\.label:\s*i18ndc\("[^"]*",\s*"[^"]*",\s*"([^"]+)"\)/);
+      if (!label) continue;
+      const following = lines.slice(index + 1);
+      const end = following.findIndex(text => /^\s*}/.test(text) && text.search(/\S/) < label[1].length);
+      const block = following.slice(0, end < 0 ? following.length : end).join('\n');
+      const assigned = [...new Set([...block.matchAll(/root\.device\.(\w+)\s*=(?!=)/g)].map(([, key]) => key))];
+      if (assigned.length === 1 && new RegExp(`^\\s*value:.*root\\.device\\?*\\.${assigned[0]}\\b`, 'm').test(block))
+        labels.set(assigned[0].toLowerCase(), label[2]);
     }
   }
   return labels;
@@ -328,6 +369,29 @@ export function localeDescriptions(schema: Schema, kcfg: string, model: string) 
   }
 }
 
+// The terminal chooser saves both the selected application's executable and desktop service ID. The sound theme
+// KCM's main setting is explicitly bound in QML and the module metadata describes what it selects.
+function globalsDescriptions(schema: Schema, terminal: string, sound: string, metadata: string): void {
+  const label = terminal.match(
+    /ComponentChooserTerminal::ComponentChooserTerminal[\s\S]*?:\s*ComponentChooser\([\s\S]*?i18n\("([^"]+)"\)/,
+  )?.[1];
+  for (const name of ['TerminalApplication', 'TerminalService']) {
+    const target = schema.properties.General?.properties[name];
+    if (label && target && !target.description && terminal.includes(`terminalSettings.set${name}(`))
+      target.description = label;
+  }
+  const theme = schema.properties.Sounds?.properties.Theme;
+  if (
+    theme &&
+    !theme.description &&
+    metadata &&
+    /SettingStateBinding\s*\{\s*configObject:[^\n]+\s*settingName:\s*"theme"/.test(sound)
+  ) {
+    const description = JSON.parse(metadata).KPlugin?.Description;
+    if (typeof description === 'string') theme.description = description;
+  }
+}
+
 // The kcfg files of KWin and its effects.
 const KWIN_FILE = /^kwin\/src\/(kwin\.kcfg$|plugins\/)/;
 
@@ -338,8 +402,144 @@ function rcName(target: Element, file: string): string | undefined {
   if (target.attributes.arg === 'true' && KWIN_FILE.test(file)) return 'kwinrc';
 }
 
+// Qt Designer exposes actual KConfigDialogManager bindings as widgets named kcfg_<entry name>.
+// A label with that buddy, the control's own tooltip, or the label in the same form-layout row describes it.
+function widgetLabels(
+  text: string,
+  keyOf = (name: string) => (name.startsWith('kcfg_') ? name.slice(5) : undefined),
+): Map<string, string> {
+  const root = parse(text);
+  const labels = new Map<string, string>();
+  const direct = (node: Element, name: string) =>
+    node.children.filter(
+      (child): child is Element => child instanceof Object && 'name' in child && child.name === name,
+    );
+  const all = (node: Element, name: string): Element[] =>
+    node.children.flatMap(child =>
+      typeof child === 'string' ? [] : [...(child.name === name ? [child] : []), ...all(child, name)],
+    );
+  const property = (widget: Element, name: string) =>
+    direct(widget, 'property').find(item => item.attributes.name === name)?.line;
+  const record = (name: string | undefined, ...texts: (string | undefined)[]) => {
+    const key = name && keyOf(name);
+    if (!key) return;
+    const description = [
+      ...new Set(
+        texts.filter(Boolean).map(text =>
+          text
+            ?.replace(/<[^>]+>/g, ' ')
+            .replace(/\s+/g, ' ')
+            .trim(),
+        ),
+      ),
+    ].join(' — ');
+    if (description && !labels.has(key)) labels.set(key, description);
+  };
+  for (const widget of all(root, 'widget')) {
+    const name = widget.attributes.name;
+    if (widget.attributes.class === 'QLabel') record(property(widget, 'buddy'), property(widget, 'text'));
+    record(
+      name,
+      property(widget, 'whatsThis'),
+      property(widget, 'toolTip'),
+      /^(QCheckBox|QRadioButton|QGroupBox)$/.test(widget.attributes.class)
+        ? property(widget, 'text') || property(widget, 'title')
+        : undefined,
+    );
+  }
+  for (const layout of all(root, 'layout').filter(item => item.attributes.class === 'QFormLayout')) {
+    const cells = direct(layout, 'item');
+    for (const cell of cells.filter(item => item.attributes.column === '0')) {
+      const label = direct(cell, 'widget').find(item => item.attributes.class === 'QLabel');
+      const right = cells.find(item => item.attributes.column === '1' && item.attributes.row === cell.attributes.row);
+      if (!label || !right) continue;
+      const controls = all(right, 'widget').filter(item => item.attributes.name && keyOf(item.attributes.name));
+      if (controls.length === 1) record(controls[0].attributes.name, property(label, 'text'));
+    }
+  }
+  return labels;
+}
+
+// QML's SettingStateBinding explicitly identifies the KConfig item being edited. Only take an overall form label
+// or a checkbox's label when its direct checked binding is written back; radio-button text labels a choice instead.
+function qmlLabels(text: string): Map<string, string> {
+  const lines = text.split('\n');
+  const labels = new Map<string, string>();
+  const conflicts = new Set<string>();
+  const indent = (line: string) => line.search(/\S/);
+  const prior = (at: number, lessThan: number) => {
+    for (let i = at - 1; i >= 0; i--) if (indent(lines[i]) >= 0 && indent(lines[i]) < lessThan) return i;
+    return -1;
+  };
+  const translated = (line: string) => {
+    const message = line.match(/i18n(?:d?c?)\((?:"[^"\\]*",\s*)*("(?:\\.|[^"\\])*")\)\s*$/)?.[1];
+    if (!message) return;
+    try {
+      return JSON.parse(message) as string;
+    } catch {
+      return;
+    }
+  };
+  for (const [index, line] of lines.entries()) {
+    const setting = line.match(/^\s*settingName:\s*"([\w]+)"\s*$/)?.[1];
+    if (!setting) continue;
+    const binding = prior(index, indent(line));
+    if (binding < 0 || !/SettingStateBinding\s*\{/.test(lines[binding])) continue;
+    const control = prior(binding, indent(lines[binding]));
+    if (control < 0 || !/\{\s*$/.test(lines[control])) continue;
+    const properties = lines.slice(control + 1, binding).filter(line => indent(line) === indent(lines[binding]));
+    const form = properties.find(line => /^\s*Kirigami\.FormData\.label:/.test(line));
+    let label = form && translated(form);
+    if (!label && form) {
+      const variable = form.match(/:\s*(\w+)\s*$/)?.[1];
+      const declaration =
+        variable && properties.find(line => new RegExp(`property string ${variable}\\s*:`).test(line));
+      if (declaration) label = translated(declaration);
+    }
+    if (!label && /CheckBox\s*\{/.test(lines[control])) {
+      const checked = properties.find(line => /^\s*checked:\s*[\w.]+\s*$/.test(line));
+      const write = properties.find(line => /^\s*on(?:Toggled|Clicked):\s*[\w.]+\s*=\s*checked\s*$/.test(line));
+      if (checked && write && checked.split(':')[1].trim() === write.split(':')[1].split('=')[0].trim()) {
+        const labelLine = properties.find(line => /^\s*text:/.test(line));
+        if (labelLine) label = translated(labelLine);
+      }
+    }
+    const key = setting.toLowerCase();
+    if (!label || conflicts.has(key)) continue;
+    if (labels.has(key) && labels.get(key) !== label) {
+      labels.delete(key);
+      conflicts.add(key);
+    } else labels.set(key, label);
+  }
+  return labels;
+}
+
+// The wallet manager uses handwritten KConfigGroup reads rather than kcfg_ widget names. Match its direct reads
+// to the same controls on the preferences form; inverted controls do not describe the stored boolean directly.
+export function walletDescriptions(schema: Schema, code: string, ui: string): void {
+  const load = code.match(/void KWalletConfig::load\(\)[\s\S]*?(?=\nvoid KWalletConfig::|$)/)?.[0] || code;
+  const groups = new Map(
+    [...load.matchAll(/KConfigGroup\s+(\w+)\(_cfg,\s*QStringLiteral\("([^"]+)"\)\)/g)].map(([, variable, group]) => [
+      variable,
+      group,
+    ]),
+  );
+  const bindings = new Map<string, [string, string]>();
+  for (const [, widget, variable, key] of load.matchAll(
+    /_wcw->(\w+)->(?:setChecked|setValue|findText)\((\w+)\.readEntry\("([^"]+)"/g,
+  )) {
+    const group = groups.get(variable);
+    if (group && schema.properties[group]?.properties[key]) bindings.set(widget, [group, key]);
+  }
+  for (const [widget, description] of widgetLabels(ui, name => (bindings.has(name) ? name : undefined))) {
+    const [group, key] = bindings.get(widget) as [string, string];
+    const target = schema.properties[group].properties[key];
+    if (!target.description) target.description = description;
+  }
+}
+
 // Adds the entries of one file to `groups`, a Map of group to Map of key to schema.
-function addGroups(groups: Map<string, Map<string, Schema>>, root: Element): void {
+function addGroups(groups: Map<string, Map<string, Schema>>, root: Element, labels = new Map<string, string>()): void {
   for (const group of root.find('group')) {
     // A nested group is written `[Parent][Child]`.
     const id = [group.attributes.parentGroupName, group.attributes.name].filter(Boolean).join('][');
@@ -350,7 +550,10 @@ function addGroups(groups: Map<string, Map<string, Schema>>, root: Element): voi
       if (!key || key.includes('$(')) continue;
       if (!groups.has(id)) groups.set(id, new Map());
       const keys = groups.get(id) as Map<string, Schema>;
-      keys.set(key, merge(keys.get(key), property(entry)));
+      const schema = property(entry);
+      const description = labels.get((entry.attributes.name || key).toLowerCase());
+      if (!schema.description && description) schema.description = description;
+      keys.set(key, merge(keys.get(key), schema));
     }
   }
 }
@@ -373,14 +576,35 @@ interface Source {
 // Returns { rcName: schema }.
 export function convert(sources: Source[]): Record<string, Schema> {
   const found = new Map<string, Map<string, Map<string, Schema>>>();
-  for (const { file, text } of sources) {
-    const xml = parse(text);
+  const configs = sources
+    .filter(source => source.file.endsWith('.kcfg'))
+    .map(({ file, text }) => ({ file, xml: parse(text) }));
+  const ui = sources
+    .filter(source => /\.(ui|qml)$/.test(source.file))
+    .map(({ file, text }) => ({
+      directory: file.endsWith('.qml') ? path.posix.dirname(file).replace(/\/ui$/, '') : path.posix.dirname(file),
+      labels: file.endsWith('.qml') ? qmlLabels(text) : widgetLabels(text),
+    }));
+  for (const { file, xml } of configs) {
     const target = xml.first('kcfgfile');
     if (!target || target.attributes.stateConfig === 'true') continue;
     const name = rcName(target, file);
     if (name === undefined || !Object.hasOwn(FILES, name)) continue;
+    const directory = path.posix.dirname(file);
+    const siblings = configs.filter(config => path.posix.dirname(config.file) === directory);
+    const entryCounts = new Map<string, number>();
+    for (const sibling of siblings)
+      for (const entry of sibling.xml.find('entry')) {
+        const entryName = (entry.attributes.name || entry.attributes.key || '').toLowerCase();
+        entryCounts.set(entryName, (entryCounts.get(entryName) || 0) + 1);
+      }
+    const labels = new Map<string, string>();
+    for (const page of ui.filter(page => page.directory === directory)) {
+      for (const [entry, label] of page.labels)
+        if (entryCounts.get(entry.toLowerCase()) === 1) labels.set(entry.toLowerCase(), label);
+    }
     if (!found.has(name)) found.set(name, new Map());
-    addGroups(found.get(name) as Map<string, Map<string, Schema>>, xml);
+    addGroups(found.get(name) as Map<string, Map<string, Schema>>, xml, labels);
   }
   return Object.fromEntries([...found].map(([name, groups]) => [name, rcSchema(name, groups)]));
 }
@@ -427,6 +651,26 @@ async function releaseOf(repository: string, version: string, until: number): Pr
 async function kcfgSources(context: Context, repository: string, tag: string): Promise<Source[]> {
   const kcfg = (file: string) => file.endsWith('.kcfg') && !/(^|\/)(auto)?tests?\//.test(file);
   const files = await context.tree(kcfg, { repository: kde(repository), ref: tag });
+  const directories = new Set(
+    [...files]
+      .filter(([, text]) => {
+        const target = parse(text).first('kcfgfile');
+        return target && (target.attributes.arg === 'true' || Object.hasOwn(FILES, target.attributes.name));
+      })
+      .map(([file]) => path.posix.dirname(file)),
+  );
+  if (directories.size) {
+    const ui = await context.tree(
+      file =>
+        (file.endsWith('.ui') && directories.has(path.posix.dirname(file))) ||
+        (file.endsWith('.qml') && directories.has(path.posix.dirname(file).replace(/\/ui$/, ''))),
+      {
+        repository: kde(repository),
+        ref: tag,
+      },
+    );
+    for (const [file, text] of ui) files.set(file, text);
+  }
   return [...files].map(([file, text]) => ({ file: `${repository}/${file}`, text }));
 }
 
@@ -440,14 +684,28 @@ async function declaringTexts(
   download: (url: string) => Promise<string>,
 ): Promise<Map<string, string>> {
   const texts = new Map<string, string>();
-  for (const file of new Set([...DECLARED.map(entry => entry[4]), WALLPAPER, DEVICE, ...DEVICE_UI, REGION_MODEL])) {
+  for (const file of new Set([
+    ...DECLARED.map(entry => entry[4]),
+    WALLPAPER,
+    DEVICE,
+    ...DEVICE_UI,
+    REGION_MODEL,
+    WALLET_UI,
+    WALLET_CONFIG,
+    TERMINAL_UI,
+    SOUND_UI,
+    SOUND_META,
+  ])) {
     const [, repository, pinned, rest] = file.match(PINNED_PATH) as RegExpMatchArray;
     const url = `https://raw.githubusercontent.com/${kde(repository)}/${pinned || releases[repository]}/${rest}`;
     try {
       texts.set(file, await download(url));
     } catch (error) {
       if (
-        !(DEVICE_UI.includes(file) || file === REGION_MODEL) ||
+        !(
+          DEVICE_UI.includes(file) ||
+          [REGION_MODEL, WALLET_UI, WALLET_CONFIG, TERMINAL_UI, SOUND_UI, SOUND_META].includes(file)
+        ) ||
         !(error instanceof Error) ||
         !error.message.startsWith('404 ')
       )
@@ -484,6 +742,15 @@ const generator = defineGenerator({
     const region = sources.find(source => source.file.endsWith('/regionandlangsettingsbase.kcfg'));
     if (region && schemas['plasma-localerc'] && texts.has(REGION_MODEL))
       localeDescriptions(schemas['plasma-localerc'], region.text, texts.get(REGION_MODEL) as string);
+    if (schemas.kwalletrc && texts.has(WALLET_UI) && texts.has(WALLET_CONFIG))
+      walletDescriptions(schemas.kwalletrc, texts.get(WALLET_CONFIG) as string, texts.get(WALLET_UI) as string);
+    if (schemas.kdeglobals)
+      globalsDescriptions(
+        schemas.kdeglobals,
+        texts.get(TERMINAL_UI) || '',
+        texts.get(SOUND_UI) || '',
+        texts.get(SOUND_META) || '',
+      );
     return {
       schemas: Object.fromEntries(Object.entries(schemas).map(([name, schema]) => [name, undocumented(schema)])),
       details: { releases },

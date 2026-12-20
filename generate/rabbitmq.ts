@@ -1,15 +1,17 @@
 // RabbitMQ publishes no schema. Its cuttlefish schemas are what it checks rabbitmq.conf against.
 
 import path from 'node:path';
-import { undocumented } from '../lib/docs.ts';
+import { undocumented, unwrap } from '../lib/docs.ts';
 import type { Schema } from '../lib/emit.ts';
 import { cli, defineGenerator, type Output } from '../lib/generator.ts';
 import { document, escapeRegExp } from '../lib/shape.ts';
 import { children, matches, type Node, parse } from '../lib/source.ts';
 import { githubReleases, semverVersioning } from '../lib/versions.ts';
+import { parse as xml } from '../lib/xml.ts';
 
 const REPOSITORY = 'rabbitmq/rabbitmq-server';
 const FILES = /^deps\/[^/]+\/priv\/schema\/[^/]+\.(schema|partial)$/;
+const EXAMPLE = 'deps/rabbit/docs/rabbitmq.conf.example';
 
 // Erlang terms, read from the syntax tree. A tuple is { tuple }, a list an array, a "string" { string }, a binary
 // `<<"text">>` its string, an atom its name and a number a number.
@@ -82,25 +84,36 @@ function term(node: Node): Term {
 const TRAILING_COMMENT = /(?:^[ \t]*%.*\n)*(?![\s\S])/m;
 // A section banner, an editor's mode line or a licence header.
 const HEADER = /^\s*([=-]{3,}|vim:|-\*-)|Mozilla Public/;
+const SECTION = /^(?:More\s+(?:TLS|SSL)\s+options|(?:TCP|TLS|SSL)\s+listener\s+settings|Or can be more complex:)\.?$/i;
 
 // The comment block right above a mapping: its `@doc` if it has one, without the Erlang examples. A file's header
 // and a section banner say nothing about the one key below them.
-function comment(before: string): string {
-  const block = before.match(TRAILING_COMMENT)?.[0] ?? '';
+function comment(before: string, setting: string): { description: string; separated?: boolean } {
+  const adjacent = before.match(TRAILING_COMMENT)?.[0] ?? '';
+  // Some mappings put a blank line after the Erlang example naming the underlying setting.
+  const separated = !adjacent && /\n[ \t]*\n$/.test(before);
+  const block = adjacent || (separated ? before.replace(/[ \t]*\n$/, '').match(TRAILING_COMMENT)?.[0] : '') || '';
   let lines = block
     .split('\n')
     .filter(Boolean)
     .map(line => line.replace(/^\s*%+ ?/, ''));
   const doc = lines.findIndex(line => line.startsWith('@doc'));
   if (doc >= 0) lines = lines.slice(doc);
-  else if (block.length === before.length || lines.some(line => HEADER.test(line))) return '';
+  else if (block.length === before.length || lines.some(line => HEADER.test(line))) return { description: '' };
+  if (
+    separated &&
+    doc < 0 &&
+    !lines.some(line => new RegExp(`^\\s*\\{${escapeRegExp(setting.split('.').at(-1) || '')},`).test(line))
+  )
+    return { description: '' };
   // An example starts with `{` or `[`.
   const example = lines.findIndex(line => /^\s*[{[]/.test(line));
   if (example >= 0) lines = lines.slice(0, example);
-  return lines
+  const description = lines
     .map(line => line.replace(/^@doc\s*/, '').replace(/^@see\s+/, 'See '))
     .join('\n')
     .trim();
+  return { description: SECTION.test(description) ? '' : description, separated };
 }
 
 // The file's `{mapping, …}` and `{include_partial, …}` forms.
@@ -110,6 +123,9 @@ const DECLARATION = '(source_file (tuple . (atom) @kind (#match? @kind "^(mappin
 interface Mapping {
   key: string;
   options: Term[];
+  setting?: string;
+  partial?: string;
+  separated?: boolean;
   description: string;
 }
 
@@ -131,7 +147,7 @@ async function included([name, list]: Term[], partials: Map<string, string>): Pr
     found.push({ key: settings.prefix, options: [datatype], description: '' });
   }
   for (const mapping of await mappings(partial, partials))
-    found.push({ ...mapping, key: `${settings.prefix}.${mapping.key}` });
+    found.push({ ...mapping, key: `${settings.prefix}.${mapping.key}`, partial: partialName });
   return found;
 }
 
@@ -146,11 +162,12 @@ async function mappings(text: string, partials: Map<string, string>): Promise<Ma
   for (const { form } of matches(root, DECLARATION)) {
     const [kind, ...rest] = tupleOf(term(form));
     if (kind === 'mapping') {
-      const [key, , options] = rest;
+      const [key, setting, options] = rest;
       found.push({
         key: textOf(key),
         options: options as Term[],
-        description: comment(text.slice(0, form.startIndex)),
+        setting: textOf(setting),
+        ...comment(text.slice(0, form.startIndex), textOf(setting)),
       });
     } else found.push(...(await included(rest, partials)));
   }
@@ -289,20 +306,195 @@ function keyPattern(key: string, literals: string[]): string {
 }
 
 // `sources` are the schema and partial files by path.
-export async function convert(sources: Map<string, string>): Promise<Schema> {
+// Descriptions above exact assignments in the upstream example configuration. Double-hash lines are prose;
+// single-hash assignments (including commented alternatives) end their block.
+function exampleDescriptions(text: string): Map<string, string> {
+  const found = new Map<string, string>();
+  let lines: string[] = [];
+  for (const line of text.split(/\r?\n/)) {
+    const prose = line.match(/^##(?: |$)(.*)$/);
+    if (prose) {
+      lines.push(prose[1]);
+      continue;
+    }
+    const entry = line.match(/^(?:#\s*)?([\w.-]+)\s*=/);
+    if (entry && lines.length) {
+      const description = unwrap(lines);
+      if (description && !SECTION.test(description) && !found.has(entry[1])) found.set(entry[1], description);
+    }
+    lines = [];
+  }
+  return found;
+}
+
+// The RabbitMQ guide has both Markdown and HTML tables. Use only a configuration-key/description table and exact
+// keys (not example instance names or unrelated Erlang options). Strip embedded default examples from HTML cells.
+// A guide often explains a configuration variable immediately before an ini example that sets it. Match a single
+// backticked key (or unambiguous leaf name) in that paragraph to an actual assignment in the example.
+function referenceProse(text: string): Map<string, string> {
+  const found = new Map<string, string>();
+  const lines = text.split(/\r?\n/);
+  for (let index = 0; index < lines.length; index++) {
+    const fence = lines[index].match(/^```([^\s]*)\s*$/);
+    if (!fence) continue;
+    const end = lines.findIndex((line, at) => at > index && /^```\s*$/.test(line));
+    if (end < 0) break;
+    if (!['', 'ini', 'conf', 'properties', 'text'].includes(fence[1])) {
+      index = end;
+      continue;
+    }
+    const keys = [
+      ...new Set(
+        lines.slice(index + 1, end).flatMap(line => {
+          const assignment = line.match(/^\s*(?:#\s*)?([\w.-]+)\s*=/);
+          return assignment ? [assignment[1]] : [];
+        }),
+      ),
+    ];
+    const prose: string[] = [];
+    let at = index - 1;
+    while (at >= 0 && !lines[at].trim()) at--;
+    while (at >= 0 && lines[at].trim() && !/^\s*(?:#|\||```|<|[-*]\s)/.test(lines[at]))
+      prose.unshift(lines[at--].trim());
+    const description = unwrap(prose);
+    const mentions = new Set([...description.matchAll(/`([\w.-]+)`/g)].map(([, key]) => key));
+    const named = keys.filter(key => mentions.has(key) || mentions.has(key.split('.').at(-1) || ''));
+    if (named.length === 1 && description && !found.has(named[0])) found.set(named[0], description);
+    index = end;
+  }
+  return found;
+}
+
+function referenceDescriptions(documents: string[]): Map<string, string> {
+  const found = new Map<string, string>();
+  const keyOf = (text: string) => text.replaceAll('`', '').trim();
+  const add = (key: string, value: string) => {
+    if (/^[\w.$-]+$/.test(key) && value && !found.has(key))
+      found.set(key, value.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1'));
+  };
+  const columns = (headings: string[]) => ({
+    key: headings.findIndex(text => /^(?:Configuration Key|Key|.*rabbitmq\.conf.*Setting)$/i.test(text)),
+    description: headings.findIndex(text => /^(?:Description|Documentation)$/i.test(text)),
+  });
+  for (const text of documents) {
+    for (const match of text.matchAll(/<table\b[^>]*>[\s\S]*?<\/table>/g)) {
+      const rows = xml(match[0], { html: true }).find('tr');
+      const { key, description } = columns(rows[0]?.find('th').map(cell => cell.line) || []);
+      if (key < 0 || description < 0) continue;
+      for (const row of rows.slice(1)) {
+        const cells = row.find('td');
+        const cell = cells[description];
+        if (!cells[key] || !cell) continue;
+        const prose = cell.children
+          .filter(child => typeof child === 'string' || child.name !== 'div')
+          .map(child => (typeof child === 'string' ? child : child.text))
+          .join('')
+          .replace(/\s+/g, ' ')
+          .trim();
+        add(keyOf(cells[key].line), prose);
+      }
+    }
+    let indices = { key: -1, description: -1 };
+    for (const line of text.split(/\r?\n/)) {
+      if (!line.startsWith('|')) {
+        indices = { key: -1, description: -1 };
+        continue;
+      }
+      const cells = line
+        .split(/(?<!\\)\|/)
+        .slice(1, -1)
+        .map(cell => cell.trim());
+      const header = columns(cells);
+      if (header.key >= 0 && header.description >= 0) {
+        indices = header;
+        continue;
+      }
+      if (indices.key < 0 || indices.description < 0) continue;
+      const key = cells[indices.key]?.match(/^`([\w.$-]+)`$/)?.[1];
+      if (key) add(key, cells[indices.description]);
+    }
+  }
+  for (const text of documents) for (const [key, description] of referenceProse(text)) add(key, description);
+  return found;
+}
+
+// Erlang's documented tuple options are the actual options to which these Cuttlefish partials map. Use the first
+// descriptive paragraph, avoiding native default values and legacy option replacement advice when RabbitMQ differs.
+function otpDescriptions(text: string): Map<string, string> {
+  const found = new Map<string, string>();
+  for (const doc of text.matchAll(/-doc\s+"""([\s\S]*?)"""\./g)) {
+    const lines = doc[1].split('\n');
+    for (const [index, line] of lines.entries()) {
+      const option = line.match(/^- \*\*`\{(\w+),[^`]+`[^*]*\*\*(?:\s*\[\]\(\)\{[^}]+\})?\s*(?:-\s*)?(.*)$/);
+      if (!option || found.has(option[1])) continue;
+      const paragraph: string[] = option[2] ? [option[2]] : [];
+      let at = index + 1;
+      while (at < lines.length && !lines[at].trim() && !paragraph.length) at++;
+      while (at < lines.length && /^\s+\S/.test(lines[at])) paragraph.push(lines[at++].trim());
+      const description = unwrap(paragraph).split(/(?<=\.)\s+(?=[Dd]efaults?\b)/)[0];
+      if (description && !/^(?:Use option|Deprecated)/i.test(description)) found.set(option[1], description);
+    }
+  }
+  return found;
+}
+
+interface Documentation {
+  guides?: string[];
+  ssl?: string;
+  tcp?: string[];
+}
+
+export async function convert(sources: Map<string, string>, docs: Documentation = {}): Promise<Schema> {
+  const documented = exampleDescriptions(sources.get(EXAMPLE) || '');
+  const reference = referenceDescriptions(docs.guides || []);
+  const ssl = otpDescriptions(docs.ssl || '');
+  // These four file/credential options are the same inputs in every TLS partial. The guide describes the
+  // listener's certificate and key as server files; the shared parser also supports client-side files.
+  for (const key of ['cacertfile', 'certfile', 'keyfile', 'password']) {
+    const description = reference.get(`ssl_options.${key}`);
+    if (description)
+      ssl.set(
+        key,
+        description.replace(/^Server /, '').replace(/^./, char => char.toUpperCase()),
+      );
+  }
+  const tcp = new Map((docs.tcp || []).flatMap(text => [...otpDescriptions(text)]));
   const partials = new Map<string, string>(),
     schemas: string[] = [];
   for (const [file, text] of [...sources].sort(([a], [b]) => (a < b ? -1 : 1))) {
     if (file.endsWith('.partial')) partials.set(path.basename(file, '.partial'), text);
-    else schemas.push(text);
+    else if (file.endsWith('.schema')) schemas.push(text);
   }
   const all = new Map<string, Schema>();
-  for (const mapping of (await Promise.all(schemas.map(text => mappings(text, partials)))).flat()) {
+  const declarations = (await Promise.all(schemas.map(text => mappings(text, partials)))).flat();
+  const mapped = new Map<string, Set<string>>();
+  for (const mapping of declarations) {
+    if (!mapping.setting) continue;
+    const keys = mapped.get(mapping.setting) || new Set<string>();
+    keys.add(mapping.key);
+    mapped.set(mapping.setting, keys);
+  }
+  for (const mapping of declarations) {
     const aliases = optionValues(mapping.options, 'alias')
       .slice(0, 1)
       .filter(isText)
       .map(alias => alias.string);
-    for (const key of [mapping.key, ...aliases].filter(Boolean)) all.set(key, property(mapping));
+    for (const key of [mapping.key, ...aliases].filter(Boolean)) {
+      const native =
+        mapping.partial === 'ssl_options' ? ssl : mapping.partial === 'tcp_listen_options' ? tcp : undefined;
+      const exact = reference.get(key) || documented.get(key) || documented.get(mapping.key);
+      const separated =
+        mapping.separated && mapping.setting && mapped.get(mapping.setting)?.size === 1
+          ? mapping.description
+          : undefined;
+      const description =
+        (!mapping.separated && mapping.description) ||
+        exact ||
+        separated ||
+        (mapping.setting && native?.get(mapping.setting)) ||
+        '';
+      all.set(key, property({ ...mapping, description }));
+    }
   }
   const keys = [...all.keys()].sort();
   const literals = keys.filter(key => !variable(key));
@@ -333,7 +525,52 @@ const generator = defineGenerator({
   versions: githubReleases(REPOSITORY, { versioning: semverVersioning }),
   sources: {},
   async convert(_, context) {
-    return { schemas: { rabbitmq: undocumented(await convert(await context.tree(FILES))) } };
+    const version = context.release.version.match(/^v(\d+\.\d+)/)?.[1];
+    const guide = `https://raw.githubusercontent.com/rabbitmq/rabbitmq-website/main/versioned_docs/version-${version}/`;
+    const optional = async (url: string) => {
+      try {
+        return await context.download(url);
+      } catch (error) {
+        if (error instanceof Error && error.message.startsWith('404 ')) return '';
+        throw error;
+      }
+    };
+    const otp = 'https://raw.githubusercontent.com/erlang/otp/OTP-28.3/lib/';
+    const supportedOtp = !!version && version.localeCompare('4.4', undefined, { numeric: true }) >= 0;
+    const [sources, guides, ssl, tcp] = await Promise.all([
+      context.tree(file => FILES.test(file) || file === EXAMPLE),
+      Promise.all(
+        [
+          'configure.md',
+          'ssl/index.md',
+          'oauth2.md',
+          'limits.md',
+          'auth-cache-backend.md',
+          'ldap.md',
+          'cluster-formation.md',
+          'mqtt.md',
+          'stomp.md',
+          'stream.md',
+          'networking.md',
+          'logging.md',
+          'management/index.md',
+          'memory.md',
+          'definitions.md',
+          'web-mqtt.md',
+          'web-stomp.md',
+        ].map(async file => {
+          const text = await optional(guide + file);
+          return file === 'configure.md'
+            ? text.split('The following configuration settings can be set in\nthe [advanced config file]')[0]
+            : text;
+        }),
+      ),
+      supportedOtp ? context.download(`${otp}ssl/src/ssl.erl`) : '',
+      supportedOtp
+        ? Promise.all(['inet', 'gen_tcp'].map(file => context.download(`${otp}kernel/src/${file}.erl`)))
+        : [],
+    ]);
+    return { schemas: { rabbitmq: undocumented(await convert(sources, { guides, ssl, tcp })) } };
   },
   expect: incomplete,
   source: context => `https://github.com/${REPOSITORY}/tree/${context.ref}/deps`,

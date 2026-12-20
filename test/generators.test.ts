@@ -6,6 +6,7 @@ import { undocumented } from '../lib/docs.ts';
 import { nest, type Schema } from '../lib/emit.ts';
 import { minimize } from '../lib/minimize.ts';
 import { reconcileNativeTypes } from '../lib/native-types.ts';
+import { parse as xml } from '../lib/xml.ts';
 import { generator } from './load.ts';
 
 const appleMacos = await generator('apple/macos');
@@ -144,6 +145,17 @@ test('description fallback preserves upstream text, references and defaults', ()
   assert.deepEqual(labeled.properties.unknown.default, { description: 'data' });
   assert.equal(Object.hasOwn(schema.properties.unknown, 'description'), false);
 });
+test('undocumented: labels local reference targets that would otherwise lose coverage when inlined', () => {
+  const schema = {
+    properties: { a: { $ref: '#/definitions/a' }, b: { $ref: '#/definitions/b' } },
+    definitions: { a: { type: 'string' }, b: { type: 'string', description: 'Known' } },
+  };
+  const result = undocumented(schema);
+  assert.equal(result.definitions.a.description, 'UNDOCUMENTED.');
+  assert.equal(result.definitions.b.description, 'Known');
+  assert.deepEqual(result.properties, schema.properties);
+  assert.equal((schema.definitions.a as Schema).description, undefined);
+});
 test('topgrade: reads tables from serde structs', async () => {
   const { definitions } = await topgrade.convert(
     `#[derive(Deserialize)]
@@ -232,6 +244,112 @@ test('jetbrains: types registry keys and settings from their defaults', () => {
     title: 'Label',
     description: 'Label',
   });
+});
+test('jetbrains: uses explicit bundle keys for the exact service accessor', () => {
+  const scan = {
+    registry: new Map<string, string>(),
+    keys: [],
+    settings: [
+      {
+        id: 'editor.test',
+        default: 'false',
+        bundle: 'messages.Editor',
+        titleKey: 'label',
+        descriptionKey: 'help',
+        service: 'EditorState',
+        property: 'logical',
+      },
+    ],
+    messages: new Map([['advanced.setting.editor.test', 'Unrelated']]),
+    bundles: new Map([
+      [
+        'messages.Editor',
+        new Map([
+          ['label', 'Editor label'],
+          ['help', 'Editor help'],
+        ]),
+      ],
+    ]),
+  };
+  assert.equal(jetbrains.convert(scan)['advanced-settings'].properties['editor.test'].description, 'Editor help');
+  const options = jetbrains.options(
+    [
+      {
+        component: 'C',
+        files: ['editor.xml'],
+        service: 'EditorState',
+        accessors: { STORED: 'logical' },
+        options: { STORED: { type: 'boolean' } },
+      },
+      {
+        component: 'Other',
+        files: ['editor.xml'],
+        service: 'Unrelated',
+        accessors: { STORED: 'logical' },
+        options: { STORED: { type: 'boolean' } },
+      },
+    ],
+    scan,
+  );
+  assert.equal(options.properties['editor.xml'].properties.C.properties.STORED.description, 'Editor help');
+  assert.equal(options.properties['editor.xml'].properties.Other.properties.STORED.description, undefined);
+});
+test('jetbrains: nested plugin descriptors resolve their own bundle and properties follow Java continuations', () => {
+  const settings = jetbrains.advancedSettings(
+    xml(
+      '<idea-plugin><resource-bundle>outer.Bundle</resource-bundle><extensions><advancedSetting id="outer"/></extensions><content><module><![CDATA[<idea-plugin><resource-bundle>inner.Bundle</resource-bundle><extensions><advancedSetting id="inner"/></extensions></idea-plugin>]]></module><module><![CDATA[<idea-plugin><extensions><advancedSetting id="unbundled"/></extensions></idea-plugin>]]></module></content></idea-plugin>',
+    ),
+  );
+  assert.deepEqual(
+    settings.map((setting: Record<string, string>) => [setting.id, setting.bundle]),
+    [
+      ['outer', 'outer.Bundle'],
+      ['inner', 'inner.Bundle'],
+      ['unbundled', undefined],
+    ],
+  );
+  const properties = jetbrains.resourceProperties(
+    ['one = first' + '\\', '  continued', 'two: ends' + '\\\\', 'three next', '# comment' + '\\', 'four=last'].join(
+      '\n',
+    ),
+  );
+  assert.deepEqual(
+    [...properties],
+    [
+      ['one', 'firstcontinued'],
+      ['two', 'ends' + '\\'],
+      ['three', 'next'],
+      ['four', 'last'],
+    ],
+  );
+});
+test('jetbrains: HTTP reference text applies only within authentication and certificate settings', () => {
+  const auth = { properties: { 'Client ID': { type: 'string' }, unrelated: { type: 'string' } } };
+  const schema: Schema = {
+    patternProperties: {
+      '.+': { properties: { Security: { properties: { Auth: auth } }, 'Client ID': { type: 'string' } } },
+    },
+  };
+  jetbrains.authDescriptions(
+    schema,
+    '<h2 id="authentication-configuration-parameters">Parameters</h2><dl><dt>Client ID</dt><dd><p>The public identifier.</p></dd></dl>',
+  );
+  assert.equal((auth.properties['Client ID'] as Schema).description, 'The public identifier.');
+  assert.equal(schema.patternProperties['.+'].properties['Client ID'].description, undefined);
+  const certificate = { anyOf: [{ type: 'string' }, { properties: { path: {}, format: {} } }] };
+  const privateEnv: Schema = {
+    patternProperties: {
+      '.+': { properties: { SSLConfiguration: { properties: { clientCertificate: certificate } } } },
+    },
+  };
+  jetbrains.certificateDescriptions(
+    privateEnv,
+    '<tr><td>clientCertificate</td><td>Object</td><td><p>Specify the path and format.</p><p>The supported formats are PEM and DER.</p></td></tr>',
+  );
+  assert.equal(
+    (certificate.anyOf[1] as Schema).properties.format.description,
+    'The supported formats are PEM and DER.',
+  );
 });
 test('systemd: reads keys and types from gperf tables and descriptions from man pages', () => {
   const { service } = systemd.convert(
@@ -695,6 +813,34 @@ case Numeric: return getNativeName(m_settings->numeric());
   assert.equal(schema.properties.Formats.properties.LANG.description, 'Language');
   assert.equal(schema.properties.Formats.properties.LC_NUMERIC.description, 'Numbers');
 });
+test('kde: reads labels bound by Qt Designer and QML to unique KConfig entries', () => {
+  const kcfg =
+    '<kcfg><kcfgfile arg="true"/><group name="Effect"><entry name="Strength" type="Int"/><entry name="Enabled" type="Bool"/></group></kcfg>';
+  const ui =
+    '<ui><widget class="QWidget"><layout class="QFormLayout"><item row="0" column="0"><widget class="QLabel"><property name="text"><string>Effect strength</string></property></widget></item><item row="0" column="1"><widget class="QSpinBox" name="kcfg_Strength"/></item></layout></widget></ui>';
+  const qml = `QQC2.CheckBox {
+    text: i18n("Enable the effect")
+    checked: kcm.settings.enabled
+    onToggled: kcm.settings.enabled = checked
+    KCM.SettingStateBinding {
+        settingName: "Enabled"
+    }
+}`;
+  const { kwinrc } = kde.convert([
+    { file: 'kwin/src/plugins/x/x.kcfg', text: kcfg },
+    { file: 'kwin/src/plugins/x/x.ui', text: ui },
+    { file: 'kwin/src/plugins/x/ui/main.qml', text: qml },
+  ]);
+  assert.equal(kwinrc.properties.Effect.properties.Strength.description, 'Effect strength');
+  assert.equal(kwinrc.properties.Effect.properties.Enabled.description, 'Enable the effect');
+  const wallet = { properties: { Wallet: { properties: { Enabled: {} } } } };
+  kde.walletDescriptions(
+    wallet,
+    'KConfigGroup config(_cfg, QStringLiteral("Wallet"));\n_wcw->_enabled->setChecked(config.readEntry("Enabled", true));',
+    '<ui><widget class="QCheckBox" name="_enabled"><property name="text"><string>Enable wallet</string></property></widget></ui>',
+  );
+  assert.equal((wallet.properties.Wallet.properties.Enabled as Schema).description, 'Enable wallet');
+});
 test('mimir: nests the config descriptor and rejects unknown keys', () => {
   const field = (name: string, fieldType: string, fieldDefaultValue: unknown) => ({
     kind: 'field',
@@ -739,7 +885,8 @@ test('topgrade: describes keys from the example file', () => {
       Misc: { properties: { pre_sudo: {} } },
     },
   };
-  topgradeDescribe(schema, '[misc]\n# Cache credentials.\n# pre_sudo = false\n');
+  topgradeDescribe(schema, '# General settings.\n[misc]\n# Cache credentials.\n# pre_sudo = false\n');
+  assert.equal(schema.definitions.Misc.description, 'General settings.');
   assert.equal(schema.definitions.Misc.properties.pre_sudo.description, 'Cache credentials.');
 });
 
@@ -856,6 +1003,40 @@ test('rabbitmq: maps cuttlefish keys and placeholders', async () => {
   assert.equal(value.description, 'Port.');
 });
 
+test('rabbitmq: uses the exact mapping in the Cuttlefish comment and reference table', async () => {
+  const schema = await rabbitmq.convert(
+    new Map([
+      [
+        'a.schema',
+        '%% Copyright\n\n%% Statistics.\n%% {stats, none},\n\n{mapping, "stats", "rabbit.stats", [{datatype, atom}]}.\n{mapping, "a.port", "x.port", [{datatype, integer}]}.\n{mapping, "unknown", "x.unknown", [{datatype, integer}]}.\n',
+      ],
+    ]),
+    { guides: ['| Key | Documentation |\n| --- | --- |\n| `a.port` | Port number. |\n| `other` | Unrelated. |'] },
+  );
+  assert.equal(schema.properties.stats.description, 'Statistics.');
+  assert.equal(schema.properties['a.port'].description, 'Port number.');
+  assert.equal(schema.properties.unknown.description, undefined);
+});
+test('rabbitmq: prose follows the named assignment and shared setting prose cannot describe another mapping', async () => {
+  const schema = await rabbitmq.convert(
+    new Map([
+      [
+        'a.schema',
+        `{mapping, "limit.absolute", "rabbit.limit", [{datatype, integer}]}.
+%% Bytes.
+%% {limit, 100},
+
+{mapping, "limit.relative", "rabbit.limit", [{datatype, float}]}.
+{mapping, "cache.ttl", "cache.ttl", [{datatype, integer}]}.
+{mapping, "cache.other", "cache.other", [{datatype, integer}]}.`,
+      ],
+    ]),
+    { guides: ['Configure `ttl` in milliseconds.\n\n```ini\ncache.ttl = 5000\ncache.other = 1\n```'] },
+  );
+  assert.equal(schema.properties['limit.relative'].description, undefined);
+  assert.equal(schema.properties['cache.ttl'].description, 'Configure `ttl` in milliseconds.');
+  assert.equal(schema.properties['cache.other'].description, undefined);
+});
 test('neovim: reads options.lua without running it', async () => {
   const { properties: p } = await neovim.convert(`local options = {
   options = {
@@ -922,17 +1103,24 @@ func parseServiceLatency(v any) {
 type Options struct {
   // Network port to listen on.
   Port int
+  Limit int
 }
 func (o *Options) processConfigFileLine(k string, v any) {
 	switch strings.ToLower(k) {
 	case "port":
 		o.Port = int(v.(int64))
+	case "limit":
+		o.Limit = int(v.(int64))
 	default:
 		err := &unknownConfigFieldErr{}
 	}
 }
 `;
-  const schema = await natsServer.convert([source]);
+  const schema = await natsServer.convert([source], {
+    'README.md':
+      '### Limits\n| Property | Description |\n| `limit` | Server limit. |\n### JetStream Server settings\n| `limit` | Unrelated stream limit. |',
+  });
+  assert.equal(schema.properties.limit.description, 'Server limit.');
   assert.deepEqual(schema.properties.port, { type: 'integer', description: 'Network port to listen on.' });
   assert.equal(schema.additionalProperties, false);
 });
@@ -1306,6 +1494,26 @@ test('1password: agent.toml entries take only the documented keys', () => {
   assert.ok(!new Ajv({ strict: false }).validate(environments, { mount_paths: '.env' }));
 });
 
+test('1password: locked subchart parameter text and README paths only augment actual values', () => {
+  const schema = onePasswordHelm.values(
+    'redis:\n  image:\n    tag: latest\nscim:\n  credentials:\n    volume:\n      enabled: true\n',
+    'chart',
+  );
+  onePasswordHelm.describeValues(
+    schema,
+    onePasswordHelm.parameterDocs('## @skip image.tag Redis image tag\n## @param unknown [string] Unused'),
+    'redis',
+  );
+  onePasswordHelm.describeValues(
+    schema,
+    onePasswordHelm.readmeDocs(
+      '### scim\n| Key | Type | Default | Description |\n| credentialsVolume | object | {} | Credentials volume. |',
+    ),
+  );
+  assert.equal(schema.properties.redis.properties.image.properties.tag.description, 'Redis image tag');
+  assert.equal(schema.properties.redis.properties.unknown, undefined);
+  assert.equal(schema.properties.scim.properties.credentials.properties.volume.description, 'Credentials volume.');
+});
 test('1password: chart values from comments and defaults, CRDs as manifests', () => {
   const helm = onePasswordHelm;
   const source = `# -- The port

@@ -56,6 +56,7 @@ for (name in names) {
     def defaults = null
     try { def constructor = bean.getDeclaredConstructor(); constructor.accessible = true; defaults = constructor.newInstance() } catch (Throwable ignored) {}
     def options = [:]
+    def accessors = [:]
     for (MutableAccessor accessor in XmlSerializerUtil.getAccessors(bean)) {
       def tag = accessor.getAnnotation(OptionTag) ?: accessor.getAnnotation(Attribute)
       def option = schemaOf(accessor.valueClass)
@@ -66,10 +67,12 @@ for (name in names) {
         else if (value instanceof Boolean || value instanceof Number) option.default = value
         else if (value instanceof String && !personal.any { it && value.contains(it) }) option.default = value
       } catch (Throwable ignored) {}
-      options[tag?.value() ?: accessor.name] = option
+      def key = tag?.value() ?: accessor.name
+      options[key] = option
+      accessors[key] = accessor.name
     }
     if (options) components << [component: state.name(), files: state.storages().collect { it.value() ?: it.file() }.findAll(),
-      deprecated: deprecated(type), options: options]
+      deprecated: deprecated(type), service: type.name, accessors: accessors, options: options]
   } catch (Throwable ignored) {}
 }
 new File(System.getenv("SCHEMA_OUTPUT")).text = new Gson().toJson(components)

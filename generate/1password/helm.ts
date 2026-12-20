@@ -96,6 +96,83 @@ function node(value: unknown, path: string[], docs: Map<string, string[]>): Sche
   return out;
 }
 
+// Apply an exact values path only to properties that the chart actually publishes. Documentation is a fallback
+// for missing text, never a source of additional properties or defaults.
+export function describeValues(schema: Schema, docs: Map<string, string>, prefix = ''): void {
+  for (const [key, description] of docs) {
+    const parts = [prefix, key].filter(Boolean).join('.').split('.');
+    const property = parts.reduce<Schema | undefined>((node, part) => node?.properties?.[part], schema);
+    if (property && !property.description && description) property.description = description;
+  }
+}
+
+// Helm charts document individual paths in @param (and @skip) lines, optionally carrying metadata brackets.
+export function parameterDocs(source: string): Map<string, string> {
+  const docs = new Map(
+    [...source.matchAll(/^\s*#+\s*@(param|skip)\s+([\w.-]+)\s+(.+)$/gm)].map(([, , key, text]) => [
+      key,
+      text.replace(/^(?:\[[^\]]+\]\s*)+/, '').trim(),
+    ]),
+  );
+  const lines = source.split(/\r?\n/);
+  for (const [index, line] of lines.entries()) {
+    const group = line.match(/^([\w-]+):\s*$/)?.[1];
+    if (!group || docs.has(group) || ![...docs.keys()].some(key => key.startsWith(`${group}.`))) continue;
+    const prose: string[] = [];
+    for (let at = index - 1; at >= 0; at--) {
+      const comment = lines[at].match(/^##\s*(.*)$/);
+      if (!comment) break;
+      if (comment[1] && !/^(@(?:param|skip|extra)|ref:)/.test(comment[1]))
+        prose.unshift(comment[1].replace(/^@section\s+/, ''));
+    }
+    if (prose.length) docs.set(group, prose.join(' '));
+  }
+  return docs;
+}
+
+// The SCIM chart's Values tables are grouped under scim and redis, with nested headings naming objects.
+export function readmeDocs(source: string): Map<string, string> {
+  const result = new Map<string, string>();
+  let section = '';
+  let nested = '';
+  let table = false;
+  for (const line of source.split(/\r?\n/)) {
+    const heading = line.match(/^(#{2,4})\s+([\w.-]+)\s*$/);
+    if (heading) {
+      table = false;
+      if (heading[1].length <= 3) {
+        section = ['scim', 'redis'].includes(heading[2]) ? heading[2] : '';
+        nested = '';
+      } else nested = heading[2];
+      continue;
+    }
+    if (/^\|\s*Key\s*\|\s*Type\s*\|\s*Default\s*\|\s*Description\s*\|/.test(line)) {
+      table = true;
+      continue;
+    }
+    if (!line.startsWith('|')) {
+      table = false;
+      continue;
+    }
+    if (!section || !table) continue;
+    const cells = line
+      .split(/(?<!\\)\|/)
+      .slice(1, -1)
+      .map(cell => cell.trim());
+    if (cells.length !== 4 || !/^[\w.]+$/.test(cells[0])) continue;
+    const description = cells[3].replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
+    const parts = [section, nested, cells[0]].filter(Boolean);
+    result.set(parts.join('.'), description);
+    // Older SCIM guides name the two credential containers before they moved under `credentials`. The
+    // description still applies to the container; child names are applied only when they still exist.
+    if (section === 'scim' && ['credentialsVolume', 'credentialsSecrets'].includes(parts[1])) {
+      const mode = parts[1] === 'credentialsVolume' ? 'volume' : 'secrets';
+      result.set(['scim', 'credentials', mode, ...parts.slice(2)].join('.'), description);
+    }
+  }
+  return result;
+}
+
 // The values of a chart. Every object stays open: charts pass values on to templates and subcharts.
 export function values(source: string, title: string): Schema {
   const counter = new LineCounter();

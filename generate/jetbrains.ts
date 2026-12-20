@@ -24,6 +24,7 @@ const BUNDLED: Record<string, RegExp> = {
 };
 // The published table of platform properties: [key, default, description] per row.
 const REFERENCE = 'https://www.jetbrains.com/help/pycharm/file-idea-properties.html';
+const HTTP_HELP = 'https://www.jetbrains.com/help/idea';
 
 interface FeedEntry {
   build: string;
@@ -39,8 +40,9 @@ async function feed(code: string): Promise<FeedEntry[]> {
   return Object.values<FeedEntry[]>(list)[0];
 }
 
-// The lines of a Java properties file as key and value. Continued lines are joined and `\uXXXX` read.
-const properties = (text: string): Map<string, string> =>
+// Registry parsing also determines types and defaults. Keep its existing interpretation while improving the
+// independent message-bundle parser for UI descriptions.
+const registryProperties = (text: string): Map<string, string> =>
   new Map(
     text
       .replace(/\\\r?\n\s*/g, '')
@@ -55,6 +57,30 @@ const properties = (text: string): Map<string, string> =>
       ]),
   );
 
+// Java properties permit escaped delimiters and whitespace separators as well as `=`; the bundles use all of them.
+export function resourceProperties(text: string): Map<string, string> {
+  const decode = (value: string) =>
+    value.replace(/\\(?:u([0-9a-fA-F]{4})|(.))/g, (_, hex, char) =>
+      hex
+        ? String.fromCharCode(Number.parseInt(hex, 16))
+        : (({ n: '\n', r: '\r', t: '\t', f: '\f' } as Record<string, string>)[char] ?? char),
+    );
+  const found = new Map<string, string>();
+  const logical: string[] = [];
+  for (const line of text.split(/\r?\n/)) {
+    const prior = logical.at(-1);
+    if (prior && !/^\s*[#!]/.test(prior) && /(?:^|[^\\])(?:\\\\)*\\$/.test(prior))
+      logical[logical.length - 1] = prior.slice(0, -1) + line.trimStart();
+    else logical.push(line);
+  }
+  for (const line of logical) {
+    if (/^\s*[#!]/.test(line)) continue;
+    const entry = line.match(/^\s*((?:\\.|[^\\\s=:])+)(?:\s*[=:]\s*|\s+)?(.*)$/);
+    if (entry) found.set(decode(entry[1]), decode(entry[2]));
+  }
+  return found;
+}
+
 // The attributes of every `<tag …>` in a plugin descriptor, and in the descriptors it carries as CDATA inside
 // `<content><module name="…">`.
 const elements = (root: Element, tag: string): Record<string, string>[] =>
@@ -62,6 +88,21 @@ const elements = (root: Element, tag: string): Record<string, string>[] =>
     if (element.name === tag) return [element.attributes];
     return element.text.trim().startsWith('<') ? elements(parse(element.text), tag) : [];
   });
+
+// An embedded module descriptor has its own resource bundle declaration. Do not assign the containing plugin's
+// bundle to settings in that descriptor; the conventional key can still be resolved if it is unambiguous.
+export function advancedSettings(root: Element): Record<string, string>[] {
+  const bundle = root.children.find(child => typeof child !== 'string' && child.name === 'resource-bundle');
+  const resourceBundle = typeof bundle !== 'string' ? bundle?.line : undefined;
+  return root.find(['advancedSetting', 'module']).flatMap(element => {
+    if (element.name === 'advancedSetting') {
+      const setting = element.attributes;
+      if (!setting.id) return [];
+      return [resourceBundle && !setting.bundle ? { ...setting, bundle: resourceBundle } : setting];
+    }
+    return element.text.trim().startsWith('<') ? advancedSettings(parse(element.text)) : [];
+  });
+}
 
 // A registry or setting value is text; its default tells what kind. `[a|b*|c]` is a choice, `*` marking the default.
 function typed(value: string | undefined): Schema {
@@ -90,6 +131,7 @@ interface Scan {
   settings: Record<string, string>[];
   // The labels of the advanced settings.
   messages: Map<string, string>;
+  bundles?: Map<string, Map<string, string>>;
   // The JSON Schemas the IDE ships, by published name.
   bundled: Record<string, Schema>;
   // Classes that carry `@State`, which store the options.
@@ -98,12 +140,30 @@ interface Scan {
 
 const byKey = ([a]: [string, unknown], [b]: [string, unknown]) => (a < b ? -1 : 1);
 
+// AdvancedSettingBean resolves titleKey and descriptionKey in its declared resource bundle. If none is named,
+// use only an unambiguous conventional advanced-setting message collected from the jars.
+function settingDescription(
+  setting: Record<string, string>,
+  messages: Map<string, string>,
+  bundles?: Map<string, Map<string, string>>,
+) {
+  const bundle = setting.bundle ? bundles?.get(setting.bundle) : undefined;
+  const get = (key: string) => (setting.bundle && bundles ? bundle?.get(key) : messages.get(key));
+  const title = get(setting.titleKey || `advanced.setting.${setting.id}`);
+  const description = get(setting.descriptionKey || `advanced.setting.${setting.id}.description`) || title;
+  return { title, description };
+}
+
 export function convert({
   registry,
   keys,
   settings,
   messages,
-}: Pick<Scan, 'registry' | 'keys' | 'settings' | 'messages'>): Record<'registry' | 'advanced-settings', Schema> {
+  bundles,
+}: Pick<Scan, 'registry' | 'keys' | 'settings' | 'messages' | 'bundles'>): Record<
+  'registry' | 'advanced-settings',
+  Schema
+> {
   const object = (title: string, entries: [string, Schema][]) =>
     document({ title, properties: Object.fromEntries(entries.sort(byKey)) });
   const fromFile = [...registry]
@@ -119,11 +179,11 @@ export function convert({
     key,
     { ...typed(defaultValue), ...(description && { description }) },
   ]);
-  const advanced = settings.map(({ id, default: value, enumClass }): [string, Schema] => {
+  const advanced = settings.map((setting): [string, Schema] => {
+    const { id, default: value, enumClass } = setting;
     // An enum's constants are in a class file: only its default name is known here.
     const schema = enumClass ? { type: 'string', default: value } : typed(value);
-    const title = messages.get(`advanced.setting.${id}`);
-    const description = messages.get(`advanced.setting.${id}.description`) || title;
+    const { title, description } = settingDescription(setting, messages, bundles);
     return [id, { ...schema, ...(title && { title }), ...(description && { description }) }];
   });
   return {
@@ -161,14 +221,24 @@ export function platform(file: string, rows: string[][]): Schema {
 }
 
 // The jars of an IDE, which hold registry keys, advanced settings, their labels and the schemas it ships.
-async function scan(home: string): Promise<Scan> {
+export async function scan(home: string): Promise<Scan> {
   const found: Scan = {
     registry: new Map(),
     keys: [],
     settings: [],
     messages: new Map(),
+    bundles: new Map(),
     bundled: {},
     stateClasses: new Set(),
+  };
+  const ambiguous = new Set<string>();
+  const addMessage = (target: Map<string, string>, scope: string, key: string, value: string) => {
+    const identity = `${scope}\0${key}`;
+    if (ambiguous.has(identity)) return;
+    if (target.has(key) && target.get(key) !== value) {
+      target.delete(key);
+      ambiguous.add(identity);
+    } else target.set(key, value);
   };
   const jars = ['lib', 'plugins', 'modules']
     .filter(directory => fs.existsSync(path.join(home, directory)))
@@ -186,16 +256,21 @@ async function scan(home: string): Promise<Scan> {
       if (/^(META-INF\/)?[^/]+\.xml$/.test(name)) {
         const xml = parse(await text());
         found.keys.push(...elements(xml, 'registryKey').filter(e => e.key));
-        found.settings.push(...elements(xml, 'advancedSetting').filter(e => e.id));
+        found.settings.push(...advancedSettings(xml));
       } else if (name.endsWith('.class') && !name.startsWith('META-INF/')) {
         // A class that carries @State names the annotation in its constants, so no class needs parsing.
         if ((await zip.files[name].async('nodebuffer')).includes('Lcom/intellij/openapi/components/State;'))
           found.stateClasses.add(name.slice(0, -6).replaceAll('/', '.'));
       } else if (name === 'misc/registry.properties') {
-        for (const [key, value] of properties(await text())) found.registry.set(key, value);
+        for (const [key, value] of registryProperties(await text())) found.registry.set(key, value);
       } else if (/^messages\/.*\.properties$/.test(name)) {
-        for (const [key, value] of properties(await text()))
-          if (key.startsWith('advanced.setting.')) found.messages.set(key, value);
+        const bundleName = name.slice(0, -'.properties'.length).replaceAll('/', '.');
+        const bundle = found.bundles?.get(bundleName) || new Map<string, string>();
+        found.bundles?.set(bundleName, bundle);
+        for (const [key, value] of resourceProperties(await text())) {
+          addMessage(bundle, bundleName, key, value);
+          if (key.startsWith('advanced.setting.')) addMessage(found.messages, '', key, value);
+        }
       } else {
         for (const [published, pattern] of Object.entries(BUNDLED))
           if (pattern.test(name)) found.bundled[published] = JSON.parse(await text());
@@ -211,18 +286,39 @@ interface Component {
   // The storage files that hold it.
   files: string[];
   deprecated?: boolean;
+  // The actual service class and its accessor names, before @OptionTag renames them.
+  service?: string;
+  accessors?: Record<string, string>;
   options: Record<string, Schema>;
 }
 
 // {storage file: {component: {option: …}}}: the JSON view of the XML files under `options/` and `.idea/`.
-export function options(components: Component[]): Schema {
+export function options(components: Component[], scan?: Pick<Scan, 'settings' | 'messages' | 'bundles'>): Schema {
+  const texts = new Map<string, string>();
+  const ambiguous = new Set<string>();
+  for (const setting of scan?.settings || []) {
+    if (!setting.service || !setting.property) continue;
+    const description = settingDescription(setting, scan?.messages as Map<string, string>, scan?.bundles).description;
+    const key = `${setting.service}\0${setting.property}`;
+    if (!description || ambiguous.has(key)) continue;
+    if (texts.has(key) && texts.get(key) !== description) {
+      texts.delete(key);
+      ambiguous.add(key);
+    } else texts.set(key, description);
+  }
   const files: Record<string, Record<string, Schema>> = {};
-  for (const { component, files: storages, deprecated, options } of components) {
+  for (const { component, files: storages, deprecated, service, accessors, options } of components) {
     for (const file of storages) {
       const views = (files[file] ||= {});
       const view = (views[component] ||= { type: 'object', properties: {}, ...(deprecated && { deprecated }) });
-      for (const [name, { default: value, ...schema }] of Object.entries(options))
-        view.properties[name] = { ...schema, ...(value !== undefined && { default: value }) };
+      for (const [name, { default: value, ...schema }] of Object.entries(options)) {
+        const description = service && accessors?.[name] && texts.get(`${service}\0${accessors[name]}`);
+        view.properties[name] = {
+          ...schema,
+          ...(description && !schema.description && { description }),
+          ...(value !== undefined && { default: value }),
+        };
+      }
     }
   }
   return document({
@@ -307,6 +403,90 @@ function productInfo(home: string, code: string): ProductInfo {
   return info;
 }
 
+// The OAuth reference uses definition-list entries whose terms are the literal JSON property names.
+// Restrict their use to the Auth configuration tree, including alternatives of its nested schemas.
+export function authDescriptions(schema: Schema, html: string): void {
+  const section = html.match(
+    /<h[23]\b[^>]*id="authentication-configuration-parameters"[^>]*>[\s\S]*?<\/h[23]>\s*(<dl\b[\s\S]*?<\/dl>)/,
+  )?.[1];
+  if (!section) return;
+  const terms = parse(section, { html: true }).find(['dt', 'dd']);
+  const described = new Map<string, string>();
+  for (let i = 0; i + 1 < terms.length; i++) {
+    if (terms[i].name !== 'dt' || terms[i + 1].name !== 'dd') continue;
+    const body = terms[i + 1];
+    const text =
+      body
+        .find('p')
+        .map(paragraph => paragraph.line)
+        .filter(Boolean)
+        .join('\n') || body.line;
+    if (text) described.set(terms[i].line, text);
+  }
+  const intro = html.match(/<h1\b[^>]*>OAuth 2\.0 authorization<\/h1>\s*(<p\b[^>]*>[\s\S]*?<\/p>)/)?.[1];
+  const idToken = html.match(/<h[23]\b[^>]*id="use-id-token"[^>]*>[\s\S]*?<\/h[23]>\s*(<p\b[^>]*>[\s\S]*?<\/p>)/)?.[1];
+  if (idToken) described.set('Use ID Token', parse(idToken, { html: true }).line);
+  for (const [parent, key] of [
+    ['Type', 'Token'],
+    ['Type', 'ID Token'],
+    ['PKCE', 'Code Challenge Method'],
+    ['PKCE', 'Code Verifier'],
+  ]) {
+    const text = described
+      .get(parent)
+      ?.split('\n')
+      .find(line => line.includes(`"${key}"`));
+    if (text) described.set(key, text);
+  }
+  const visit = (node: Schema) => {
+    for (const [key, value] of Object.entries<Schema>(node.properties || {})) {
+      const description = described.get(key);
+      if (description && !value.description && !value.markdownDescription) value.description = description;
+      visit(value);
+    }
+    for (const value of Object.values<Schema>(node.patternProperties || {})) visit(value);
+    for (const value of [...(node.anyOf || []), ...(node.oneOf || []), ...(node.allOf || [])]) visit(value);
+    if (node.items && typeof node.items === 'object' && !Array.isArray(node.items)) visit(node.items);
+  };
+  for (const environment of Object.values<Schema>(schema.patternProperties || {})) {
+    const security = environment.properties?.Security;
+    const auth = security?.properties?.Auth;
+    if (auth) {
+      if (intro) {
+        const description = parse(intro, { html: true }).line;
+        if (!auth.description) auth.description = description;
+        if (!security.description && Object.keys(security.properties).length === 1) security.description = description;
+      }
+      visit(auth);
+    }
+  }
+}
+
+// The private environment uses the reference's clientCertificate and clientCertificateKey objects. Their path
+// and format are described in the row for that exact attribute, not in the OAuth settings.
+export function certificateDescriptions(schema: Schema, html: string): void {
+  const rows = [...html.matchAll(/<tr\b[^>]*>[\s\S]*?<\/tr>/g)].map(match =>
+    parse(match[0], { html: true }).find('td'),
+  );
+  for (const environment of Object.values<Schema>(schema.patternProperties || {})) {
+    const ssl = environment.properties?.SSLConfiguration?.properties;
+    if (!ssl) continue;
+    for (const key of ['clientCertificate', 'clientCertificateKey']) {
+      const row = rows.find(cells => cells[0]?.line === key && cells.length === 3);
+      if (!row) continue;
+      const prose = row[2].find('p').map(paragraph => paragraph.line);
+      const path = prose.find(text => text.includes('path') && text.includes('format'));
+      const format = prose.find(text => text.includes('supported formats'));
+      for (const branch of ssl[key]?.anyOf || []) {
+        if (path && branch.properties?.path && !branch.properties.path.description)
+          branch.properties.path.description = path;
+        if (format && branch.properties?.format && !branch.properties.format.description)
+          branch.properties.format.description = format;
+      }
+    }
+  }
+}
+
 // Shipped schemas are draft-04 or spell draft-07 several ways. Nothing in them differs between the two.
 function draft07(schemas: Record<string, Schema>): void {
   for (const schema of Object.values(schemas)) if (/draft-0[47]\/schema/.test(schema.$schema)) schema.$schema = DIALECT;
@@ -331,12 +511,29 @@ export function jetbrains(app: string, code: string) {
       const found = await scan(home);
       const schemas = convert(found);
       draft07(found.bundled);
+      const helpVersion = info.version.match(/^\d+\.\d+/)?.[0];
+      const help = async (file: string) => {
+        if (!helpVersion) return '';
+        try {
+          return await context.download(`${HTTP_HELP}/${helpVersion}/${file}`);
+        } catch (error) {
+          if (error instanceof Error && error.message.startsWith('404 ')) return '';
+          throw error;
+        }
+      };
+      if (found.bundled['http-client-env'])
+        authDescriptions(found.bundled['http-client-env'], await help('oauth-2-0-authorization.html'));
+      if (found.bundled['http-client-private-env'])
+        certificateDescriptions(
+          found.bundled['http-client-private-env'],
+          await help('http-client-in-product-code-editor.html'),
+        );
       return {
         schemas: {
           ...schemas,
           'advanced-settings': undocumented(schemas['advanced-settings']),
           'idea-properties': platform(fs.readFileSync(path.join(home, 'bin/idea.properties'), 'utf8'), reference(page)),
-          options: undocumented(options(dump(home, info, context.work, found.stateClasses))),
+          options: undocumented(options(dump(home, info, context.work, found.stateClasses), found)),
           ...Object.fromEntries(
             Object.entries(found.bundled).map(([name, schema]) => [
               name,
