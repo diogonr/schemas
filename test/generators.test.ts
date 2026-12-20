@@ -1610,6 +1610,8 @@ int config_parse_x(const char *rvalue) {
     )('config_parse_x');
   assert.deepEqual(await dump('PATH'), { type: 'string' });
   assert.deepEqual(await dump('SECONDS'), { type: ['string', 'number'] });
+  assert.deepEqual(await dump('TAGS'), { type: ['string', 'number'] });
+  assert.deepEqual(await dump('OPERATIONS'), { type: 'string' });
   assert.equal(await dump('CONDITION'), undefined);
   await assert.rejects(dump('NEW'), /Unknown label/);
 
