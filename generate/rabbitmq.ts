@@ -1,5 +1,7 @@
 // RabbitMQ publishes no schema. Its cuttlefish schemas are what it checks rabbitmq.conf against.
+
 import path from 'node:path';
+import { undocumented } from '../lib/docs.ts';
 import type { Schema } from '../lib/emit.ts';
 import { cli, defineGenerator, type Output } from '../lib/generator.ts';
 import { document, escapeRegExp } from '../lib/shape.ts';
@@ -77,7 +79,7 @@ function term(node: Node): Term {
 }
 
 // The `%` lines that end a text.
-const TRAILING_COMMENT = /(?:^%.*\n)*(?![\s\S])/m;
+const TRAILING_COMMENT = /(?:^[ \t]*%.*\n)*(?![\s\S])/m;
 // A section banner, an editor's mode line or a licence header.
 const HEADER = /^\s*([=-]{3,}|vim:|-\*-)|Mozilla Public/;
 
@@ -88,7 +90,7 @@ function comment(before: string): string {
   let lines = block
     .split('\n')
     .filter(Boolean)
-    .map(line => line.replace(/^%+ ?/, ''));
+    .map(line => line.replace(/^\s*%+ ?/, ''));
   const doc = lines.findIndex(line => line.startsWith('@doc'));
   if (doc >= 0) lines = lines.slice(doc);
   else if (block.length === before.length || lines.some(line => HEADER.test(line))) return '';
@@ -331,7 +333,7 @@ const generator = defineGenerator({
   versions: githubReleases(REPOSITORY, { versioning: semverVersioning }),
   sources: {},
   async convert(_, context) {
-    return { schemas: { rabbitmq: await convert(await context.tree(FILES)) } };
+    return { schemas: { rabbitmq: undocumented(await convert(await context.tree(FILES))) } };
   },
   expect: incomplete,
   source: context => `https://github.com/${REPOSITORY}/tree/${context.ref}/deps`,

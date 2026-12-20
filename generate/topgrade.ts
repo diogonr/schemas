@@ -1,4 +1,5 @@
 // topgrade publishes no schema. topgrade.toml is read into the serde structs of config.rs.
+import { undocumented } from '../lib/docs.ts';
 import { DIALECT, type Schema } from '../lib/emit.ts';
 import { cli, defineGenerator } from '../lib/generator.ts';
 import { document, integer } from '../lib/shape.ts';
@@ -188,7 +189,7 @@ const generator = defineGenerator({
   versions: githubReleases(REPOSITORY, { newestTag: {} }),
   sources: { config: 'src/config.rs', step: 'src/step.rs', example: 'config.example.toml' },
   async convert({ config, step, example }) {
-    return { schemas: { topgrade: rooted(describe(await convert(config, step), example)) } };
+    return { schemas: { topgrade: undocumented(rooted(describe(await convert(config, step), example))) } };
   },
   expect({ schemas: { topgrade } }) {
     const { Misc, Step } = topgrade.definitions;

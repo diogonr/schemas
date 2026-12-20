@@ -1,5 +1,6 @@
 // freedesktop.org specifies these files in prose and tables, with no machine-readable schema. A schema describes the
 // JSON view of an ini-like file, { "Group": { Key: value } }, or of an environment as { VARIABLE: value }.
+import { undocumented } from '../lib/docs.ts';
 import type { Schema } from '../lib/emit.ts';
 import { cli, defineGenerator } from '../lib/generator.ts';
 import { document, ini, many } from '../lib/shape.ts';
@@ -147,7 +148,11 @@ export function userDirs(defaults: string): Schema {
   const properties = Object.fromEntries(
     [...defaults.matchAll(/^([A-Z]+)=(.+)$/gm)].map(([, name, directory]) => [
       `XDG_${name}_DIR`,
-      { type: 'string', default: `$HOME/${directory}` },
+      {
+        type: 'string',
+        default: `$HOME/${directory}`,
+        description: `User directory for ${directory}. The default path is relative to the home directory and localized by xdg-user-dirs.`,
+      },
     ]),
   );
   return document({ title: 'user-dirs.dirs', properties });
@@ -184,7 +189,7 @@ const generator = defineGenerator({
       desktop: convert(desktop),
       mimeapps: mimeapps(apps),
       basedir: environment(basedir),
-      'user-dirs': userDirs(dirs),
+      'user-dirs': undocumented(userDirs(dirs)),
       'icon-theme': theme(icons, 'index.theme (icons)', 'Icon Theme'),
       'sound-theme': theme(sounds, 'index.theme (sounds)', 'Sound Theme'),
     },

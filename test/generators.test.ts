@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { Ajv } from 'ajv';
 import { choices } from '../generate/podman/choices.ts';
+import { undocumented } from '../lib/docs.ts';
 import { nest, type Schema } from '../lib/emit.ts';
 import { minimize } from '../lib/minimize.ts';
 import { generator } from './load.ts';
@@ -125,6 +126,23 @@ const compatibility = std.StaticStringMap(cli.CompatibilityHandler(Config)).init
   assert.equal(properties.limit.type, 'integer');
   assert.equal(properties['old-size'].deprecated, true);
 });
+test('description fallback preserves upstream text, references and defaults', () => {
+  const schema = {
+    properties: {
+      known: { type: 'string', description: 'Upstream text.' },
+      unknown: { type: 'object', default: { description: 'data' }, properties: { nested: { type: 'integer' } } },
+      reference: { $ref: '#/definitions/key' },
+    },
+    definitions: { key: { type: 'string', description: 'Referenced text.' } },
+  };
+  const labeled = undocumented(schema);
+  assert.equal(labeled.properties.known.description, 'Upstream text.');
+  assert.equal(labeled.properties.unknown.description, 'UNDOCUMENTED.');
+  assert.equal(labeled.properties.unknown.properties.nested.description, 'UNDOCUMENTED.');
+  assert.equal(labeled.properties.reference.description, undefined);
+  assert.deepEqual(labeled.properties.unknown.default, { description: 'data' });
+  assert.equal(Object.hasOwn(schema.properties.unknown, 'description'), false);
+});
 test('topgrade: reads tables from serde structs', async () => {
   const { definitions } = await topgrade.convert(
     `#[derive(Deserialize)]
@@ -207,7 +225,12 @@ test('jetbrains: types registry keys and settings from their defaults', () => {
   assert.deepEqual(out.registry.properties['a.limit'], { type: 'integer', default: 100, description: 'Max' });
   assert.deepEqual(out.registry.properties['a.mode'], { type: 'string', enum: ['x', 'y'], default: 'y' });
   assert.equal(out.registry.properties['b.on'].type, 'boolean');
-  assert.deepEqual(out['advanced-settings'].properties.s, { type: 'string', default: 'ONE', title: 'Label' });
+  assert.deepEqual(out['advanced-settings'].properties.s, {
+    type: 'string',
+    default: 'ONE',
+    title: 'Label',
+    description: 'Label',
+  });
 });
 test('systemd: reads keys and types from gperf tables and descriptions from man pages', () => {
   const { service } = systemd.convert(
@@ -604,6 +627,33 @@ test('kde: reads groups and keys from kcfg files', () => {
   });
   assert.deepEqual(kwinrc.properties.Windows.properties.Level, { type: 'integer', minimum: 0, maximum: 4, default: 1 });
 });
+test('kde: uses translated labels from actual device and locale control bindings', () => {
+  const labels = kde.deviceLabels([
+    `text: i18ndc("kcmmouse", "@option:check", "Invert scroll direction")
+checked: root.device?.naturalScroll ?? false
+onToggled: { root.device.naturalScroll = checked }
+text: i18ndc("kcmmouse", "@option:check", "Unrelated")
+checked: root.device?.enabled ?? false`,
+  ]);
+  assert.deepEqual([...labels], [['naturalscroll', 'Invert scroll direction']]);
+  const kcfg = `<kcfg><kcfgfile name="plasma-localerc"/><group name="Formats">
+  <entry name="lang" key="LANG" type="String"/><entry name="numeric" key="LC_NUMERIC" type="String"/>
+</group></kcfg>`;
+  const schema = kde.convert([{ file: 'region.kcfg', text: kcfg }])['plasma-localerc'];
+  kde.localeDescriptions(
+    schema,
+    kcfg,
+    `
+{i18nc("@info:title", "Language"), SettingType::Lang}
+{i18nc("@info:title", "Numbers"), SettingType::Numeric}
+case Language: break;
+case Lang: return getNativeName(m_settings->langWithFallback());
+case Numeric: return getNativeName(m_settings->numeric());
+`,
+  );
+  assert.equal(schema.properties.Formats.properties.LANG.description, 'Language');
+  assert.equal(schema.properties.Formats.properties.LC_NUMERIC.description, 'Numbers');
+});
 test('mimir: nests the config descriptor and rejects unknown keys', () => {
   const field = (name: string, fieldType: string, fieldDefaultValue: unknown) => ({
     kind: 'field',
@@ -793,12 +843,18 @@ test('freedesktop: reads desktop entry tables and environment defaults', () => {
       .join('')}</section>`,
   );
   assert.equal(environment.properties.XDG_DATA_HOME.default, '$HOME/x');
+  const dirs = freedesktop.userDirs('DOWNLOAD=Downloads\n');
+  assert.match(dirs.properties.XDG_DOWNLOAD_DIR.description, /Downloads/);
 });
 
 test('nats: reads types and strictness from the parser', async () => {
   const source = `
 func parseServiceLatency(v any) {
 	v, ok := latency["subject"]
+}
+type Options struct {
+  // Network port to listen on.
+  Port int
 }
 func (o *Options) processConfigFileLine(k string, v any) {
 	switch strings.ToLower(k) {
@@ -810,7 +866,7 @@ func (o *Options) processConfigFileLine(k string, v any) {
 }
 `;
   const schema = await natsServer.convert([source]);
-  assert.deepEqual(schema.properties.port, { type: 'integer' });
+  assert.deepEqual(schema.properties.port, { type: 'integer', description: 'Network port to listen on.' });
   assert.equal(schema.additionalProperties, false);
 });
 
@@ -1183,6 +1239,7 @@ image:
   # storageClass for the volume
   # storageClass: fast
   pullPolicy: IfNotPresent
+  registry: local # Registry host
 # -- Requests and limits
 resources:
   requests:
@@ -1197,6 +1254,7 @@ hosts:
   assert.deepEqual(port, { type: 'integer', description: 'The port', default: 443 });
   assert.deepEqual(image.properties.tag, { type: 'string', description: 'Tag to pull' });
   assert.equal(image.properties.pullPolicy.description, undefined);
+  assert.equal(image.properties.registry.description, 'Registry host');
   assert.equal(resources.properties, undefined);
   assert.equal(hosts.type, 'array');
   const accepts = new Ajv({ strict: false }).compile(schema);
