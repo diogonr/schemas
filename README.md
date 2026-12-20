@@ -105,6 +105,10 @@ file names of each schema, the generator's commit and method, the SHA-256 of eve
 which counts properties left untyped or without a description and objects that accept unknown keys. It does not list
 upstream settings a generator skipped.
 
+Some generators label known keys whose source provides no documentation as `UNDOCUMENTED.`. The metadata coverage
+counts the presence of a description, including this marker. To measure genuine upstream documentation coverage,
+exclude marker-only descriptions from the documented count.
+
 ## Format files
 
 A schema checks the JSON view of a file, not how that view is written back as the file, and SchemaStore's validator
