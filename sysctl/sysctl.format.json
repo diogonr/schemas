@@ -2,8 +2,8 @@
   "$schema": "https://raw.githubusercontent.com/diogonr/schemas/main/format.schema.json",
   "syntax": "sysctl",
   "upstream": {
-    "url": "https://github.com/torvalds/linux/tree/v7.3",
-    "version": "v7.3"
+    "url": "https://github.com/torvalds/linux/tree/v7.4",
+    "version": "v7.4"
   },
   "defaults": {
     "repeat": "last-wins",
@@ -1261,11 +1261,6 @@
       "x-source": "source",
       "x-docs": "sysctl.d(5)"
     },
-    "kernel.sg-big-buff": {
-      "repeat": "last-wins",
-      "x-source": "source",
-      "x-docs": "sysctl.d(5)"
-    },
     "kernel.shm_next_id": {
       "repeat": "last-wins",
       "x-source": "source",
@@ -1592,6 +1587,11 @@
       "x-docs": "sysctl.d(5)"
     },
     "net.core.message_cost": {
+      "repeat": "last-wins",
+      "x-source": "source",
+      "x-docs": "sysctl.d(5)"
+    },
+    "net.core.neigh_inherit_init_net": {
       "repeat": "last-wins",
       "x-source": "source",
       "x-docs": "sysctl.d(5)"
@@ -3052,26 +3052,6 @@
       "x-docs": "sysctl.d(5)"
     },
     "net.iw_cm.default_backlog": {
-      "repeat": "last-wins",
-      "x-source": "source",
-      "x-docs": "sysctl.d(5)"
-    },
-    "net.llc.llc2.timeout.ack": {
-      "repeat": "last-wins",
-      "x-source": "source",
-      "x-docs": "sysctl.d(5)"
-    },
-    "net.llc.llc2.timeout.busy": {
-      "repeat": "last-wins",
-      "x-source": "source",
-      "x-docs": "sysctl.d(5)"
-    },
-    "net.llc.llc2.timeout.p": {
-      "repeat": "last-wins",
-      "x-source": "source",
-      "x-docs": "sysctl.d(5)"
-    },
-    "net.llc.llc2.timeout.rej": {
       "repeat": "last-wins",
       "x-source": "source",
       "x-docs": "sysctl.d(5)"
