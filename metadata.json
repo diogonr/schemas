@@ -3,7 +3,7 @@
   "version": "v2.15.4",
   "source": "https://raw.githubusercontent.com/nats-io/nats-server/v2.15.4/server/opts.go",
   "generator": {
-    "revision": "7b4cb9f49955b0587413033b866a4118e7bb07b6df0ec435753053b6bdcee06f",
+    "revision": "6e2f871926265bb07a6ec9938beccd655262729cced6d260a2041c1a6448169c",
     "method": "server/opts.go"
   },
   "sources": [
@@ -27,8 +27,8 @@
   "coverage": {
     "server": {
       "properties": 501,
-      "untyped": 7,
-      "undescribed": 251,
+      "untyped": 0,
+      "undescribed": 8,
       "open": 41
     }
   },
