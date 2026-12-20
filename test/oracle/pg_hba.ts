@@ -10,8 +10,9 @@ import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { Ajv } from 'ajv';
+import { hbaFormat } from '../../generate/postgres/files.ts';
 import type { Schema } from '../../lib/emit.ts';
-import { verifyFormat } from '../../lib/format.ts';
+import { formatDocument, verifyFormat } from '../../lib/format.ts';
 import { load, ROOT } from '../../lib/repo.ts';
 
 const IMAGE = () =>
@@ -209,10 +210,20 @@ function server(
 }
 
 // A writer following the format's field order and encodings must produce records which the server parses
-// into the expected columns, in the same order. Supply the generated format file as the CLI's --format argument.
+// into the expected columns, in the same order. Supply the format or its schema as the CLI's --format argument.
 export function formatOracle(file: string) {
-  const format: Schema = load(file);
   const schema: Schema = load(file.replace(/\.format\.json$/, '.schema.json'));
+  const format: Schema = file.endsWith('.format.json')
+    ? load(file)
+    : formatDocument({
+        syntax: 'pg-hba',
+        upstream: {
+          url: 'https://github.com/postgres/postgres',
+          version: load(path.join(ROOT, 'postgres/metadata.json')).version,
+        },
+        keys: {},
+        records: hbaFormat(schema),
+      });
   verifyFormat(format, schema);
   const samples: HbaRecord[] = [
     { type: 'local', database: ['a', 'b'], user: 'alice', method: 'peer', options: { map: 'm' } },

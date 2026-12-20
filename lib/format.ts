@@ -56,20 +56,47 @@ function verifyFormat(format: Schema, schema: Schema, name = 'format') {
   if (format.records) {
     if (schema.type !== 'array') throw new Error(`${name}: ordered records require an array schema`);
     const variants: Schema[] = schema.items.anyOf ?? [schema.items];
-    const types = new Set<string>();
-    for (const layout of format.records.layouts) {
-      for (const type of layout.types) {
-        const variant = variants.find(item => {
-          const kind = item.properties?.type;
-          return (kind?.enum ?? kind?.anyOf?.[0]?.enum)?.includes(type);
-        });
-        if (!variant || types.has(type)) throw new Error(`${name}: unknown or repeated record type ${type}`);
-        types.add(type);
-        for (const field of layout.fields)
-          if (!Object.hasOwn(variant.properties, field.name))
-            throw new Error(`${name}: unknown record field ${type}.${field.name}`);
+    const explicit = new Map<string, Schema>();
+    for (const variant of variants) {
+      const kind = variant.properties?.type;
+      for (const type of kind?.enum ?? kind?.anyOf?.[0]?.enum ?? []) {
+        if (explicit.has(type)) throw new Error(`${name}: ambiguous record type ${type}`);
+        explicit.set(type, variant);
       }
     }
+    const types = new Set<string>();
+    for (const layout of format.records.layouts) {
+      const fields: { name: string; optional?: boolean }[] = layout.fields;
+      const fieldNames = new Set(fields.map(field => field.name));
+      if (fieldNames.size !== fields.length || fields[0]?.name !== 'type')
+        throw new Error(`${name}: record fields must be distinct and start with type`);
+      for (const type of layout.types) {
+        const variant = explicit.get(type);
+        if (!variant || types.has(type)) throw new Error(`${name}: unknown or repeated record type ${type}`);
+        types.add(type);
+        const required = new Set<string>(variant.required || []);
+        const forbidden = new Set<string>();
+        // Requirements depending only on the discriminator are unconditional within this layout.
+        for (const rule of variant.allOf || []) {
+          const properties = rule.if?.properties;
+          if (!properties?.type || Object.keys(properties).length !== 1) continue;
+          const kind = properties.type;
+          if (kind.const !== type && !kind.enum?.includes(type)) continue;
+          for (const field of rule.then?.required || []) required.add(field);
+          for (const [field, value] of Object.entries(rule.then?.properties || {}))
+            if (value === false) forbidden.add(field);
+        }
+        for (const field of fields) {
+          if (!Object.hasOwn(variant.properties, field.name) || forbidden.has(field.name))
+            throw new Error(`${name}: unknown or forbidden record field ${type}.${field.name}`);
+          if (!field.optional) required.delete(field.name);
+        }
+        if (required.size)
+          throw new Error(`${name}: missing required record fields ${type}: ${[...required].join(', ')}`);
+      }
+    }
+    const missing = [...explicit.keys()].filter(type => !types.has(type));
+    if (missing.length) throw new Error(`${name}: missing record layouts: ${missing.join(', ')}`);
   }
   const unknown = Object.entries<{ scope?: string[] }>(format.keys)
     .filter(([key, { scope }]) => !known(schema, key, scope))

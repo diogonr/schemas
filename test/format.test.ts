@@ -9,7 +9,7 @@ import * as quadletOracle from '../generate/podman/quadlet.ts';
 import { hbaFormat } from '../generate/postgres/files.ts';
 import { format as sysctlFormat } from '../generate/sysctl.ts';
 import * as systemdOracle from '../generate/systemd/oracle.ts';
-import { emit } from '../lib/emit.ts';
+import { emit, type Schema } from '../lib/emit.ts';
 import { formatDocument, verifyExamples, verifyFormat } from '../lib/format.ts';
 import { holds } from '../lib/tag.ts';
 import { generator } from './load.ts';
@@ -98,7 +98,24 @@ test('format: pg_hba layouts describe the published schema in row order', () => 
   const invalid = structuredClone(format);
   assert.ok(invalid.records);
   invalid.records.layouts[0].fields.push({ name: 'unknown', encoding: 'token' });
-  assert.throws(() => verifyFormat(invalid, schema), /unknown record field/);
+  assert.throws(() => verifyFormat(invalid, schema), /unknown or forbidden record field/);
+  const layouts = format.records?.layouts;
+  assert.ok(layouts);
+  for (const [index, fields, message] of [
+    [0, layouts[0].fields.slice(1), /start with type/],
+    [0, [...layouts[0].fields, layouts[0].fields[1]], /distinct/],
+    [0, layouts[0].fields.filter((field: Schema) => field.name !== 'database'), /missing required record fields/],
+    [1, layouts[1].fields.filter((field: Schema) => field.name !== 'address'), /missing required record fields/],
+  ] as const) {
+    const broken = structuredClone(format);
+    assert.ok(broken.records);
+    broken.records.layouts[index].fields = fields;
+    assert.throws(() => verifyFormat(broken, schema), message);
+  }
+  const incomplete = structuredClone(format);
+  assert.ok(incomplete.records);
+  incomplete.records.layouts.pop();
+  assert.throws(() => verifyFormat(incomplete, schema), /missing record layouts/);
 });
 
 test('format: examples refuse invalid values, unknown directives and wrong sections', () => {
