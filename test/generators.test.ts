@@ -974,6 +974,10 @@ test('macos: applies committed native type evidence after combining declaration 
 test('macos: symbolic hotkey entries support partial values and extensions', () => {
   const schema = { type: 'object', additionalProperties: true, properties: {} };
   appleMacos.extend(schema, appleMacos.symbolicHotKeys);
+  // Stickler generates open TypeScript index signatures for {}, while true produces closed types.
+  const entry = appleMacos.symbolicHotKeys['com.apple.symbolichotkeys'].AppleSymbolicHotKeys.additionalProperties;
+  assert.deepEqual(entry.additionalProperties, {});
+  assert.deepEqual(entry.properties.value.additionalProperties, {});
   const validate = new Ajv().compile(schema);
   const value = (entry: unknown) => ({ 'com.apple.symbolichotkeys': { AppleSymbolicHotKeys: { '60': entry } } });
   assert.equal(validate(value({ enabled: false })), true);
