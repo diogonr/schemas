@@ -3,6 +3,7 @@
 // allowed; `x-origin` says where a listed key comes from.
 import path from 'node:path';
 import type { Schema } from '../lib/emit.ts';
+import { type Format, keysOf } from '../lib/format.ts';
 import { type Context, cli, defineGenerator, type Output, type Verdict } from '../lib/generator.ts';
 import { document } from '../lib/shape.ts';
 import type { Checkout } from '../lib/upstream.ts';
@@ -287,6 +288,18 @@ function tally(schema: Schema) {
   };
 }
 
+// All sysctl assignments have the same native grammar, including keys supplied by external modules.
+// See sysctl.d(5): https://www.freedesktop.org/software/systemd/man/latest/sysctl.d.html
+export function format(schema: Schema, version: string, ref: string): Format {
+  const rule = { repeat: 'last-wins', 'x-source': 'source', 'x-docs': 'sysctl.d(5)' };
+  return {
+    syntax: 'sysctl',
+    upstream: { url: `https://github.com/${REPOSITORY}/tree/${ref}`, version },
+    defaults: rule,
+    keys: Object.fromEntries([...keysOf(schema).names].map(key => [key, rule])),
+  };
+}
+
 async function build(_: Record<never, string>, context: Context): Promise<Output> {
   const sources = context.checkout(SOURCES.map(name => `/${name}/`));
   const { documents, others, code } = collect(sources);
@@ -295,6 +308,7 @@ async function build(_: Record<never, string>, context: Context): Promise<Output
   const schema = convert(documents, declared, others);
   return {
     schemas: { sysctl: schema },
+    formats: { sysctl: format(schema, context.release.version, context.ref) },
     counts: { declared: declared.size },
     details: {
       commit: sources.commit,

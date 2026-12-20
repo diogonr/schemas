@@ -17,7 +17,7 @@
     },
     "syntax": {
       "type": "string",
-      "description": "The parser family of the file, such as openssh for `Keyword value` lines with `Match` blocks.",
+      "description": "The parser family of the file, such as openssh for `Keyword value` lines with `Match` blocks. sysctl uses newline-separated key=value assignments; the native value is text, including whitespace-separated vectors. A slash as the first key separator preserves subsequent separators; a dot as the first separator swaps dots and slashes to obtain the kernel path.",
       "pattern": "^[a-z][a-z0-9-]*$"
     },
     "upstream": {
@@ -36,6 +36,48 @@
         "version": {
           "type": "string",
           "description": "The upstream version."
+        }
+      }
+    },
+    "defaults": {
+      "description": "The rule for keys without an explicit entry, including keys matching schema patterns or admitted by additionalProperties.",
+      "$ref": "#/definitions/key"
+    },
+    "records": {
+      "type": "object",
+      "description": "Ordered records represented by a JSON array, with the type column selecting the native field layout.",
+      "additionalProperties": false,
+      "required": ["selection", "layouts"],
+      "properties": {
+        "selection": {"const": "first-match", "description": "Use the first record matching the connection, in array order."},
+        "layouts": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["types", "fields"],
+            "properties": {
+              "types": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string"}},
+              "fields": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["name", "encoding"],
+                  "properties": {
+                    "name": {"type": "string"},
+                    "encoding": {
+                      "enum": ["token", "comma-list", "assignments", "path"],
+                      "description": "token: one whitespace-delimited field; comma-list: one or more comma-separated tokens; assignments: whitespace-separated name=value tokens; path: an include file or directory path. Quoted tokens preserve their literal meaning."
+                    },
+                    "optional": {"type": "boolean"}
+                  }
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -97,6 +139,38 @@
             "image",
             "command"
           ]
+        },
+        "x-value-grammar": {
+          "enum": ["quadlet-volume", "quadlet-mount"],
+          "description": "A compound Quadlet storage value, whose host path (if any) occupies only its source component. quadlet-volume: destination or source:destination[:options]. quadlet-mount: comma-separated mount type and options; the source or src option supplies the source. Absolute or dot-relative sources identify paths; named volumes and unit references have distinct meanings. Quoting, escaping and specifier expansion are the consumer's responsibility."
+        },
+        "x-unit-reference": {
+          "type": "object",
+          "description": "Suffixes that select a referenced Quadlet unit. When required is false, a literal resource name is also accepted. Literal network names and .network references may take options after a colon. A .container network reference cannot take extra options.",
+          "additionalProperties": false,
+          "required": ["suffixes", "required"],
+          "properties": {
+            "suffixes": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "pattern": "^\\.[a-z]+$"}},
+            "required": {"type": "boolean"}
+          }
+        },
+        "x-command-context": {
+          "enum": ["host", "container"],
+          "description": "Where the command executes. A container command does not identify a host executable."
+        },
+        "x-value-examples": {
+          "type": "array",
+          "description": "Source-derived examples of distinct meanings for a compound value; these do not certify live oracle observations.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["value", "kind"],
+            "properties": {
+              "value": {"type": "string"},
+              "kind": {"enum": ["host-path", "named-volume", "unit-reference", "literal-network"]},
+              "source": {"type": "string"}
+            }
+          }
         },
         "x-since": {
           "type": "array",

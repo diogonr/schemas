@@ -119,6 +119,13 @@ key how repeated lines combine (`repeat`: `first-wins`, `last-wins`, `append`, `
 `command`) and where it is documented (`x-docs`). It follows [`format.schema.json`](format.schema.json). `openssh/sshd_config` has one, its rules shown by `sshd -T` of the release, built in a container, where it can show them and read from `servconf.c` where it cannot (`node test/oracle/sshd.ts` checks it against this machine's sshd), and so does each
 systemd unit type, its rules shown by a running systemd where it can show them.
 
+The sysctl format uses `defaults` for the repeat rule of keys supplied by external modules or matched by the schema's
+key patterns. Assignments are written as `key=value`; the last assignment to the same canonical kernel path wins.
+Both dotted and slash-separated names are accepted. When the first separator is a dot, subsequent dots and slashes
+are exchanged to obtain the kernel path; when it is a slash, the remaining name is kept literally. Values are native
+text, including numbers rendered as text and vectors represented by whitespace-separated strings in the JSON schema.
+See [sysctl.d(5)](https://www.freedesktop.org/software/systemd/man/latest/sysctl.d.html).
+
 Some formats also have `NAME.format.examples.json`, listed in the same `metadata.json` and served beside the format
 file at the same release URL. Each entry of its `examples` array contains an `input` in the schema's JSON view and
 an `output` string with the exact native text a writer should emit, including line endings and empty assignments.
@@ -137,6 +144,11 @@ section and `[Quadlet]`. For sections passed through to systemd, see the service
 container with Podman installed, `node test/oracle/quadlet.ts` prints the release and the rules shown by
 `quadlet -dryrun`. Save that output, including its probe samples, in `generate/podman/repeat/VERSION.json`.
 Other rules come from the lookup methods in `quadlet.go`. Only observed last-wins keys lose the array form.
+The Quadlet format's `x-value-grammar` identifies the source component in compound `Volume` and `Mount` assignments.
+`x-unit-reference` describes which suffixes select Quadlet units and whether a suffix is required. Commands carry
+`x-command-context` (`host` for systemd service commands, `container` for Quadlet `Exec` and `ReloadCmd`).
+The `x-value-examples` describe different source meanings for consumers and are derived from `quadlet.go`.
+The `x-since` versions come from stable Podman releases' supported-key tables beginning with v4.4.0.
 
 The systemd unit types (`service`, `socket`, `mount`, …) have one too. An ini file's keys stand
 under sections, which `scope` names. systemd's rules come from systemd itself:

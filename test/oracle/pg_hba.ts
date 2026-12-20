@@ -10,6 +10,9 @@ import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { Ajv } from 'ajv';
+import { hbaFormat } from '../../generate/postgres/files.ts';
+import type { Schema } from '../../lib/emit.ts';
+import { formatDocument, verifyFormat } from '../../lib/format.ts';
 import { load, ROOT } from '../../lib/repo.ts';
 
 const IMAGE = () =>
@@ -138,7 +141,10 @@ const docker = (args: string[], input?: string) =>
 const pause = () => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 500);
 
 // Line number to the server's error, or null, for the lines of one file.
-function server(lines: string[]): { skipped: string } | { errors: Map<number, string | null> } {
+function server(
+  lines: string[],
+  fields = false,
+): { skipped: string } | { errors: Map<number, string | null>; parsed?: unknown } {
   const started = docker([
     'run',
     '--detach',
@@ -181,7 +187,15 @@ function server(lines: string[]): { skipped: string } | { errors: Map<number, st
       "select line_number, coalesce(replace(error, chr(10), ' '), '') from pg_hba_file_rules order by rule_number",
     ]);
     if (rows.status !== 0) throw new Error(rows.stderr);
+    const parsed = fields
+      ? psql(`select json_agg(r order by rule_number) from (
+      select rule_number, type, database, user_name, address, netmask, auth_method, options
+      from pg_hba_file_rules where error is null
+    ) r`)
+      : undefined;
+    if (parsed && parsed.status !== 0) throw new Error(parsed.stderr);
     return {
+      ...(parsed && { parsed: JSON.parse(parsed.stdout) }),
       errors: new Map(
         rows.stdout
           .trim()
@@ -193,6 +207,62 @@ function server(lines: string[]): { skipped: string } | { errors: Map<number, st
   } finally {
     docker(['rm', '--force', id]);
   }
+}
+
+// A writer following the format's field order and encodings must produce records which the server parses
+// into the expected columns, in the same order. Supply the format or its schema as the CLI's --format argument.
+export function formatOracle(file: string) {
+  const schema: Schema = load(file.replace(/\.format\.json$/, '.schema.json'));
+  const format: Schema = file.endsWith('.format.json')
+    ? load(file)
+    : formatDocument({
+        syntax: 'pg-hba',
+        upstream: {
+          url: 'https://github.com/postgres/postgres',
+          version: load(path.join(ROOT, 'postgres/metadata.json')).version,
+        },
+        keys: {},
+        records: hbaFormat(schema),
+      });
+  verifyFormat(format, schema);
+  const samples: HbaRecord[] = [
+    { type: 'local', database: ['a', 'b'], user: 'alice', method: 'peer', options: { map: 'm' } },
+    {
+      type: 'host',
+      database: 'all',
+      user: ['alice', 'bob'],
+      address: '127.0.0.1',
+      netmask: '255.255.255.255',
+      method: 'trust',
+    },
+    { type: 'host', database: 'all', user: 'all', address: 'samehost', method: 'reject' },
+  ];
+  const lines = samples.map(sample => {
+    const layout = format.records.layouts.find((entry: Schema) => entry.types.includes(sample.type));
+    return layout.fields
+      .flatMap(({ name, encoding }: Schema) => {
+        const value = sample[name as keyof HbaRecord];
+        if (value === undefined) return [];
+        if (encoding === 'comma-list') return list(value as Name);
+        if (encoding === 'assignments')
+          return Object.entries(value as Options).map(([key, text]) => `${key}=${quoted(text)}`);
+        return quoted(value as string);
+      })
+      .join(' ');
+  });
+  const served = server(lines, true);
+  if ('skipped' in served) return served;
+  const expected = samples.map((sample, index) => ({
+    rule_number: index + 1,
+    type: sample.type,
+    database: [sample.database].flat(),
+    user_name: [sample.user].flat(),
+    address: sample.address ?? null,
+    netmask: sample.netmask ?? null,
+    auth_method: sample.method,
+    options: sample.options ? Object.entries(sample.options).map(([key, value]) => `${key}=${value}`) : null,
+  }));
+  return { expected, parsed: served.parsed };
 }
 
 // Errors of the build and of the server's settings, not of the record.
@@ -221,7 +291,13 @@ export function oracle(file = path.join(ROOT, 'postgres/pg_hba.schema.json')) {
   return { image: IMAGE(), file, checked, rejected, mismatches };
 }
 
-if (import.meta.main) {
+if (import.meta.main && process.argv[2] === '--format') {
+  const result = formatOracle(path.resolve(process.argv[3]));
+  if ('skipped' in result) throw new Error(result.skipped);
+  if (JSON.stringify(result.parsed) !== JSON.stringify(result.expected))
+    throw new Error(`Field mapping differs: ${JSON.stringify(result)}`);
+  console.log('pg_hba_file_rules confirmed all three ordered format records');
+} else if (import.meta.main) {
   const result = oracle(process.argv[2] && path.resolve(process.argv[2]));
   if ('skipped' in result) console.log(`Skipped: ${result.skipped}`);
   else {
