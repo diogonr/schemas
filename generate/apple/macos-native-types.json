@@ -1,0 +1,99 @@
+{
+  "source": "defaults on macOS 27.3 (26C62)",
+  "schemaId": "https://raw.githubusercontent.com/diogonr/schemas/refs/tags/macos/2026-12-17-05e8d934e3/defaults.schema.json",
+  "checked": 576,
+  "observed": 72,
+  "mismatches": [
+    {
+      "path": ["com.apple.AppleMultitouchTrackpad", "ActuateDetents"],
+      "stored": "integer",
+      "binary": true,
+      "declared": ["boolean"]
+    },
+    {
+      "path": ["com.apple.AppleMultitouchTrackpad", "Clicking"],
+      "stored": "integer",
+      "binary": true,
+      "declared": ["boolean"]
+    },
+    {
+      "path": ["com.apple.AppleMultitouchTrackpad", "DragLock"],
+      "stored": "integer",
+      "binary": true,
+      "declared": ["boolean"]
+    },
+    {
+      "path": ["com.apple.AppleMultitouchTrackpad", "Dragging"],
+      "stored": "integer",
+      "binary": true,
+      "declared": ["boolean"]
+    },
+    {
+      "path": ["com.apple.AppleMultitouchTrackpad", "TrackpadPinch"],
+      "stored": "integer",
+      "binary": true,
+      "declared": ["boolean"]
+    },
+    {
+      "path": ["com.apple.AppleMultitouchTrackpad", "TrackpadRotate"],
+      "stored": "integer",
+      "binary": true,
+      "declared": ["boolean"]
+    },
+    {
+      "path": ["com.apple.AppleMultitouchTrackpad", "TrackpadTwoFingerDoubleTapGesture"],
+      "stored": "integer",
+      "binary": true,
+      "declared": ["boolean"]
+    },
+    {
+      "path": ["com.apple.WindowManager", "AppWindowGroupingBehavior"],
+      "stored": "integer",
+      "binary": true,
+      "declared": ["boolean"],
+      "writebackSource": "https://github.com/diogonr/schemas/issues/103"
+    },
+    {
+      "path": ["com.apple.dock", "tilesize"],
+      "stored": "number",
+      "declared": ["integer"],
+      "writebackSource": "https://github.com/diogonr/schemas/issues/103"
+    },
+    {
+      "path": ["com.apple.driver.AppleBluetoothMultitouch.trackpad", "Clicking"],
+      "stored": "integer",
+      "binary": true,
+      "declared": ["boolean"]
+    },
+    {
+      "path": ["com.apple.driver.AppleBluetoothMultitouch.trackpad", "DragLock"],
+      "stored": "integer",
+      "binary": true,
+      "declared": ["boolean"]
+    },
+    {
+      "path": ["com.apple.driver.AppleBluetoothMultitouch.trackpad", "Dragging"],
+      "stored": "integer",
+      "binary": true,
+      "declared": ["boolean"]
+    },
+    {
+      "path": ["com.apple.driver.AppleBluetoothMultitouch.trackpad", "TrackpadPinch"],
+      "stored": "integer",
+      "binary": true,
+      "declared": ["boolean"]
+    },
+    {
+      "path": ["com.apple.driver.AppleBluetoothMultitouch.trackpad", "TrackpadRotate"],
+      "stored": "integer",
+      "binary": true,
+      "declared": ["boolean"]
+    },
+    {
+      "path": ["com.apple.driver.AppleBluetoothMultitouch.trackpad", "TrackpadTwoFingerDoubleTapGesture"],
+      "stored": "integer",
+      "binary": true,
+      "declared": ["boolean"]
+    }
+  ]
+}

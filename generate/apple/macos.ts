@@ -2,8 +2,10 @@
 // the first to name a key winning: nix-darwin's `system.defaults` options, Home Manager's `targets.darwin` options and
 // Apple's configuration profile payloads, whose types name the domains they manage, and ProfileManifests. That last one
 // states no license, so only its domain, key and type facts are taken, none of its text. { domain: { key: value } }.
+import fs from 'node:fs';
 import type { Schema } from '../../lib/emit.ts';
 import { cli, defineGenerator } from '../../lib/generator.ts';
+import { type NativeEvidence, reconcileNativeTypes } from '../../lib/native-types.ts';
 import { document, sorted } from '../../lib/shape.ts';
 import { matches, type Node, parse, string } from '../../lib/source.ts';
 import { github } from '../../lib/upstream.ts';
@@ -336,16 +338,6 @@ export async function convert(files: string[], writer: string): Promise<Schema> 
       properties[domain].properties[key] = { ...schema };
     }
   }
-  // macOS writes these preferences back using different plist types than the Nix option types (#103).
-  const dock = properties['com.apple.dock']?.properties.tilesize;
-  if (dock) dock.type = 'number';
-  const grouping = properties['com.apple.WindowManager']?.properties.AppWindowGroupingBehavior;
-  if (grouping) {
-    grouping.type = 'integer';
-    grouping.enum = [0, 1];
-    grouping.description =
-      'Grouping strategy when showing windows from an application.\n0 means "One at a time"\n1 means "All at once"';
-  }
   return document({ title: 'macOS defaults', properties: sorted(properties) });
 }
 
@@ -379,6 +371,9 @@ const keysOf = (schema: Schema): Schema[] =>
   Object.values<Schema>(schema.properties).flatMap(domain => Object.values<Schema>(domain.properties));
 
 // The fewest each source gives. The final check sees the sources together, so each is counted on its own.
+export const nativeEvidence: NativeEvidence = JSON.parse(
+  fs.readFileSync(new URL('./macos-native-types.json', import.meta.url), 'utf8'),
+);
 const MINIMUMS = { 'nix-darwin keys': 150, 'Home Manager domains': 3, 'ProfileManifests read': 200 };
 
 // nix-darwin's options of a checkout.
@@ -441,11 +436,28 @@ const generator = defineGenerator({
       archive: 'tar.gz',
     });
     counts['ProfileManifests read'] = addManifests(schema, manifests);
+    // Reconcile the complete set of sources with reproducible native storage observations. This deliberately runs
+    // after merging every source, since a mismatch may occur in Home Manager or a profile as well as nix-darwin.
+    const observedDate = nativeEvidence.schemaId?.match(/\/macos\/(\d{4}-\d{2}-\d{2})-/)?.[1];
+    const applied = !!observedDate && date >= observedDate;
+    const native = applied
+      ? reconcileNativeTypes(schema, nativeEvidence)
+      : { corrected: 0, widened: 0, unresolved: [] };
     return {
       schemas: { defaults: schema },
       counts,
       license: [nix.get('LICENSE'), manager.get('LICENSE'), device.get('LICENSE.txt')].join('\n\n'),
       details: {
+        nativeTypes: {
+          applied,
+          source: nativeEvidence.source,
+          schemaId: nativeEvidence.schemaId,
+          checked: nativeEvidence.checked,
+          observed: nativeEvidence.observed,
+          corrected: native.corrected,
+          widened: native.widened,
+          unresolved: native.unresolved.length,
+        },
         also: [
           `https://github.com/${HOME}/tree/${hm}/${DARWIN}`,
           `https://github.com/apple/device-management/tree/${apple.sha}/mdm/profiles`,
