@@ -262,12 +262,12 @@ export const symbolicHotKeys: Record<string, Record<string, Schema>> = {
       type: 'object',
       additionalProperties: {
         type: 'object',
-        additionalProperties: true,
+        additionalProperties: {},
         properties: {
           enabled: { type: 'boolean' },
           value: {
             type: 'object',
-            additionalProperties: true,
+            additionalProperties: {},
             properties: { type: { type: 'string' }, parameters: { type: 'array', items: { type: 'integer' } } },
           },
         },
