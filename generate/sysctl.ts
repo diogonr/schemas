@@ -3,7 +3,7 @@
 // allowed; `x-origin` says where a listed key comes from.
 import path from 'node:path';
 import type { Schema } from '../lib/emit.ts';
-import type { Format } from '../lib/format.ts';
+import { type Format, keysOf } from '../lib/format.ts';
 import { type Context, cli, defineGenerator, type Output, type Verdict } from '../lib/generator.ts';
 import { document } from '../lib/shape.ts';
 import type { Checkout } from '../lib/upstream.ts';
@@ -296,7 +296,7 @@ export function format(schema: Schema, version: string, ref: string): Format {
     syntax: 'sysctl',
     upstream: { url: `https://github.com/${REPOSITORY}/tree/${ref}`, version },
     defaults: rule,
-    keys: Object.fromEntries(Object.keys(schema.properties).map(key => [key, rule])),
+    keys: Object.fromEntries([...keysOf(schema).names].map(key => [key, rule])),
   };
 }
 
