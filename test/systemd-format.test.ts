@@ -158,6 +158,7 @@ test('systemd: writes a format file per unit type from what systemd showed, else
     'x-since': ['v201'],
   });
   assert.equal(service.keys.ExecStart['x-value'], 'command');
+  assert.equal(service.keys.ExecStart['x-command-context'], 'host');
   assert.equal(service.keys.ExecStart['x-docs'], 'systemd.service(5)#ExecStart=');
   assert.equal(service.keys.WantedBy['x-value'], 'unit');
   assert.equal(service.keys.Description['x-value'], undefined);

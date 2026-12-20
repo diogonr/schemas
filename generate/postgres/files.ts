@@ -528,6 +528,44 @@ function hbaConf(hba: Server, sgml: string): Schema {
   };
 }
 
+// The positional fields consumed by parse_hba_line() and its authentication option parser. The variants
+// come from the same source-derived connection and include types as the schema.
+export function hbaFormat(schema: Schema) {
+  const variants: Schema[] = schema.items.anyOf ?? [schema.items];
+  const fields = (names: string[]) =>
+    names.map(name => ({
+      name,
+      encoding: ['database', 'user'].includes(name)
+        ? 'comma-list'
+        : name === 'options'
+          ? 'assignments'
+          : ['file', 'directory'].includes(name)
+            ? 'path'
+            : 'token',
+      ...(['netmask', 'options'].includes(name) && { optional: true }),
+    }));
+  const typesOf = (variant: Schema): string[] => variant.properties.type.enum ?? variant.properties.type.anyOf[0].enum;
+  const types = typesOf(variants[0]);
+  const layouts = [
+    ...(types.includes('local')
+      ? [{ types: ['local'], fields: fields(['type', 'database', 'user', 'method', 'options']) }]
+      : []),
+    ...(types.some(type => type !== 'local')
+      ? [
+          {
+            types: types.filter(type => type !== 'local'),
+            fields: fields(['type', 'database', 'user', 'address', 'netmask', 'method', 'options']),
+          },
+        ]
+      : []),
+    ...variants.slice(1).map(variant => ({
+      types: typesOf(variant),
+      fields: fields(['type', ...Object.keys(variant.properties).filter(name => name !== 'type')]),
+    })),
+  ];
+  return { selection: 'first-match', layouts };
+}
+
 function identConf(hba: Server, sgml: string): Schema {
   const manual = section(sgml, 'auth-username-maps');
   // The paragraph that matches, from its sentence about the field on.
