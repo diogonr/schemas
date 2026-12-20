@@ -971,6 +971,20 @@ test('macos: applies committed native type evidence after combining declaration 
   assert.equal(clicking.default, true);
 });
 
+test('macos: symbolic hotkey entries support partial values and extensions', () => {
+  const schema = { type: 'object', additionalProperties: true, properties: {} };
+  appleMacos.extend(schema, appleMacos.symbolicHotKeys);
+  const validate = new Ajv().compile(schema);
+  const value = (entry: unknown) => ({ 'com.apple.symbolichotkeys': { AppleSymbolicHotKeys: { '60': entry } } });
+  assert.equal(validate(value({ enabled: false })), true);
+  assert.equal(
+    validate(value({ enabled: true, value: { type: 'standard', parameters: [32, 49, 262144] }, extra: 1 })),
+    true,
+  );
+  assert.equal(validate(value({ enabled: 'false' })), false);
+  assert.equal(validate(value({ value: { parameters: [32, '49'] } })), false);
+});
+
 test('kitty: reads options, choices and deprecations from definition.py', async () => {
   const { properties } = await kitty.convert(
     `opt('allow', 'no', choices=('no', 'yes'), long_text='''
