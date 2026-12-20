@@ -11,217 +11,345 @@
       "scope": [
         "Pod"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v5.3.0"
+      ]
     },
     "ContainersConfModule": {
       "repeat": "append-empty-resets",
       "scope": [
         "Pod"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v5.0.0"
+      ]
     },
     "DNS": {
       "repeat": "append-empty-resets",
       "scope": [
         "Pod"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v5.3.0"
+      ]
     },
     "DNSOption": {
       "repeat": "append-empty-resets",
       "scope": [
         "Pod"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v5.3.0"
+      ]
     },
     "DNSSearch": {
       "repeat": "append-empty-resets",
       "scope": [
         "Pod"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v5.3.0"
+      ]
     },
     "DefaultDependencies": {
       "repeat": "last-wins",
       "scope": [
         "Quadlet"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v5.3.0"
+      ]
     },
     "ExitPolicy": {
       "repeat": "last-wins",
       "scope": [
         "Pod"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v5.6.0"
+      ]
     },
     "GIDMap": {
       "repeat": "append-empty-resets",
       "scope": [
         "Pod"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v5.3.0"
+      ]
     },
     "GlobalArgs": {
       "repeat": "append-empty-resets",
       "scope": [
         "Pod"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v5.0.0"
+      ]
     },
     "HostName": {
       "repeat": "append-empty-resets",
       "scope": [
         "Pod"
       ],
-      "x-source": "observed"
+      "x-source": "observed",
+      "x-since": [
+        "v5.5.0"
+      ]
     },
     "IP": {
       "repeat": "last-wins",
       "scope": [
         "Pod"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v5.3.0"
+      ]
     },
     "IP6": {
       "repeat": "last-wins",
       "scope": [
         "Pod"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v5.3.0"
+      ]
     },
     "Label": {
       "repeat": "keyed-last-wins",
       "scope": [
         "Pod"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v5.6.0"
+      ]
     },
     "Network": {
       "repeat": "append-empty-resets",
       "scope": [
         "Pod"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-unit-reference": {
+        "suffixes": [
+          ".network",
+          ".container"
+        ],
+        "required": false
+      },
+      "x-value-examples": [
+        {
+          "value": "backend",
+          "kind": "literal-network"
+        },
+        {
+          "value": "backend.network",
+          "kind": "unit-reference"
+        }
+      ],
+      "x-since": [
+        "v5.0.0"
+      ]
     },
     "NetworkAlias": {
       "repeat": "append-empty-resets",
       "scope": [
         "Pod"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v5.2.0"
+      ]
     },
     "PodName": {
       "repeat": "last-wins",
       "scope": [
         "Pod"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v5.0.0"
+      ]
     },
     "PodmanArgs": {
       "repeat": "append-empty-resets",
       "scope": [
         "Pod"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v5.0.0"
+      ]
     },
     "PublishPort": {
       "repeat": "append-empty-resets",
       "scope": [
         "Pod"
       ],
-      "x-source": "observed"
+      "x-source": "observed",
+      "x-since": [
+        "v5.0.0"
+      ]
     },
     "RemapGid": {
       "repeat": "append-empty-resets",
       "scope": [
         "Pod"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v5.3.0"
+      ]
     },
     "RemapUid": {
       "repeat": "append-empty-resets",
       "scope": [
         "Pod"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v5.3.0"
+      ]
     },
     "RemapUidSize": {
       "repeat": "last-wins",
       "scope": [
         "Pod"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v5.3.0"
+      ]
     },
     "RemapUsers": {
       "repeat": "last-wins",
       "scope": [
         "Pod"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v5.3.0"
+      ]
     },
     "ServiceName": {
       "repeat": "last-wins",
       "scope": [
         "Pod"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v5.3.0"
+      ]
     },
     "SetMountsDependency": {
       "repeat": "last-wins",
       "scope": [
         "Quadlet"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v6.2.0"
+      ]
     },
     "ShmSize": {
       "repeat": "last-wins",
       "scope": [
         "Pod"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v5.4.0"
+      ]
     },
     "StopTimeout": {
       "repeat": "last-wins",
       "scope": [
         "Pod"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v5.7.0"
+      ]
     },
     "SubGIDMap": {
       "repeat": "last-wins",
       "scope": [
         "Pod"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v5.3.0"
+      ]
     },
     "SubUIDMap": {
       "repeat": "last-wins",
       "scope": [
         "Pod"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v5.3.0"
+      ]
     },
     "UIDMap": {
       "repeat": "append-empty-resets",
       "scope": [
         "Pod"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v5.3.0"
+      ]
     },
     "UserNS": {
       "repeat": "last-wins",
       "scope": [
         "Pod"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v5.3.0"
+      ]
     },
     "Volume": {
       "repeat": "append-empty-resets",
       "scope": [
         "Pod"
       ],
-      "x-source": "observed"
+      "x-source": "observed",
+      "x-value-grammar": "quadlet-volume",
+      "x-value-examples": [
+        {
+          "value": "/srv/data:/data:ro",
+          "kind": "host-path",
+          "source": "/srv/data"
+        },
+        {
+          "value": "data:/data:ro",
+          "kind": "named-volume",
+          "source": "data"
+        },
+        {
+          "value": "data.volume:/data:ro",
+          "kind": "unit-reference",
+          "source": "data.volume"
+        }
+      ],
+      "x-since": [
+        "v5.0.0"
+      ]
     }
   }
 }

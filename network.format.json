@@ -11,140 +11,200 @@
       "scope": [
         "Network"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.8.0"
+      ]
     },
     "DNS": {
       "repeat": "append-empty-resets",
       "scope": [
         "Network"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.7.0"
+      ]
     },
     "DefaultDependencies": {
       "repeat": "last-wins",
       "scope": [
         "Quadlet"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v5.3.0"
+      ]
     },
     "DisableDNS": {
       "repeat": "last-wins",
       "scope": [
         "Network"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.4.0"
+      ]
     },
     "Driver": {
       "repeat": "last-wins",
       "scope": [
         "Network"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.4.0"
+      ]
     },
     "Gateway": {
       "repeat": "append-empty-resets",
       "scope": [
         "Network"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.4.0"
+      ]
     },
     "GlobalArgs": {
       "repeat": "append-empty-resets",
       "scope": [
         "Network"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.8.0"
+      ]
     },
     "IPAMDriver": {
       "repeat": "last-wins",
       "scope": [
         "Network"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.4.0"
+      ]
     },
     "IPRange": {
       "repeat": "append-empty-resets",
       "scope": [
         "Network"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.4.0"
+      ]
     },
     "IPv6": {
       "repeat": "last-wins",
       "scope": [
         "Network"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.4.0"
+      ]
     },
     "InterfaceName": {
       "repeat": "last-wins",
       "scope": [
         "Network"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v5.6.0"
+      ]
     },
     "Internal": {
       "repeat": "last-wins",
       "scope": [
         "Network"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.4.0"
+      ]
     },
     "Label": {
       "repeat": "keyed-last-wins",
       "scope": [
         "Network"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.4.0"
+      ]
     },
     "NetworkDeleteOnStop": {
       "repeat": "last-wins",
       "scope": [
         "Network"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v5.5.0"
+      ]
     },
     "NetworkName": {
       "repeat": "last-wins",
       "scope": [
         "Network"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.7.0"
+      ]
     },
     "Options": {
       "repeat": "keyed-last-wins",
       "scope": [
         "Network"
       ],
-      "x-source": "observed"
+      "x-source": "observed",
+      "x-since": [
+        "v4.4.0"
+      ]
     },
     "PodmanArgs": {
       "repeat": "append-empty-resets",
       "scope": [
         "Network"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.6.0"
+      ]
     },
     "ServiceName": {
       "repeat": "last-wins",
       "scope": [
         "Network"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v5.3.0"
+      ]
     },
     "SetMountsDependency": {
       "repeat": "last-wins",
       "scope": [
         "Quadlet"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v6.2.0"
+      ]
     },
     "Subnet": {
       "repeat": "append-empty-resets",
       "scope": [
         "Network"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.4.0"
+      ]
     }
   }
 }

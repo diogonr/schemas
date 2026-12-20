@@ -11,56 +11,80 @@
       "scope": [
         "Volume"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.8.0"
+      ]
     },
     "Copy": {
       "repeat": "last-wins",
       "scope": [
         "Volume"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.4.0"
+      ]
     },
     "DefaultDependencies": {
       "repeat": "last-wins",
       "scope": [
         "Quadlet"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v5.3.0"
+      ]
     },
     "Device": {
       "repeat": "last-wins",
       "scope": [
         "Volume"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.4.0"
+      ]
     },
     "Driver": {
       "repeat": "last-wins",
       "scope": [
         "Volume"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.8.0"
+      ]
     },
     "GID": {
       "repeat": "last-wins",
       "scope": [
         "Volume"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v6.0.0"
+      ]
     },
     "GlobalArgs": {
       "repeat": "append-empty-resets",
       "scope": [
         "Volume"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.8.0"
+      ]
     },
     "Group": {
       "repeat": "last-wins",
       "scope": [
         "Volume"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.4.0"
+      ]
     },
     "Image": {
       "repeat": "last-wins",
@@ -68,70 +92,100 @@
         "Volume"
       ],
       "x-source": "source",
-      "x-value": "image"
+      "x-value": "image",
+      "x-since": [
+        "v4.8.0"
+      ]
     },
     "Label": {
       "repeat": "keyed-last-wins",
       "scope": [
         "Volume"
       ],
-      "x-source": "observed"
+      "x-source": "observed",
+      "x-since": [
+        "v4.4.0"
+      ]
     },
     "Options": {
       "repeat": "last-wins",
       "scope": [
         "Volume"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.4.0"
+      ]
     },
     "PodmanArgs": {
       "repeat": "append-empty-resets",
       "scope": [
         "Volume"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.6.0"
+      ]
     },
     "ServiceName": {
       "repeat": "last-wins",
       "scope": [
         "Volume"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v5.3.0"
+      ]
     },
     "SetMountsDependency": {
       "repeat": "last-wins",
       "scope": [
         "Quadlet"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v6.2.0"
+      ]
     },
     "Type": {
       "repeat": "last-wins",
       "scope": [
         "Volume"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.4.0"
+      ]
     },
     "UID": {
       "repeat": "last-wins",
       "scope": [
         "Volume"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v6.0.0"
+      ]
     },
     "User": {
       "repeat": "last-wins",
       "scope": [
         "Volume"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.4.0"
+      ]
     },
     "VolumeName": {
       "repeat": "last-wins",
       "scope": [
         "Volume"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.7.0"
+      ]
     }
   }
 }
