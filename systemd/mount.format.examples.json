@@ -230,6 +230,7 @@
 {"input":{"Mount":{"TTYReset":false}},"output":"[Mount]\nTTYReset=no\n"},
 {"input":{"Mount":{"TTYVHangup":false}},"output":"[Mount]\nTTYVHangup=no\n"},
 {"input":{"Mount":{"TTYVTDisallocate":false}},"output":"[Mount]\nTTYVTDisallocate=no\n"},
+{"input":{"Unit":{"Tags":["/bin/true a","","/bin/true b"]}},"output":"[Unit]\nTags=/bin/true a\nTags=\nTags=/bin/true b\n"},
 {"input":{"Mount":{"TasksMax":2}},"output":"[Mount]\nTasksMax=2\n"},
 {"input":{"Mount":{"TemporaryFileSystem":["/aa","","/bb"]}},"output":"[Mount]\nTemporaryFileSystem=/aa\nTemporaryFileSystem=\nTemporaryFileSystem=/bb\n"},
 {"input":{"Mount":{"TimeoutCleanSec":2}},"output":"[Mount]\nTimeoutCleanSec=2\n"},

@@ -2,8 +2,8 @@
   "$schema": "https://raw.githubusercontent.com/diogonr/schemas/main/format.schema.json",
   "syntax": "systemd",
   "upstream": {
-    "url": "https://github.com/systemd/systemd/tree/v262.3",
-    "version": "v262.3"
+    "url": "https://github.com/systemd/systemd/tree/v263",
+    "version": "v263"
   },
   "keys": {
     "After": {
@@ -1533,6 +1533,7 @@
         "Service"
       ],
       "x-value": "command",
+      "x-command-context": "host",
       "x-docs": "systemd.service(5)#ExecCondition=",
       "x-since": [
         "v243"
@@ -1557,6 +1558,7 @@
         "Service"
       ],
       "x-value": "command",
+      "x-command-context": "host",
       "x-docs": "systemd.service(5)#ExecReload="
     },
     "ExecReloadPost": {
@@ -1566,6 +1568,7 @@
         "Service"
       ],
       "x-value": "command",
+      "x-command-context": "host",
       "x-docs": "systemd.service(5)#ExecReloadPost=",
       "x-since": [
         "v259"
@@ -1589,6 +1592,7 @@
         "Service"
       ],
       "x-value": "command",
+      "x-command-context": "host",
       "x-docs": "systemd.service(5)#ExecStart="
     },
     "ExecStartPost": {
@@ -1598,6 +1602,7 @@
         "Service"
       ],
       "x-value": "command",
+      "x-command-context": "host",
       "x-docs": "systemd.service(5)#ExecStartPost="
     },
     "ExecStartPre": {
@@ -1607,6 +1612,7 @@
         "Service"
       ],
       "x-value": "command",
+      "x-command-context": "host",
       "x-docs": "systemd.service(5)#ExecStartPre="
     },
     "ExecStop": {
@@ -1616,6 +1622,7 @@
         "Service"
       ],
       "x-value": "command",
+      "x-command-context": "host",
       "x-docs": "systemd.service(5)#ExecStop="
     },
     "ExecStopPost": {
@@ -1625,6 +1632,7 @@
         "Service"
       ],
       "x-value": "command",
+      "x-command-context": "host",
       "x-docs": "systemd.service(5)#ExecStopPost="
     },
     "ExitType": {
@@ -1836,6 +1844,17 @@
         "Service"
       ],
       "x-docs": "systemd.exec(5)#IOSchedulingPriority="
+    },
+    "IOUringFilter": {
+      "repeat": "append-empty-resets",
+      "x-source": "source",
+      "scope": [
+        "Service"
+      ],
+      "x-docs": "systemd.exec(5)#IOUringFilter=",
+      "x-since": [
+        "v263"
+      ]
     },
     "IOWeight": {
       "repeat": "last-wins",
@@ -3761,7 +3780,10 @@
       "scope": [
         "Service"
       ],
-      "x-docs": "systemd.exec(5)#StandardInput="
+      "x-docs": "systemd.exec(5)#StandardInput=",
+      "x-since": [
+        "v263"
+      ]
     },
     "StandardInputData": {
       "repeat": "append-empty-resets",
@@ -4205,6 +4227,17 @@
         "Service"
       ],
       "x-docs": "systemd.exec(5)#TTYVTDisallocate="
+    },
+    "Tags": {
+      "repeat": "append-empty-resets",
+      "x-source": "observed",
+      "scope": [
+        "Unit"
+      ],
+      "x-docs": "systemd.unit(5)#Tags=",
+      "x-since": [
+        "v263"
+      ]
     },
     "TasksAccounting": {
       "repeat": "last-wins",

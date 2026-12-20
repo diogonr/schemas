@@ -265,6 +265,7 @@
 {"input":{"Service":{"TTYReset":false}},"output":"[Service]\nTTYReset=no\n"},
 {"input":{"Service":{"TTYVHangup":false}},"output":"[Service]\nTTYVHangup=no\n"},
 {"input":{"Service":{"TTYVTDisallocate":false}},"output":"[Service]\nTTYVTDisallocate=no\n"},
+{"input":{"Unit":{"Tags":["/bin/true a","","/bin/true b"]}},"output":"[Unit]\nTags=/bin/true a\nTags=\nTags=/bin/true b\n"},
 {"input":{"Service":{"TasksMax":2}},"output":"[Service]\nTasksMax=2\n"},
 {"input":{"Service":{"TemporaryFileSystem":["/aa","","/bb"]}},"output":"[Service]\nTemporaryFileSystem=/aa\nTemporaryFileSystem=\nTemporaryFileSystem=/bb\n"},
 {"input":{"Service":{"TimeoutAbortSec":2}},"output":"[Service]\nTimeoutAbortSec=2\n"},

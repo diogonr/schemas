@@ -281,6 +281,7 @@
 {"input":{"Socket":{"TTYReset":false}},"output":"[Socket]\nTTYReset=no\n"},
 {"input":{"Socket":{"TTYVHangup":false}},"output":"[Socket]\nTTYVHangup=no\n"},
 {"input":{"Socket":{"TTYVTDisallocate":false}},"output":"[Socket]\nTTYVTDisallocate=no\n"},
+{"input":{"Unit":{"Tags":["/bin/true a","","/bin/true b"]}},"output":"[Unit]\nTags=/bin/true a\nTags=\nTags=/bin/true b\n"},
 {"input":{"Socket":{"TasksMax":2}},"output":"[Socket]\nTasksMax=2\n"},
 {"input":{"Socket":{"TemporaryFileSystem":["/aa","","/bb"]}},"output":"[Socket]\nTemporaryFileSystem=/aa\nTemporaryFileSystem=\nTemporaryFileSystem=/bb\n"},
 {"input":{"Socket":{"TimeoutCleanSec":2}},"output":"[Socket]\nTimeoutCleanSec=2\n"},

@@ -226,6 +226,7 @@
 {"input":{"Swap":{"TTYReset":false}},"output":"[Swap]\nTTYReset=no\n"},
 {"input":{"Swap":{"TTYVHangup":false}},"output":"[Swap]\nTTYVHangup=no\n"},
 {"input":{"Swap":{"TTYVTDisallocate":false}},"output":"[Swap]\nTTYVTDisallocate=no\n"},
+{"input":{"Unit":{"Tags":["/bin/true a","","/bin/true b"]}},"output":"[Unit]\nTags=/bin/true a\nTags=\nTags=/bin/true b\n"},
 {"input":{"Swap":{"TasksMax":2}},"output":"[Swap]\nTasksMax=2\n"},
 {"input":{"Swap":{"TemporaryFileSystem":["/aa","","/bb"]}},"output":"[Swap]\nTemporaryFileSystem=/aa\nTemporaryFileSystem=\nTemporaryFileSystem=/bb\n"},
 {"input":{"Swap":{"TimeoutCleanSec":2}},"output":"[Swap]\nTimeoutCleanSec=2\n"},

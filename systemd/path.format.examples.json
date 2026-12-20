@@ -50,6 +50,7 @@
 {"input":{"Unit":{"SuccessAction":"reboot"}},"output":"[Unit]\nSuccessAction=reboot\n"},
 {"input":{"Unit":{"SuccessActionExitStatus":2}},"output":"[Unit]\nSuccessActionExitStatus=2\n"},
 {"input":{"Unit":{"SurviveFinalKillSignal":false}},"output":"[Unit]\nSurviveFinalKillSignal=no\n"},
+{"input":{"Unit":{"Tags":["/bin/true a","","/bin/true b"]}},"output":"[Unit]\nTags=/bin/true a\nTags=\nTags=/bin/true b\n"},
 {"input":{"Path":{"TriggerLimitBurst":2}},"output":"[Path]\nTriggerLimitBurst=2\n"},
 {"input":{"Path":{"TriggerLimitIntervalSec":"7s"}},"output":"[Path]\nTriggerLimitIntervalSec=7s\n"},
 {"input":{"Path":{"Unit":"aa.service"}},"output":"[Path]\nUnit=aa.service\n"},

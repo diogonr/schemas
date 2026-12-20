@@ -2,8 +2,8 @@
   "$schema": "https://raw.githubusercontent.com/diogonr/schemas/main/format.schema.json",
   "syntax": "systemd",
   "upstream": {
-    "url": "https://github.com/systemd/systemd/tree/v262.3",
-    "version": "v262.3"
+    "url": "https://github.com/systemd/systemd/tree/v263",
+    "version": "v263"
   },
   "keys": {
     "Accept": {
@@ -1633,6 +1633,7 @@
         "Socket"
       ],
       "x-value": "command",
+      "x-command-context": "host",
       "x-docs": "systemd.socket(5)#ExecStartPost="
     },
     "ExecStartPre": {
@@ -1642,6 +1643,7 @@
         "Socket"
       ],
       "x-value": "command",
+      "x-command-context": "host",
       "x-docs": "systemd.socket(5)#ExecStartPre="
     },
     "ExecStopPost": {
@@ -1651,6 +1653,7 @@
         "Socket"
       ],
       "x-value": "command",
+      "x-command-context": "host",
       "x-docs": "systemd.socket(5)#ExecStopPost="
     },
     "ExecStopPre": {
@@ -1660,6 +1663,7 @@
         "Socket"
       ],
       "x-value": "command",
+      "x-command-context": "host",
       "x-docs": "systemd.socket(5)#ExecStopPre="
     },
     "ExtensionDirectories": {
@@ -1859,6 +1863,17 @@
         "Socket"
       ],
       "x-docs": "systemd.exec(5)#IOSchedulingPriority="
+    },
+    "IOUringFilter": {
+      "repeat": "append-empty-resets",
+      "x-source": "source",
+      "scope": [
+        "Socket"
+      ],
+      "x-docs": "systemd.exec(5)#IOUringFilter=",
+      "x-since": [
+        "v263"
+      ]
     },
     "IOWeight": {
       "repeat": "last-wins",
@@ -3924,7 +3939,7 @@
       ],
       "x-docs": "systemd.socket(5)#SocketProtocol=",
       "x-since": [
-        "v229"
+        "v263"
       ]
     },
     "SocketUser": {
@@ -3964,7 +3979,10 @@
       "scope": [
         "Socket"
       ],
-      "x-docs": "systemd.exec(5)#StandardInput="
+      "x-docs": "systemd.exec(5)#StandardInput=",
+      "x-since": [
+        "v263"
+      ]
     },
     "StandardInputData": {
       "repeat": "append-empty-resets",
@@ -4407,6 +4425,17 @@
         "Socket"
       ],
       "x-docs": "systemd.exec(5)#TTYVTDisallocate="
+    },
+    "Tags": {
+      "repeat": "append-empty-resets",
+      "x-source": "observed",
+      "scope": [
+        "Unit"
+      ],
+      "x-docs": "systemd.unit(5)#Tags=",
+      "x-since": [
+        "v263"
+      ]
     },
     "TasksAccounting": {
       "repeat": "last-wins",

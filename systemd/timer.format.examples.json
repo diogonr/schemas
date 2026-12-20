@@ -57,6 +57,7 @@
 {"input":{"Unit":{"SuccessAction":"reboot"}},"output":"[Unit]\nSuccessAction=reboot\n"},
 {"input":{"Unit":{"SuccessActionExitStatus":2}},"output":"[Unit]\nSuccessActionExitStatus=2\n"},
 {"input":{"Unit":{"SurviveFinalKillSignal":false}},"output":"[Unit]\nSurviveFinalKillSignal=no\n"},
+{"input":{"Unit":{"Tags":["/bin/true a","","/bin/true b"]}},"output":"[Unit]\nTags=/bin/true a\nTags=\nTags=/bin/true b\n"},
 {"input":{"Timer":{"Unit":"aa.service"}},"output":"[Timer]\nUnit=aa.service\n"},
 {"input":{"Unit":{"Upholds":["aa.service","bb.service"]}},"output":"[Unit]\nUpholds=aa.service\nUpholds=bb.service\n"},
 {"input":{"Timer":{"WakeSystem":false}},"output":"[Timer]\nWakeSystem=no\n"},
