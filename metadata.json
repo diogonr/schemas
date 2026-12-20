@@ -10,7 +10,7 @@
     ]
   },
   "generator": {
-    "revision": "d55285e67e6ede811121815173739f6ca6fc6f718ece0f3b791d16e72d680bd6",
+    "revision": "6e2f871926265bb07a6ec9938beccd655262729cced6d260a2041c1a6448169c",
     "method": "specifications"
   },
   "sources": [
@@ -73,7 +73,7 @@
     "user-dirs": {
       "properties": 9,
       "untyped": 0,
-      "undescribed": 9,
+      "undescribed": 0,
       "open": 1
     }
   },
