@@ -5,6 +5,7 @@ import { choices } from '../generate/podman/choices.ts';
 import { undocumented } from '../lib/docs.ts';
 import { nest, type Schema } from '../lib/emit.ts';
 import { minimize } from '../lib/minimize.ts';
+import { reconcileNativeTypes } from '../lib/native-types.ts';
 import { generator } from './load.ts';
 
 const appleMacos = await generator('apple/macos');
@@ -755,6 +756,32 @@ test('macos: reads options per domain and leaves rewritten values untyped', asyn
     description: 'Size.',
   });
   assert.deepEqual(properties['com.apple.dock'].properties.spacer, {});
+});
+
+test('macos: applies committed native type evidence after combining declaration sources', async () => {
+  const schema = await appleMacos.convert(
+    [
+      `{ system.defaults.dock.tilesize = mkOption { type = types.ints.between 16 128; description = "Size."; }; }`,
+      `{ system.defaults.WindowManager.AppWindowGroupingBehavior = mkOption { type = types.bool; description = "false means One at a time; true means All at once."; }; }`,
+    ],
+    '{ dock = userDefaultsToList "com.apple.dock" cfg.dock; windows = userDefaultsToList "com.apple.WindowManager" cfg.WindowManager; }',
+  );
+  appleMacos.extend(schema, { 'com.apple.AppleMultitouchTrackpad': { Clicking: { type: 'boolean', default: true } } });
+  const result = reconcileNativeTypes(schema, appleMacos.nativeEvidence);
+  assert.equal(result.corrected, 3);
+  const dock = schema.properties['com.apple.dock'].properties.tilesize;
+  assert.equal(dock.type, 'number');
+  assert.equal(dock.minimum, 16);
+  assert.equal(dock.maximum, 128);
+  const grouping = schema.properties['com.apple.WindowManager'].properties.AppWindowGroupingBehavior;
+  assert.equal(grouping.type, 'integer');
+  assert.deepEqual(grouping.enum, [0, 1]);
+  assert.match(grouping.description, /One at a time/);
+  assert.match(grouping.description, /All at once/);
+  const clicking = schema.properties['com.apple.AppleMultitouchTrackpad'].properties.Clicking;
+  assert.deepEqual(clicking.type, ['boolean', 'integer']);
+  assert.deepEqual(clicking.enum, [false, 0, true, 1]);
+  assert.equal(clicking.default, true);
 });
 
 test('kitty: reads options, choices and deprecations from definition.py', async () => {
