@@ -3,6 +3,16 @@
   "version": "2026-12-17-05e8d934e3",
   "source": "https://github.com/nix-darwin/nix-darwin/tree/05e8d934e3/modules/system/defaults",
   "details": {
+    "nativeTypes": {
+      "applied": true,
+      "source": "defaults on macOS 27.3 (26C62)",
+      "schemaId": "https://raw.githubusercontent.com/diogonr/schemas/refs/tags/macos/2026-12-17-05e8d934e3/defaults.schema.json",
+      "checked": 576,
+      "observed": 72,
+      "corrected": 15,
+      "widened": 14,
+      "unresolved": 0
+    },
     "also": [
       "https://github.com/nix-community/home-manager/tree/38b2bf3ede19e787e16709f3e770e3b06d87ffca/modules/targets/darwin",
       "https://github.com/apple/device-management/tree/4247d8083a5d86f9e10df303ba5f60d7e5f48f3c/mdm/profiles",
@@ -10,7 +20,7 @@
     ]
   },
   "generator": {
-    "revision": "f230ea20e85e98baff03ae4139af8b40052ec810f9d71463bf13f72dd14dd4d2",
+    "revision": "6e2f871926265bb07a6ec9938beccd655262729cced6d260a2041c1a6448169c",
     "method": "nix-darwin options"
   },
   "sources": [
@@ -33,10 +43,10 @@
   ],
   "coverage": {
     "defaults": {
-      "properties": 6968,
+      "properties": 6990,
       "untyped": 12,
-      "undescribed": 5129,
-      "open": 412
+      "undescribed": 5131,
+      "open": 413
     }
   },
   "files": [
