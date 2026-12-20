@@ -33,7 +33,7 @@
     ]
   },
   "generator": {
-    "revision": "d55285e67e6ede811121815173739f6ca6fc6f718ece0f3b791d16e72d680bd6",
+    "revision": "6e2f871926265bb07a6ec9938beccd655262729cced6d260a2041c1a6448169c",
     "method": "Linux documentation"
   },
   "sources": [
@@ -839,6 +839,7 @@
     }
   },
   "files": [
+    "sysctl.format.json",
     "sysctl.lean.schema.json",
     "sysctl.nested.schema.json",
     "sysctl.schema.json"
@@ -854,6 +855,5 @@
       ],
       "view": "{key: value}"
     }
-  },
-  "versions": "https://raw.githubusercontent.com/diogonr/schemas/main/sysctl/versions.json"
+  }
 }

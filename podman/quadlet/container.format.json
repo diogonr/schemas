@@ -11,112 +11,160 @@
       "scope": [
         "Container"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.4.0"
+      ]
     },
     "AddDevice": {
       "repeat": "append-empty-resets",
       "scope": [
         "Container"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.4.0"
+      ]
     },
     "AddHost": {
       "repeat": "append-empty-resets",
       "scope": [
         "Container"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v5.3.0"
+      ]
     },
     "Annotation": {
       "repeat": "keyed-last-wins",
       "scope": [
         "Container"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.4.0"
+      ]
     },
     "AppArmor": {
       "repeat": "last-wins",
       "scope": [
         "Container"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v5.8.0"
+      ]
     },
     "AutoUpdate": {
       "repeat": "last-wins",
       "scope": [
         "Container"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.6.0"
+      ]
     },
     "CgroupsMode": {
       "repeat": "last-wins",
       "scope": [
         "Container"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v5.3.0"
+      ]
     },
     "ContainerName": {
       "repeat": "last-wins",
       "scope": [
         "Container"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.4.0"
+      ]
     },
     "ContainersConfModule": {
       "repeat": "append-empty-resets",
       "scope": [
         "Container"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.8.0"
+      ]
     },
     "DNS": {
       "repeat": "append-empty-resets",
       "scope": [
         "Container"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.7.0"
+      ]
     },
     "DNSOption": {
       "repeat": "append-empty-resets",
       "scope": [
         "Container"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.7.0"
+      ]
     },
     "DNSSearch": {
       "repeat": "append-empty-resets",
       "scope": [
         "Container"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.7.0"
+      ]
     },
     "DefaultDependencies": {
       "repeat": "last-wins",
       "scope": [
         "Quadlet"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v5.3.0"
+      ]
     },
     "DropCapability": {
       "repeat": "append-empty-resets",
       "scope": [
         "Container"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.4.0"
+      ]
     },
     "Entrypoint": {
       "repeat": "last-wins",
       "scope": [
         "Container"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v5.0.0"
+      ]
     },
     "Environment": {
       "repeat": "keyed-last-wins",
       "scope": [
         "Container"
       ],
-      "x-source": "observed"
+      "x-source": "observed",
+      "x-since": [
+        "v4.4.0"
+      ]
     },
     "EnvironmentFile": {
       "repeat": "append-empty-resets",
@@ -124,14 +172,20 @@
         "Container"
       ],
       "x-source": "observed",
-      "x-value": "path"
+      "x-value": "path",
+      "x-since": [
+        "v4.4.0"
+      ]
     },
     "EnvironmentHost": {
       "repeat": "last-wins",
       "scope": [
         "Container"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.4.0"
+      ]
     },
     "Exec": {
       "repeat": "last-wins",
@@ -139,168 +193,241 @@
         "Container"
       ],
       "x-source": "source",
-      "x-value": "command"
+      "x-value": "command",
+      "x-command-context": "container",
+      "x-since": [
+        "v4.4.0"
+      ]
     },
     "ExposeHostPort": {
       "repeat": "append-empty-resets",
       "scope": [
         "Container"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.4.0"
+      ]
     },
     "GIDMap": {
       "repeat": "append-empty-resets",
       "scope": [
         "Container"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.8.0"
+      ]
     },
     "GlobalArgs": {
       "repeat": "append-empty-resets",
       "scope": [
         "Container"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.8.0"
+      ]
     },
     "Group": {
       "repeat": "last-wins",
       "scope": [
         "Container"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.4.0"
+      ]
     },
     "GroupAdd": {
       "repeat": "append-empty-resets",
       "scope": [
         "Container"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v5.1.0"
+      ]
     },
     "HealthCmd": {
       "repeat": "last-wins",
       "scope": [
         "Container"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.5.0"
+      ]
     },
     "HealthInterval": {
       "repeat": "last-wins",
       "scope": [
         "Container"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.5.0"
+      ]
     },
     "HealthLogDestination": {
       "repeat": "last-wins",
       "scope": [
         "Container"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v5.3.0"
+      ]
     },
     "HealthMaxLogCount": {
       "repeat": "last-wins",
       "scope": [
         "Container"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v5.3.0"
+      ]
     },
     "HealthMaxLogSize": {
       "repeat": "last-wins",
       "scope": [
         "Container"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v5.3.0"
+      ]
     },
     "HealthOnFailure": {
       "repeat": "last-wins",
       "scope": [
         "Container"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.5.0"
+      ]
     },
     "HealthRetries": {
       "repeat": "last-wins",
       "scope": [
         "Container"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.5.0"
+      ]
     },
     "HealthStartPeriod": {
       "repeat": "last-wins",
       "scope": [
         "Container"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.5.0"
+      ]
     },
     "HealthStartupCmd": {
       "repeat": "last-wins",
       "scope": [
         "Container"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.5.0"
+      ]
     },
     "HealthStartupInterval": {
       "repeat": "last-wins",
       "scope": [
         "Container"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.5.0"
+      ]
     },
     "HealthStartupRetries": {
       "repeat": "last-wins",
       "scope": [
         "Container"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.5.0"
+      ]
     },
     "HealthStartupSuccess": {
       "repeat": "last-wins",
       "scope": [
         "Container"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.5.0"
+      ]
     },
     "HealthStartupTimeout": {
       "repeat": "last-wins",
       "scope": [
         "Container"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.5.0"
+      ]
     },
     "HealthTimeout": {
       "repeat": "last-wins",
       "scope": [
         "Container"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.5.0"
+      ]
     },
     "HostName": {
       "repeat": "last-wins",
       "scope": [
         "Container"
       ],
-      "x-source": "observed"
+      "x-source": "observed",
+      "x-since": [
+        "v4.6.0"
+      ]
     },
     "HttpProxy": {
       "repeat": "last-wins",
       "scope": [
         "Container"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v5.7.0"
+      ]
     },
     "IP": {
       "repeat": "last-wins",
       "scope": [
         "Container"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.5.0"
+      ]
     },
     "IP6": {
       "repeat": "last-wins",
       "scope": [
         "Container"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.5.0"
+      ]
     },
     "Image": {
       "repeat": "last-wins",
@@ -308,133 +435,231 @@
         "Container"
       ],
       "x-source": "observed",
-      "x-value": "image"
+      "x-value": "image",
+      "x-since": [
+        "v4.4.0"
+      ]
     },
     "ImageVolume": {
       "repeat": "last-wins",
       "scope": [
         "Container"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v6.1.0"
+      ]
     },
     "Label": {
       "repeat": "keyed-last-wins",
       "scope": [
         "Container"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.4.0"
+      ]
     },
     "LogDriver": {
       "repeat": "last-wins",
       "scope": [
         "Container"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.5.0"
+      ]
     },
     "LogOpt": {
       "repeat": "append-empty-resets",
       "scope": [
         "Container"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v5.2.0"
+      ]
     },
     "Mask": {
       "repeat": "append-empty-resets",
       "scope": [
         "Container"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.6.0"
+      ]
     },
     "Memory": {
       "repeat": "last-wins",
       "scope": [
         "Container"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v5.5.0"
+      ]
     },
     "Mount": {
       "repeat": "append-empty-resets",
       "scope": [
         "Container"
       ],
-      "x-source": "observed"
+      "x-source": "observed",
+      "x-value-grammar": "quadlet-mount",
+      "x-value-examples": [
+        {
+          "value": "type=bind,source=/srv/data,target=/data,ro",
+          "kind": "host-path",
+          "source": "/srv/data"
+        },
+        {
+          "value": "type=volume,source=data,target=/data,ro",
+          "kind": "named-volume",
+          "source": "data"
+        },
+        {
+          "value": "type=volume,source=data.volume,target=/data,ro",
+          "kind": "unit-reference",
+          "source": "data.volume"
+        }
+      ],
+      "x-since": [
+        "v4.5.0"
+      ]
     },
     "Network": {
       "repeat": "append-empty-resets",
       "scope": [
         "Container"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-unit-reference": {
+        "suffixes": [
+          ".network",
+          ".container"
+        ],
+        "required": false
+      },
+      "x-value-examples": [
+        {
+          "value": "backend",
+          "kind": "literal-network"
+        },
+        {
+          "value": "backend.network",
+          "kind": "unit-reference"
+        }
+      ],
+      "x-since": [
+        "v4.4.0"
+      ]
     },
     "NetworkAlias": {
       "repeat": "append-empty-resets",
       "scope": [
         "Container"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v5.2.0"
+      ]
     },
     "NoNewPrivileges": {
       "repeat": "last-wins",
       "scope": [
         "Container"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.4.0"
+      ]
     },
     "Notify": {
       "repeat": "last-wins",
       "scope": [
         "Container"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.4.0"
+      ]
     },
     "PidsLimit": {
       "repeat": "last-wins",
       "scope": [
         "Container"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.7.0"
+      ]
     },
     "Pod": {
       "repeat": "last-wins",
       "scope": [
         "Container"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-unit-reference": {
+        "suffixes": [
+          ".pod"
+        ],
+        "required": true
+      },
+      "x-since": [
+        "v5.0.0"
+      ]
     },
     "PodmanArgs": {
       "repeat": "append-empty-resets",
       "scope": [
         "Container"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.4.0"
+      ]
     },
     "PublishPort": {
       "repeat": "append-empty-resets",
       "scope": [
         "Container"
       ],
-      "x-source": "observed"
+      "x-source": "observed",
+      "x-since": [
+        "v4.4.0"
+      ]
     },
     "Pull": {
       "repeat": "last-wins",
       "scope": [
         "Container"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.6.0"
+      ]
     },
     "ReadOnly": {
       "repeat": "last-wins",
       "scope": [
         "Container"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.4.0"
+      ]
     },
     "ReadOnlyTmpfs": {
       "repeat": "last-wins",
       "scope": [
         "Container"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.8.0"
+      ]
     },
     "ReloadCmd": {
       "repeat": "last-wins",
@@ -442,259 +667,389 @@
         "Container"
       ],
       "x-source": "source",
-      "x-value": "command"
+      "x-value": "command",
+      "x-command-context": "container",
+      "x-since": [
+        "v5.5.0"
+      ]
     },
     "ReloadSignal": {
       "repeat": "last-wins",
       "scope": [
         "Container"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v5.5.0"
+      ]
     },
     "RemapGid": {
       "repeat": "append-empty-resets",
       "scope": [
         "Container"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.4.0"
+      ]
     },
     "RemapUid": {
       "repeat": "append-empty-resets",
       "scope": [
         "Container"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.4.0"
+      ]
     },
     "RemapUidSize": {
       "repeat": "last-wins",
       "scope": [
         "Container"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.4.0"
+      ]
     },
     "RemapUsers": {
       "repeat": "last-wins",
       "scope": [
         "Container"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.4.0"
+      ]
     },
     "Retry": {
       "repeat": "last-wins",
       "scope": [
         "Container"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v5.5.0"
+      ]
     },
     "RetryDelay": {
       "repeat": "last-wins",
       "scope": [
         "Container"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v5.5.0"
+      ]
     },
     "Rootfs": {
       "repeat": "last-wins",
       "scope": [
         "Container"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.5.0"
+      ]
     },
     "RunInit": {
       "repeat": "last-wins",
       "scope": [
         "Container"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.4.0"
+      ]
     },
     "SeccompProfile": {
       "repeat": "last-wins",
       "scope": [
         "Container"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.4.0"
+      ]
     },
     "Secret": {
       "repeat": "append-empty-resets",
       "scope": [
         "Container"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.5.0"
+      ]
     },
     "SecurityLabelDisable": {
       "repeat": "last-wins",
       "scope": [
         "Container"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.5.0"
+      ]
     },
     "SecurityLabelFileType": {
       "repeat": "last-wins",
       "scope": [
         "Container"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.5.0"
+      ]
     },
     "SecurityLabelLevel": {
       "repeat": "last-wins",
       "scope": [
         "Container"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.5.0"
+      ]
     },
     "SecurityLabelNested": {
       "repeat": "last-wins",
       "scope": [
         "Container"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.6.0"
+      ]
     },
     "SecurityLabelType": {
       "repeat": "last-wins",
       "scope": [
         "Container"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.5.0"
+      ]
     },
     "ServiceName": {
       "repeat": "last-wins",
       "scope": [
         "Container"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v5.3.0"
+      ]
     },
     "SetMountsDependency": {
       "repeat": "last-wins",
       "scope": [
         "Quadlet"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v6.2.0"
+      ]
     },
     "ShmSize": {
       "repeat": "last-wins",
       "scope": [
         "Container"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.7.0"
+      ]
     },
     "StartWithPod": {
       "repeat": "last-wins",
       "scope": [
         "Container"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v5.3.0"
+      ]
     },
     "StopSignal": {
       "repeat": "last-wins",
       "scope": [
         "Container"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v5.2.0"
+      ]
     },
     "StopTimeout": {
       "repeat": "last-wins",
       "scope": [
         "Container"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v5.0.0"
+      ]
     },
     "SubGIDMap": {
       "repeat": "last-wins",
       "scope": [
         "Container"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.8.0"
+      ]
     },
     "SubUIDMap": {
       "repeat": "last-wins",
       "scope": [
         "Container"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.8.0"
+      ]
     },
     "Sysctl": {
       "repeat": "append-empty-resets",
       "scope": [
         "Container"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.6.0"
+      ]
     },
     "Timezone": {
       "repeat": "last-wins",
       "scope": [
         "Container"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.4.0"
+      ]
     },
     "Tmpfs": {
       "repeat": "append-empty-resets",
       "scope": [
         "Container"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.5.0"
+      ]
     },
     "UIDMap": {
       "repeat": "append-empty-resets",
       "scope": [
         "Container"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.8.0"
+      ]
     },
     "Ulimit": {
       "repeat": "append-empty-resets",
       "scope": [
         "Container"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.7.0"
+      ]
     },
     "Umask": {
       "repeat": "last-wins",
       "scope": [
         "Container"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v6.2.0"
+      ]
     },
     "Unmask": {
       "repeat": "append-empty-resets",
       "scope": [
         "Container"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.6.0"
+      ]
     },
     "User": {
       "repeat": "last-wins",
       "scope": [
         "Container"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.4.0"
+      ]
     },
     "UserNS": {
       "repeat": "last-wins",
       "scope": [
         "Container"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.5.0"
+      ]
     },
     "VolatileTmp": {
       "repeat": "last-wins",
       "scope": [
         "Container"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.4.0"
+      ]
     },
     "Volume": {
       "repeat": "append-empty-resets",
       "scope": [
         "Container"
       ],
-      "x-source": "observed"
+      "x-source": "observed",
+      "x-value-grammar": "quadlet-volume",
+      "x-value-examples": [
+        {
+          "value": "/srv/data:/data:ro",
+          "kind": "host-path",
+          "source": "/srv/data"
+        },
+        {
+          "value": "data:/data:ro",
+          "kind": "named-volume",
+          "source": "data"
+        },
+        {
+          "value": "data.volume:/data:ro",
+          "kind": "unit-reference",
+          "source": "data.volume"
+        }
+      ],
+      "x-since": [
+        "v4.4.0"
+      ]
     },
     "WorkingDir": {
       "repeat": "last-wins",
       "scope": [
         "Container"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.6.0"
+      ]
     }
   }
 }

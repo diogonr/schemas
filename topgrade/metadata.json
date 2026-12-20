@@ -3,7 +3,7 @@
   "version": "v18.0.0",
   "source": "https://raw.githubusercontent.com/topgrade-rs/topgrade/v18.0.0/src/config.rs",
   "generator": {
-    "revision": "b6431bb5be0aba67a2f67a1dcc2e6e26e8fcd0cb9f69d00eca7c2f75c4a06352",
+    "revision": "6e2f871926265bb07a6ec9938beccd655262729cced6d260a2041c1a6448169c",
     "method": "Rust sources"
   },
   "sources": [
@@ -24,7 +24,7 @@
     "topgrade": {
       "properties": 167,
       "untyped": 1,
-      "undescribed": 59,
+      "undescribed": 36,
       "open": 37
     }
   },
@@ -42,6 +42,5 @@
         "**/topgrade.d/*.toml"
       ]
     }
-  },
-  "versions": "https://raw.githubusercontent.com/diogonr/schemas/main/topgrade/versions.json"
+  }
 }

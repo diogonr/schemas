@@ -3,7 +3,7 @@
   "version": "V_10_6_P2",
   "source": "https://github.com/openssh/openssh-portable/tree/V_10_6_P2",
   "generator": {
-    "revision": "297158cf79d27780d8af3b44827f6e91f9a6efa889245ae56474124a60a2c0b1",
+    "revision": "6e2f871926265bb07a6ec9938beccd655262729cced6d260a2041c1a6448169c",
     "method": "parsers and manuals"
   },
   "sources": [
@@ -70,6 +70,5 @@
       ],
       "view": "{key: value}"
     }
-  },
-  "versions": "https://raw.githubusercontent.com/diogonr/schemas/main/openssh/versions.json"
+  }
 }

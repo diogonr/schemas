@@ -1,0 +1,128 @@
+{
+  "$schema": "https://raw.githubusercontent.com/diogonr/schemas/main/format.schema.json",
+  "syntax": "pg-hba",
+  "upstream": {
+    "url": "https://github.com/postgres/postgres/blob/REL_19_0/src/backend/libpq/hba.c",
+    "version": "REL_19_0"
+  },
+  "records": {
+    "selection": "first-match",
+    "layouts": [
+      {
+        "types": [
+          "local"
+        ],
+        "fields": [
+          {
+            "name": "type",
+            "encoding": "token"
+          },
+          {
+            "name": "database",
+            "encoding": "comma-list"
+          },
+          {
+            "name": "user",
+            "encoding": "comma-list"
+          },
+          {
+            "name": "method",
+            "encoding": "token"
+          },
+          {
+            "name": "options",
+            "encoding": "assignments",
+            "optional": true
+          }
+        ]
+      },
+      {
+        "types": [
+          "host",
+          "hostssl",
+          "hostnossl",
+          "hostgssenc",
+          "hostnogssenc"
+        ],
+        "fields": [
+          {
+            "name": "type",
+            "encoding": "token"
+          },
+          {
+            "name": "database",
+            "encoding": "comma-list"
+          },
+          {
+            "name": "user",
+            "encoding": "comma-list"
+          },
+          {
+            "name": "address",
+            "encoding": "token"
+          },
+          {
+            "name": "netmask",
+            "encoding": "token",
+            "optional": true
+          },
+          {
+            "name": "method",
+            "encoding": "token"
+          },
+          {
+            "name": "options",
+            "encoding": "assignments",
+            "optional": true
+          }
+        ]
+      },
+      {
+        "types": [
+          "include"
+        ],
+        "fields": [
+          {
+            "name": "type",
+            "encoding": "token"
+          },
+          {
+            "name": "file",
+            "encoding": "path"
+          }
+        ]
+      },
+      {
+        "types": [
+          "include_if_exists"
+        ],
+        "fields": [
+          {
+            "name": "type",
+            "encoding": "token"
+          },
+          {
+            "name": "file",
+            "encoding": "path"
+          }
+        ]
+      },
+      {
+        "types": [
+          "include_dir"
+        ],
+        "fields": [
+          {
+            "name": "type",
+            "encoding": "token"
+          },
+          {
+            "name": "directory",
+            "encoding": "path"
+          }
+        ]
+      }
+    ]
+  },
+  "keys": {}
+}

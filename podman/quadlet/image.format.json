@@ -11,63 +11,90 @@
       "scope": [
         "Image"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.8.0"
+      ]
     },
     "Arch": {
       "repeat": "last-wins",
       "scope": [
         "Image"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.8.0"
+      ]
     },
     "AuthFile": {
       "repeat": "last-wins",
       "scope": [
         "Image"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.8.0"
+      ]
     },
     "CertDir": {
       "repeat": "last-wins",
       "scope": [
         "Image"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.8.0"
+      ]
     },
     "ContainersConfModule": {
       "repeat": "append-empty-resets",
       "scope": [
         "Image"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.8.0"
+      ]
     },
     "Creds": {
       "repeat": "last-wins",
       "scope": [
         "Image"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.8.0"
+      ]
     },
     "DecryptionKey": {
       "repeat": "last-wins",
       "scope": [
         "Image"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.8.0"
+      ]
     },
     "DefaultDependencies": {
       "repeat": "last-wins",
       "scope": [
         "Quadlet"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v5.3.0"
+      ]
     },
     "GlobalArgs": {
       "repeat": "append-empty-resets",
       "scope": [
         "Image"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.8.0"
+      ]
     },
     "Image": {
       "repeat": "last-wins",
@@ -75,77 +102,110 @@
         "Image"
       ],
       "x-source": "observed",
-      "x-value": "image"
+      "x-value": "image",
+      "x-since": [
+        "v4.8.0"
+      ]
     },
     "ImageTag": {
       "repeat": "last-wins",
       "scope": [
         "Image"
       ],
-      "x-source": "observed"
+      "x-source": "observed",
+      "x-since": [
+        "v4.8.0"
+      ]
     },
     "OS": {
       "repeat": "last-wins",
       "scope": [
         "Image"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.8.0"
+      ]
     },
     "PodmanArgs": {
       "repeat": "append-empty-resets",
       "scope": [
         "Image"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.8.0"
+      ]
     },
     "Policy": {
       "repeat": "last-wins",
       "scope": [
         "Image"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v5.6.0"
+      ]
     },
     "Retry": {
       "repeat": "last-wins",
       "scope": [
         "Image"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v5.5.0"
+      ]
     },
     "RetryDelay": {
       "repeat": "last-wins",
       "scope": [
         "Image"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v5.5.0"
+      ]
     },
     "ServiceName": {
       "repeat": "last-wins",
       "scope": [
         "Image"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v5.3.0"
+      ]
     },
     "SetMountsDependency": {
       "repeat": "last-wins",
       "scope": [
         "Quadlet"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v6.2.0"
+      ]
     },
     "TLSVerify": {
       "repeat": "last-wins",
       "scope": [
         "Image"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.8.0"
+      ]
     },
     "Variant": {
       "repeat": "last-wins",
       "scope": [
         "Image"
       ],
-      "x-source": "source"
+      "x-source": "source",
+      "x-since": [
+        "v4.8.0"
+      ]
     }
   }
 }

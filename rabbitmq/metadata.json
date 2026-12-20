@@ -3,7 +3,7 @@
   "version": "v4.4.2",
   "source": "https://github.com/rabbitmq/rabbitmq-server/tree/v4.4.2/deps",
   "generator": {
-    "revision": "b6431bb5be0aba67a2f67a1dcc2e6e26e8fcd0cb9f69d00eca7c2f75c4a06352",
+    "revision": "6e2f871926265bb07a6ec9938beccd655262729cced6d260a2041c1a6448169c",
     "method": "cuttlefish schemas"
   },
   "sources": [
@@ -124,7 +124,7 @@
     "rabbitmq": {
       "properties": 1007,
       "untyped": 0,
-      "undescribed": 657,
+      "undescribed": 0,
       "open": 1
     }
   },
@@ -143,6 +143,5 @@
       ],
       "view": "{key: value}"
     }
-  },
-  "versions": "https://raw.githubusercontent.com/diogonr/schemas/main/rabbitmq/versions.json"
+  }
 }

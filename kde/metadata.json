@@ -16,7 +16,7 @@
     }
   },
   "generator": {
-    "revision": "b6431bb5be0aba67a2f67a1dcc2e6e26e8fcd0cb9f69d00eca7c2f75c4a06352",
+    "revision": "6e2f871926265bb07a6ec9938beccd655262729cced6d260a2041c1a6448169c",
     "method": "KConfigXT files and the C++ that reads them"
   },
   "sources": [
@@ -337,6 +337,10 @@
       "sha256": "6db8846e5b2a83a66e1174c06856c41848f2a349a7d2c7dffff3309fa3823033"
     },
     {
+      "url": "https://raw.githubusercontent.com/KDE/plasma-desktop/v6.8.4/kcms/mouse/ui/main.qml",
+      "sha256": "495c8f72a6581d82e1d0d18e0138ed994adf4ae03612db9ca3d0fd29f9c60a33"
+    },
+    {
       "url": "https://raw.githubusercontent.com/KDE/plasma-desktop/v6.8.4/kcms/qtquicksettings/renderer.kcfg",
       "sha256": "10a66baddbb9799a887c9b65da251ce002c798e44112188be775af3de5fe5458"
     },
@@ -347,6 +351,10 @@
     {
       "url": "https://raw.githubusercontent.com/KDE/plasma-desktop/v6.8.4/kcms/runners/krunner/krunnersettingsbase.kcfg",
       "sha256": "32618585d9b63a0620bd28a3ef46d3b533d4e929c632180ef20824fb6caee3c0"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/KDE/plasma-desktop/v6.8.4/kcms/touchpad/ui/main.qml",
+      "sha256": "7cdcc47c6b75a62003dbfaf1dcd9f1a20bc2eed0a101074eaad8dd1d3ae00d0e"
     },
     {
       "url": "https://raw.githubusercontent.com/KDE/plasma-desktop/v6.8.4/kcms/workspaceoptions/workspaceoptions_kdeglobalssettings.kcfg",
@@ -445,6 +453,10 @@
       "sha256": "f7f73ed7542e92c23f53e868341e0ed297ac90c37b918cfa8492482cab2f101c"
     },
     {
+      "url": "https://raw.githubusercontent.com/KDE/plasma-workspace/v6.8.4/kcms/region_language/optionsmodel.cpp",
+      "sha256": "1aa4494b6888d7cd349b87051abcb2d6c3305fdd969a8ae66650478b17955f52"
+    },
+    {
       "url": "https://raw.githubusercontent.com/KDE/plasma-workspace/v6.8.4/kcms/region_language/regionandlangsettingsbase.kcfg",
       "sha256": "d91d9c8b1aebd0d20f8ef8889acd315f7e8e61073969844351deedacb1cf1330"
     },
@@ -501,61 +513,61 @@
     "dolphinrc": {
       "properties": 110,
       "untyped": 0,
-      "undescribed": 26,
+      "undescribed": 0,
       "open": 15
     },
     "kcminputrc": {
       "properties": 24,
       "untyped": 0,
-      "undescribed": 24,
+      "undescribed": 0,
       "open": 3
     },
     "kded5rc": {
       "properties": 1,
       "untyped": 0,
-      "undescribed": 1,
+      "undescribed": 0,
       "open": 2
     },
     "kdeglobals": {
       "properties": 50,
       "untyped": 0,
-      "undescribed": 20,
+      "undescribed": 0,
       "open": 8
     },
     "kglobalshortcutsrc": {
       "properties": 3,
       "untyped": 0,
-      "undescribed": 3,
+      "undescribed": 0,
       "open": 2
     },
     "kicker-extra-favoritesrc": {
       "properties": 4,
       "untyped": 0,
-      "undescribed": 2,
+      "undescribed": 0,
       "open": 2
     },
     "kscreenlockerrc": {
       "properties": 26,
       "untyped": 0,
-      "undescribed": 9,
+      "undescribed": 0,
       "open": 6
     },
     "kwalletrc": {
       "properties": 17,
       "untyped": 0,
-      "undescribed": 8,
+      "undescribed": 0,
       "open": 5
     },
     "kwinrc": {
       "properties": 281,
-      "untyped": 20,
-      "undescribed": 142,
+      "untyped": 0,
+      "undescribed": 0,
       "open": 40
     },
     "plasma-localerc": {
       "properties": 13,
       "untyped": 0,
-      "undescribed": 13,
+      "undescribed": 0,
       "open": 3
     }
   },
@@ -654,6 +666,5 @@
       ],
       "view": "{section: {key: value}}"
     }
-  },
-  "versions": "https://raw.githubusercontent.com/diogonr/schemas/main/kde/versions.json"
+  }
 }

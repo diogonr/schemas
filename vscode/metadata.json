@@ -8,7 +8,7 @@
     "thirdPartyExtensions": false
   },
   "generator": {
-    "revision": "ca351dfed5c20873324f70ae92534c629b2eb22ffdd2c8287f8f2821bcd39df4",
+    "revision": "6e2f871926265bb07a6ec9938beccd655262729cced6d260a2041c1a6448169c",
     "method": "settings registry of a running VS Code"
   },
   "sources": [
@@ -85,6 +85,5 @@
         "**/.vscode/settings.json"
       ]
     }
-  },
-  "versions": "https://raw.githubusercontent.com/diogonr/schemas/main/vscode/versions.json"
+  }
 }
