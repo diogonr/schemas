@@ -950,5 +950,6 @@
       ],
       "view": "{section.key: value}"
     }
-  }
+  },
+  "versions": "https://raw.githubusercontent.com/diogonr/schemas/main/git/versions.json"
 }
