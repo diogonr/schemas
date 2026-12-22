@@ -2,6 +2,26 @@
   "$schema": "https://raw.githubusercontent.com/diogonr/schemas/main/versions.schema.json",
   "versions": [
     {
+      "version": "v1.104.15",
+      "prerelease": true,
+      "url": "https://raw.githubusercontent.com/diogonr/schemas/6488fa7edb97b579355bce7714c759d243c67f90f14fe57172815810a5c05c69/"
+    },
+    {
+      "version": "v1.104.14",
+      "prerelease": true,
+      "url": "https://raw.githubusercontent.com/diogonr/schemas/605d8b761be157b6d45b2ce88f4afb263d8cff222aa9a76dcc6adff8977d4ece/"
+    },
+    {
+      "version": "v1.104.13",
+      "prerelease": true,
+      "url": "https://raw.githubusercontent.com/diogonr/schemas/8d01ebe8037447e1b21c12d641f945250e8168bb709379150f1cf00ffb6e3fa1/"
+    },
+    {
+      "version": "v1.104.12",
+      "prerelease": true,
+      "url": "https://raw.githubusercontent.com/diogonr/schemas/6b3c0ea894651b4f36198834f370ea8276f06415b9a36f0b709de71eb1f11cc0/"
+    },
+    {
       "version": "v1.104.11",
       "prerelease": true,
       "url": "https://raw.githubusercontent.com/diogonr/schemas/b03ff410520f69a75125ac9299484079cac3f8633b2e05a754f5508e2812e39c/"
@@ -55,6 +75,11 @@
       "version": "v1.104.1",
       "prerelease": true,
       "url": "https://raw.githubusercontent.com/diogonr/schemas/1c0961cf41af1192242bfb8ac214154989b591aa969240871da5f70b6ce8f1d2/"
+    },
+    {
+      "version": "v1.103.53",
+      "prerelease": true,
+      "url": "https://raw.githubusercontent.com/diogonr/schemas/0cdf6c4241cbe8125d5cb574b805ca43c13edd47c33d63705d6574c8e5523338/"
     },
     {
       "version": "v1.103.52",
@@ -665,6 +690,11 @@
       "version": "v1.102.1",
       "prerelease": true,
       "url": "https://raw.githubusercontent.com/diogonr/schemas/c1225e7c9f6bb1dcf82935b323a7bab24c7f3429827b30b832e5eac8ae1e7b06/"
+    },
+    {
+      "version": "v1.101.68",
+      "prerelease": false,
+      "url": "https://raw.githubusercontent.com/diogonr/schemas/3b03188d35ac5a023d725f28ab176716b05ba4433159dd576f0a01b109271ee0/"
     },
     {
       "version": "v1.101.67",
