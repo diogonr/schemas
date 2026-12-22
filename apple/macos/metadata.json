@@ -1,6 +1,6 @@
 {
   "$schema": "https://raw.githubusercontent.com/diogonr/schemas/main/metadata.schema.json",
-  "version": "2026-12-17-05e8d934e3",
+  "version": "2026-12-21-05e8d934e3",
   "source": "https://github.com/nix-darwin/nix-darwin/tree/05e8d934e3/modules/system/defaults",
   "details": {
     "nativeTypes": {
@@ -14,14 +14,14 @@
       "unresolved": 0
     },
     "also": [
-      "https://github.com/nix-community/home-manager/tree/38b2bf3ede19e787e16709f3e770e3b06d87ffca/modules/targets/darwin",
+      "https://github.com/nix-community/home-manager/tree/85679df5b9599b65f9585b2cd0a763839bc3b5e5/modules/targets/darwin",
       "https://github.com/apple/device-management/tree/4247d8083a5d86f9e10df303ba5f60d7e5f48f3c/mdm/profiles",
       "https://github.com/ProfileManifests/ProfileManifests/tree/599f3847caa97df16c45f8990ddfad37d45a9244/Manifests",
       "https://github.com/diogonr/dotfiles/blob/8ea01dd07324b6855ed606a4bbbb3910de8e7db5263cd7123a41bb9dabe29b40/modules/mac/shortcuts.sh"
     ]
   },
   "generator": {
-    "revision": "6e2f871926265bb07a6ec9938beccd655262729cced6d260a2041c1a6448169c",
+    "revision": "e84ad52460dcbd9e84354b9c44463428887838b7335ad305b7819578d5b2884f",
     "method": "nix-darwin options"
   },
   "sources": [
@@ -34,8 +34,8 @@
       "sha256": "5cda88670a88a1bed82fc9cf1d719e03468771843ba5c0a1caa4ec11ee2bfd3d"
     },
     {
-      "url": "https://codeload.github.com/nix-community/home-manager/tar.gz/38b2bf3ede19e787e16709f3e770e3b06d87ffca",
-      "sha256": "c6b236e8a007a0df95be4003991d447c023896a43e0ff83bec422347ccebcee1"
+      "url": "https://codeload.github.com/nix-community/home-manager/tar.gz/85679df5b9599b65f9585b2cd0a763839bc3b5e5",
+      "sha256": "47bd0683c407ff5b1ebd323e91a1747768dacbc748971688d3015c4f73e168e1"
     },
     {
       "url": "https://codeload.github.com/nix-darwin/nix-darwin/tar.gz/05e8d934e3",
@@ -65,6 +65,5 @@
       ],
       "view": "{domain: {key: value}}"
     }
-  },
-  "versions": "https://raw.githubusercontent.com/diogonr/schemas/main/apple/macos/versions.json"
+  }
 }
