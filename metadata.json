@@ -1,0 +1,69 @@
+{
+  "$schema": "https://raw.githubusercontent.com/diogonr/schemas/main/metadata.schema.json",
+  "version": "2026-12-21-05e8d934e3",
+  "source": "https://github.com/nix-darwin/nix-darwin/tree/05e8d934e3/modules/system/defaults",
+  "details": {
+    "nativeTypes": {
+      "applied": true,
+      "source": "defaults on macOS 27.3 (26C62)",
+      "schemaId": "https://raw.githubusercontent.com/diogonr/schemas/refs/tags/macos/2026-12-17-05e8d934e3/defaults.schema.json",
+      "checked": 576,
+      "observed": 72,
+      "corrected": 15,
+      "widened": 14,
+      "unresolved": 0
+    },
+    "also": [
+      "https://github.com/nix-community/home-manager/tree/85679df5b9599b65f9585b2cd0a763839bc3b5e5/modules/targets/darwin",
+      "https://github.com/apple/device-management/tree/4247d8083a5d86f9e10df303ba5f60d7e5f48f3c/mdm/profiles",
+      "https://github.com/ProfileManifests/ProfileManifests/tree/599f3847caa97df16c45f8990ddfad37d45a9244/Manifests",
+      "https://github.com/diogonr/dotfiles/blob/8ea01dd07324b6855ed606a4bbbb3910de8e7db5263cd7123a41bb9dabe29b40/modules/mac/shortcuts.sh"
+    ]
+  },
+  "generator": {
+    "revision": "e84ad52460dcbd9e84354b9c44463428887838b7335ad305b7819578d5b2884f",
+    "method": "nix-darwin options"
+  },
+  "sources": [
+    {
+      "url": "https://codeload.github.com/ProfileManifests/ProfileManifests/tar.gz/599f3847caa97df16c45f8990ddfad37d45a9244",
+      "sha256": "c375d0a6d6a9076fd3020bb7159b32976c56c837d54d0407d9069d92bcf5a895"
+    },
+    {
+      "url": "https://codeload.github.com/apple/device-management/tar.gz/4247d8083a5d86f9e10df303ba5f60d7e5f48f3c",
+      "sha256": "5cda88670a88a1bed82fc9cf1d719e03468771843ba5c0a1caa4ec11ee2bfd3d"
+    },
+    {
+      "url": "https://codeload.github.com/nix-community/home-manager/tar.gz/85679df5b9599b65f9585b2cd0a763839bc3b5e5",
+      "sha256": "47bd0683c407ff5b1ebd323e91a1747768dacbc748971688d3015c4f73e168e1"
+    },
+    {
+      "url": "https://codeload.github.com/nix-darwin/nix-darwin/tar.gz/05e8d934e3",
+      "sha256": "fc1759b628426b1b3d4566ccaea7e9dd5b5be6afe73511bec2dd949a0a62d0b1"
+    }
+  ],
+  "coverage": {
+    "defaults": {
+      "properties": 6996,
+      "untyped": 12,
+      "undescribed": 5137,
+      "open": 416
+    }
+  },
+  "files": [
+    "UPSTREAM-LICENSE.txt",
+    "defaults.lean.schema.json",
+    "defaults.schema.json"
+  ],
+  "prerelease": false,
+  "app": "macos",
+  "schemas": {
+    "defaults": {
+      "format": "plist",
+      "filenames": [
+        "**/Library/Preferences/*.plist"
+      ],
+      "view": "{domain: {key: value}}"
+    }
+  }
+}
