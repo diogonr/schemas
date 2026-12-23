@@ -17,6 +17,11 @@
       "url": "https://raw.githubusercontent.com/diogonr/schemas/1a980a0a4f87b8920637bbb7acd2b5cddbdc87f1998916bb6b8c64dafee44d30/"
     },
     {
+      "version": "v26.11.29.11-stable",
+      "prerelease": false,
+      "url": "https://raw.githubusercontent.com/diogonr/schemas/2dbe50f6a2948a0e59afe973a465dd926a112a4866b3c55fa92fa07f77439103/"
+    },
+    {
       "version": "v26.11.28.15-stable",
       "prerelease": false,
       "url": "https://raw.githubusercontent.com/diogonr/schemas/cc7c914407dcfc0ddae17d3b0e9dafc2d859c2728da3c19e0ceb258d398904a5/"
@@ -65,6 +70,11 @@
       "version": "v26.11.18.10-stable",
       "prerelease": false,
       "url": "https://raw.githubusercontent.com/diogonr/schemas/aabdc93dd939c487fa6834c96a804bf5495606a9d30a2f78bbc816ddcc36f455/"
+    },
+    {
+      "version": "v26.10.39.10-stable",
+      "prerelease": false,
+      "url": "https://raw.githubusercontent.com/diogonr/schemas/8e3ab1ddc6fbb252d24168eb0205b4fad0237de52e11da16b4f2c5c2f6c4f1b4/"
     },
     {
       "version": "v26.10.38.16-stable",

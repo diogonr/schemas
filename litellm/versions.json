@@ -82,6 +82,11 @@
       "url": "https://raw.githubusercontent.com/diogonr/schemas/38bb1af4b3034fd71906805f400301b8607d7df4268b08574700b9864ad70bfa/"
     },
     {
+      "version": "v1.108.34",
+      "prerelease": false,
+      "url": "https://raw.githubusercontent.com/diogonr/schemas/b6ef74cbe70a65066ebe8e8ebb1fc9175a66e9874a2d059ecf2387a74688332a/"
+    },
+    {
       "version": "v1.108.33",
       "prerelease": false,
       "url": "https://raw.githubusercontent.com/diogonr/schemas/5e17fc045245f54082e5a684e9b2b82c0a75dc83daa41e06e51e2ff552ee0129/"
