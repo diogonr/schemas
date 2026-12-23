@@ -3,16 +3,17 @@
   "version": "v18.29.0",
   "source": "https://github.com/atuinsh/atuin/tree/v18.29.0",
   "generator": {
-    "revision": "1eb0dbfa3006ae3c2404e999933b076fe4ac3f86b2fb4f74ca592cb85b4990c1"
+    "revision": "9c44ef999756daceab6df95150d8f5cd398965ddbe80d1772e4f7ac6680c9efc",
+    "method": "atuin gen-reference"
   },
   "sources": [
     {
-      "url": "https://github.com/atuinsh/atuin/releases/download/v18.29.0/atuin-aarch64-apple-darwin.tar.gz",
-      "sha256": "229223e86a7fa265c168e644a17452a63c56aaad5bed6682ed47e43aaa595ffd"
+      "url": "https://github.com/atuinsh/atuin/releases/download/v18.29.0/atuin-x86_64-unknown-linux-gnu.tar.gz",
+      "sha256": "5cfb3fdd75cbc5ca17c3d709381d67fc2dcc83f34234c957264dad0a15d3cca6"
     },
     {
-      "url": "https://github.com/atuinsh/atuin/releases/download/v18.29.0/atuin-aarch64-apple-darwin.tar.gz.sha256",
-      "sha256": "8ba1fc9b456973fc106595d1fc0e95376a6e447f45b85868dafecdeeba6ff022"
+      "url": "https://github.com/atuinsh/atuin/releases/download/v18.29.0/atuin-x86_64-unknown-linux-gnu.tar.gz.sha256",
+      "sha256": "6e363ce592048b9a6426b1c0bd02cd8d07cf5a5ddf49d8f07955e26aa7f03623"
     },
     {
       "url": "https://raw.githubusercontent.com/atuinsh/atuin/v18.29.0/LICENSE",
@@ -31,5 +32,16 @@
     "UPSTREAM-LICENSE.txt",
     "config.lean.schema.json",
     "config.schema.json"
-  ]
+  ],
+  "prerelease": false,
+  "app": "atuin",
+  "schemas": {
+    "config": {
+      "format": "toml",
+      "filenames": [
+        "**/atuin/config.toml",
+        "**/.atuin/config.toml"
+      ]
+    }
+  }
 }
