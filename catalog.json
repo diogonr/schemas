@@ -105,6 +105,21 @@
       }
     },
     {
+      "name": "Atuin: config",
+      "description": "Unofficial: Atuin config file",
+      "fileMatch": [
+        "**/atuin/config.toml",
+        "**/.atuin/config.toml"
+      ],
+      "url": "https://raw.githubusercontent.com/diogonr/schemas/main/atuin/config.schema.json",
+      "versions": {
+        "v18.26.0": "https://raw.githubusercontent.com/diogonr/schemas/1287dfb8bbb23fd2e7848bb45290e759e1f9cbf55f2ba6c85e1d7c1e1cbc867b/config.schema.json",
+        "v18.27.0": "https://raw.githubusercontent.com/diogonr/schemas/22d95aedfde9fae00fc1acfa324aed758e85729999e71b0f4793f3f453c120b4/config.schema.json",
+        "v18.28.0": "https://raw.githubusercontent.com/diogonr/schemas/a6f304d018e26e426d469f278159cc461357a98e44f590e655a3e31a87b7e7c3/config.schema.json",
+        "v18.29.0": "https://raw.githubusercontent.com/diogonr/schemas/a1539b5f0b51e0bcafd198e2c4c92adeee0b70abb1ae00e9568e165727705e6e/config.schema.json"
+      }
+    },
+    {
       "name": "Brave: policies",
       "description": "Unofficial: Brave policies file",
       "fileMatch": [
@@ -283,7 +298,9 @@
         "v1.104.12": "https://raw.githubusercontent.com/diogonr/schemas/6b3c0ea894651b4f36198834f370ea8276f06415b9a36f0b709de71eb1f11cc0/policies.schema.json",
         "v1.104.13": "https://raw.githubusercontent.com/diogonr/schemas/8d01ebe8037447e1b21c12d641f945250e8168bb709379150f1cf00ffb6e3fa1/policies.schema.json",
         "v1.104.14": "https://raw.githubusercontent.com/diogonr/schemas/605d8b761be157b6d45b2ce88f4afb263d8cff222aa9a76dcc6adff8977d4ece/policies.schema.json",
-        "v1.104.15": "https://raw.githubusercontent.com/diogonr/schemas/6488fa7edb97b579355bce7714c759d243c67f90f14fe57172815810a5c05c69/policies.schema.json"
+        "v1.104.15": "https://raw.githubusercontent.com/diogonr/schemas/6488fa7edb97b579355bce7714c759d243c67f90f14fe57172815810a5c05c69/policies.schema.json",
+        "v1.104.16": "https://raw.githubusercontent.com/diogonr/schemas/f83ca2c97973cb1a2c0e891eb687305953cc4d015a137b10ed464ffe19947935/policies.schema.json",
+        "v1.104.17": "https://raw.githubusercontent.com/diogonr/schemas/23ede3b163ddbb98743a9964e0a691ac372dcc6202edc185dd117eb54fa56d4c/policies.schema.json"
       }
     },
     {
@@ -349,6 +366,7 @@
         "v26.3.79.6-lts": "https://raw.githubusercontent.com/diogonr/schemas/83cbedee2b357d7616d2917b3f172d90e7ef6ee23ce3cd5e9d125bf56b424cbf/server.schema.json",
         "v26.3.81.11-lts": "https://raw.githubusercontent.com/diogonr/schemas/a413c2f26fd72a0a4aae07fa0b74cbfcbcf43c2fe7ef1d36f937680644197a70/server.schema.json",
         "v26.3.82.2-lts": "https://raw.githubusercontent.com/diogonr/schemas/3e8e89c4244734ce0dec539114c6d0a8a60de123a0a1ac15eca1d6073df0a1d2/server.schema.json",
+        "v26.3.83.10-lts": "https://raw.githubusercontent.com/diogonr/schemas/e0dcfe4503b95b2245cebbb3c045eb04f380ad583c6f8169a515eac9184e20ea/server.schema.json",
         "v26.8.63.7-lts": "https://raw.githubusercontent.com/diogonr/schemas/6eb50252e01da5dc4a9812cd9b27fee62fe4071888d748b20c0382b7cc4ee7d7/server.schema.json",
         "v26.8.64.6-lts": "https://raw.githubusercontent.com/diogonr/schemas/a417229f745da2828be9dda748f3f1a42dc25ff1d7f51ea6a253267d23ebea12/server.schema.json",
         "v26.8.65.19-lts": "https://raw.githubusercontent.com/diogonr/schemas/022fb6b79d995579432c9b6b36bfafb7220ba66091c68ad8d28d7e44f47a4634/server.schema.json",
@@ -359,6 +377,7 @@
         "v26.8.70.13-lts": "https://raw.githubusercontent.com/diogonr/schemas/a3914fd39c5eda6fe2a20676b09f47a0601b1979dde10699558ca679fa3b0f0b/server.schema.json",
         "v26.8.71.3-lts": "https://raw.githubusercontent.com/diogonr/schemas/35490945e169b2290f6dd3dc028b0b5ca2232d39e5c62406fc6ede7f3cd8959f/server.schema.json",
         "v26.8.72.6-lts": "https://raw.githubusercontent.com/diogonr/schemas/6e90d7178292b249ef1ced278ace5bf6ef413b928a1d219875a2b823fbd15d92/server.schema.json",
+        "v26.8.73.10-lts": "https://raw.githubusercontent.com/diogonr/schemas/d270b7d33efe56c856124550cc7c03e3d69100b2dc7ba26809d6191e96755119/server.schema.json",
         "v26.9.54.4-stable": "https://raw.githubusercontent.com/diogonr/schemas/e9be07dab27122c8082dc44359c0c1221184ec1d2af2168ec7a0d82eaedddd90/server.schema.json",
         "v26.9.55.4-stable": "https://raw.githubusercontent.com/diogonr/schemas/f4a60aa654dce09f2c8c41789909a68a09a6fe2088f3e3befbc854c3ba62a27b/server.schema.json",
         "v26.9.56.21-stable": "https://raw.githubusercontent.com/diogonr/schemas/b36c51e74ee6cd87e8ff3f37c916c8855adc12ae91606fc0a6472a4cda0771f6/server.schema.json",
@@ -384,8 +403,10 @@
         "v26.11.24.18-stable": "https://raw.githubusercontent.com/diogonr/schemas/0b5d9d845fc0e65b0f2385adb8c150628af11eb8033e06413c42a2302e267c18/server.schema.json",
         "v26.11.26.6-stable": "https://raw.githubusercontent.com/diogonr/schemas/9d30b0d1bfd6a9c7ec7360b9c580f4fc1e7f9c31f2f29ebb83a3aa7c1bee84af/server.schema.json",
         "v26.11.27.9-stable": "https://raw.githubusercontent.com/diogonr/schemas/1ed37549d65dbd68f8104bfe55f265041e0ed37157d247c515c61c77799019cf/server.schema.json",
+        "v26.11.28.15-stable": "https://raw.githubusercontent.com/diogonr/schemas/cc7c914407dcfc0ddae17d3b0e9dafc2d859c2728da3c19e0ceb258d398904a5/server.schema.json",
         "v26.12.2.9-stable": "https://raw.githubusercontent.com/diogonr/schemas/1a980a0a4f87b8920637bbb7acd2b5cddbdc87f1998916bb6b8c64dafee44d30/server.schema.json",
-        "v26.12.3.7-stable": "https://raw.githubusercontent.com/diogonr/schemas/321cfcffec2b9e79eaeb21b9e51e8e0eeb7c3ed33c4a8d62bca82a78d6f81e63/server.schema.json"
+        "v26.12.3.7-stable": "https://raw.githubusercontent.com/diogonr/schemas/321cfcffec2b9e79eaeb21b9e51e8e0eeb7c3ed33c4a8d62bca82a78d6f81e63/server.schema.json",
+        "v26.12.4.14-stable": "https://raw.githubusercontent.com/diogonr/schemas/ab099d279348a55dae78f6c7f2f5ec037a6af2ecb2ca7ad51e1b823c4bb8a2bf/server.schema.json"
       }
     },
     {
@@ -402,6 +423,7 @@
         "v26.3.79.6-lts": "https://raw.githubusercontent.com/diogonr/schemas/83cbedee2b357d7616d2917b3f172d90e7ef6ee23ce3cd5e9d125bf56b424cbf/users.schema.json",
         "v26.3.81.11-lts": "https://raw.githubusercontent.com/diogonr/schemas/a413c2f26fd72a0a4aae07fa0b74cbfcbcf43c2fe7ef1d36f937680644197a70/users.schema.json",
         "v26.3.82.2-lts": "https://raw.githubusercontent.com/diogonr/schemas/3e8e89c4244734ce0dec539114c6d0a8a60de123a0a1ac15eca1d6073df0a1d2/users.schema.json",
+        "v26.3.83.10-lts": "https://raw.githubusercontent.com/diogonr/schemas/e0dcfe4503b95b2245cebbb3c045eb04f380ad583c6f8169a515eac9184e20ea/users.schema.json",
         "v26.8.63.7-lts": "https://raw.githubusercontent.com/diogonr/schemas/6eb50252e01da5dc4a9812cd9b27fee62fe4071888d748b20c0382b7cc4ee7d7/users.schema.json",
         "v26.8.64.6-lts": "https://raw.githubusercontent.com/diogonr/schemas/a417229f745da2828be9dda748f3f1a42dc25ff1d7f51ea6a253267d23ebea12/users.schema.json",
         "v26.8.65.19-lts": "https://raw.githubusercontent.com/diogonr/schemas/022fb6b79d995579432c9b6b36bfafb7220ba66091c68ad8d28d7e44f47a4634/users.schema.json",
@@ -412,6 +434,7 @@
         "v26.8.70.13-lts": "https://raw.githubusercontent.com/diogonr/schemas/a3914fd39c5eda6fe2a20676b09f47a0601b1979dde10699558ca679fa3b0f0b/users.schema.json",
         "v26.8.71.3-lts": "https://raw.githubusercontent.com/diogonr/schemas/35490945e169b2290f6dd3dc028b0b5ca2232d39e5c62406fc6ede7f3cd8959f/users.schema.json",
         "v26.8.72.6-lts": "https://raw.githubusercontent.com/diogonr/schemas/6e90d7178292b249ef1ced278ace5bf6ef413b928a1d219875a2b823fbd15d92/users.schema.json",
+        "v26.8.73.10-lts": "https://raw.githubusercontent.com/diogonr/schemas/d270b7d33efe56c856124550cc7c03e3d69100b2dc7ba26809d6191e96755119/users.schema.json",
         "v26.9.54.4-stable": "https://raw.githubusercontent.com/diogonr/schemas/e9be07dab27122c8082dc44359c0c1221184ec1d2af2168ec7a0d82eaedddd90/users.schema.json",
         "v26.9.55.4-stable": "https://raw.githubusercontent.com/diogonr/schemas/f4a60aa654dce09f2c8c41789909a68a09a6fe2088f3e3befbc854c3ba62a27b/users.schema.json",
         "v26.9.56.21-stable": "https://raw.githubusercontent.com/diogonr/schemas/b36c51e74ee6cd87e8ff3f37c916c8855adc12ae91606fc0a6472a4cda0771f6/users.schema.json",
@@ -437,8 +460,10 @@
         "v26.11.24.18-stable": "https://raw.githubusercontent.com/diogonr/schemas/0b5d9d845fc0e65b0f2385adb8c150628af11eb8033e06413c42a2302e267c18/users.schema.json",
         "v26.11.26.6-stable": "https://raw.githubusercontent.com/diogonr/schemas/9d30b0d1bfd6a9c7ec7360b9c580f4fc1e7f9c31f2f29ebb83a3aa7c1bee84af/users.schema.json",
         "v26.11.27.9-stable": "https://raw.githubusercontent.com/diogonr/schemas/1ed37549d65dbd68f8104bfe55f265041e0ed37157d247c515c61c77799019cf/users.schema.json",
+        "v26.11.28.15-stable": "https://raw.githubusercontent.com/diogonr/schemas/cc7c914407dcfc0ddae17d3b0e9dafc2d859c2728da3c19e0ceb258d398904a5/users.schema.json",
         "v26.12.2.9-stable": "https://raw.githubusercontent.com/diogonr/schemas/1a980a0a4f87b8920637bbb7acd2b5cddbdc87f1998916bb6b8c64dafee44d30/users.schema.json",
-        "v26.12.3.7-stable": "https://raw.githubusercontent.com/diogonr/schemas/321cfcffec2b9e79eaeb21b9e51e8e0eeb7c3ed33c4a8d62bca82a78d6f81e63/users.schema.json"
+        "v26.12.3.7-stable": "https://raw.githubusercontent.com/diogonr/schemas/321cfcffec2b9e79eaeb21b9e51e8e0eeb7c3ed33c4a8d62bca82a78d6f81e63/users.schema.json",
+        "v26.12.4.14-stable": "https://raw.githubusercontent.com/diogonr/schemas/ab099d279348a55dae78f6c7f2f5ec037a6af2ecb2ca7ad51e1b823c4bb8a2bf/users.schema.json"
       }
     },
     {
@@ -707,6 +732,7 @@
         "v13.0.16": "https://raw.githubusercontent.com/diogonr/schemas/e0a95b104e17bfd21367e74a0f7f886ba26858e594ce54aa6298511aa2004378/dashboards.schema.json",
         "v13.1.11": "https://raw.githubusercontent.com/diogonr/schemas/aff2f6d89486024c1685e4d09fe4982f78055f25e80012b35559233fbe2c7dfa/dashboards.schema.json",
         "v13.1.12": "https://raw.githubusercontent.com/diogonr/schemas/85a4aa2be2b8a700857ca01317854c1beacdab2cccfb4abd6598ee145d2f47c4/dashboards.schema.json",
+        "v13.1.13": "https://raw.githubusercontent.com/diogonr/schemas/bafa4857fdbd28cf54ac126cf0df37b66e2d9b557d5e35851626cc5112f011ff/dashboards.schema.json",
         "v13.2.7": "https://raw.githubusercontent.com/diogonr/schemas/f195911c8049241c600c9441215a9c2df10d2d45db43b4285788b0b42678f8ce/dashboards.schema.json",
         "v13.2.8": "https://raw.githubusercontent.com/diogonr/schemas/759aa59cc07723bdbd203037add616b4c985945fe061ecb5a667c318f03f3b73/dashboards.schema.json",
         "v13.2.9": "https://raw.githubusercontent.com/diogonr/schemas/4365525faae987be3e6dafd1b10b0cca491cfc692175f634a63dbda64a1dd901/dashboards.schema.json",
@@ -734,6 +760,7 @@
         "v13.0.16": "https://raw.githubusercontent.com/diogonr/schemas/e0a95b104e17bfd21367e74a0f7f886ba26858e594ce54aa6298511aa2004378/datasources.schema.json",
         "v13.1.11": "https://raw.githubusercontent.com/diogonr/schemas/aff2f6d89486024c1685e4d09fe4982f78055f25e80012b35559233fbe2c7dfa/datasources.schema.json",
         "v13.1.12": "https://raw.githubusercontent.com/diogonr/schemas/85a4aa2be2b8a700857ca01317854c1beacdab2cccfb4abd6598ee145d2f47c4/datasources.schema.json",
+        "v13.1.13": "https://raw.githubusercontent.com/diogonr/schemas/bafa4857fdbd28cf54ac126cf0df37b66e2d9b557d5e35851626cc5112f011ff/datasources.schema.json",
         "v13.2.7": "https://raw.githubusercontent.com/diogonr/schemas/f195911c8049241c600c9441215a9c2df10d2d45db43b4285788b0b42678f8ce/datasources.schema.json",
         "v13.2.8": "https://raw.githubusercontent.com/diogonr/schemas/759aa59cc07723bdbd203037add616b4c985945fe061ecb5a667c318f03f3b73/datasources.schema.json",
         "v13.2.9": "https://raw.githubusercontent.com/diogonr/schemas/4365525faae987be3e6dafd1b10b0cca491cfc692175f634a63dbda64a1dd901/datasources.schema.json",
@@ -757,6 +784,7 @@
         "v13.0.16": "https://raw.githubusercontent.com/diogonr/schemas/e0a95b104e17bfd21367e74a0f7f886ba26858e594ce54aa6298511aa2004378/grafana.schema.json",
         "v13.1.11": "https://raw.githubusercontent.com/diogonr/schemas/aff2f6d89486024c1685e4d09fe4982f78055f25e80012b35559233fbe2c7dfa/grafana.schema.json",
         "v13.1.12": "https://raw.githubusercontent.com/diogonr/schemas/85a4aa2be2b8a700857ca01317854c1beacdab2cccfb4abd6598ee145d2f47c4/grafana.schema.json",
+        "v13.1.13": "https://raw.githubusercontent.com/diogonr/schemas/bafa4857fdbd28cf54ac126cf0df37b66e2d9b557d5e35851626cc5112f011ff/grafana.schema.json",
         "v13.2.7": "https://raw.githubusercontent.com/diogonr/schemas/f195911c8049241c600c9441215a9c2df10d2d45db43b4285788b0b42678f8ce/grafana.schema.json",
         "v13.2.8": "https://raw.githubusercontent.com/diogonr/schemas/759aa59cc07723bdbd203037add616b4c985945fe061ecb5a667c318f03f3b73/grafana.schema.json",
         "v13.2.9": "https://raw.githubusercontent.com/diogonr/schemas/4365525faae987be3e6dafd1b10b0cca491cfc692175f634a63dbda64a1dd901/grafana.schema.json",
@@ -990,7 +1018,8 @@
         "v1.113.7": "https://raw.githubusercontent.com/diogonr/schemas/c5898a8019387e48868bc125ab1540da514dab8e3e5c67ce21ed19335dde0483/config.schema.json",
         "v1.114.0": "https://raw.githubusercontent.com/diogonr/schemas/7be171521ece6327c30b94a0b21bd037d79633b0cc77fcf8eb4642477b787abd/config.schema.json",
         "v1.114.1": "https://raw.githubusercontent.com/diogonr/schemas/efbc72d00aa1fbf6b08ead3afca68e77ea2997537d0411ee40470df21f62e727/config.schema.json",
-        "v1.114.2": "https://raw.githubusercontent.com/diogonr/schemas/3f01d9a4ca93d9ceeab41e8050387b87932a5c7c2665070134e0e56c0ab06020/config.schema.json"
+        "v1.114.2": "https://raw.githubusercontent.com/diogonr/schemas/3f01d9a4ca93d9ceeab41e8050387b87932a5c7c2665070134e0e56c0ab06020/config.schema.json",
+        "v1.115.0": "https://raw.githubusercontent.com/diogonr/schemas/072a2aae6f200e7b0d6a63c79ffa40ed2455da0537fd4f75fdb93c429a7ddacf/config.schema.json"
       }
     },
     {
