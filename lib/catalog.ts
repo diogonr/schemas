@@ -248,6 +248,11 @@ const APPS: Record<string, { title: string; method: string; schemas: Record<stri
     schemas: { mimir: at('yaml', ['mimir.yaml', 'mimir.yml']) },
   },
   ghostty: { title: 'Ghostty', method: 'Config.zig', schemas: { config: at('conf', ['**/ghostty/config'], KEYS) } },
+  atuin: {
+    title: 'Atuin',
+    method: 'atuin gen-reference',
+    schemas: { config: at('toml', ['**/atuin/config.toml', '**/.atuin/config.toml']) },
+  },
   topgrade: {
     title: 'topgrade',
     method: 'Rust sources',

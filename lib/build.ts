@@ -17,6 +17,7 @@ export const APPS = [
   'brave',
   'ghostty',
   'topgrade',
+  'atuin',
   'containers',
   'goland',
   'idea',

@@ -1,0 +1,35 @@
+{
+  "$schema": "https://raw.githubusercontent.com/diogonr/schemas/main/metadata.schema.json",
+  "version": "v18.29.0",
+  "source": "https://github.com/atuinsh/atuin/tree/v18.29.0",
+  "generator": {
+    "revision": "1eb0dbfa3006ae3c2404e999933b076fe4ac3f86b2fb4f74ca592cb85b4990c1"
+  },
+  "sources": [
+    {
+      "url": "https://github.com/atuinsh/atuin/releases/download/v18.29.0/atuin-aarch64-apple-darwin.tar.gz",
+      "sha256": "229223e86a7fa265c168e644a17452a63c56aaad5bed6682ed47e43aaa595ffd"
+    },
+    {
+      "url": "https://github.com/atuinsh/atuin/releases/download/v18.29.0/atuin-aarch64-apple-darwin.tar.gz.sha256",
+      "sha256": "8ba1fc9b456973fc106595d1fc0e95376a6e447f45b85868dafecdeeba6ff022"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/atuinsh/atuin/v18.29.0/LICENSE",
+      "sha256": "23ee4dd12c9fc8c59303caeb0f8ac300bf57e549d052f44f00d98c1edb11be91"
+    }
+  ],
+  "coverage": {
+    "config": {
+      "properties": 173,
+      "untyped": 0,
+      "undescribed": 4,
+      "open": 27
+    }
+  },
+  "files": [
+    "UPSTREAM-LICENSE.txt",
+    "config.lean.schema.json",
+    "config.schema.json"
+  ]
+}
