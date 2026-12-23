@@ -1,0 +1,90 @@
+{
+  "$schema": "https://raw.githubusercontent.com/diogonr/schemas/main/metadata.schema.json",
+  "version": "v13.1.13",
+  "source": "https://raw.githubusercontent.com/grafana/grafana/v13.1.13/conf/defaults.ini",
+  "generator": {
+    "revision": "9c44ef999756daceab6df95150d8f5cd398965ddbe80d1772e4f7ac6680c9efc",
+    "method": "defaults.ini and provisioning structs"
+  },
+  "sources": [
+    {
+      "url": "https://raw.githubusercontent.com/grafana/grafana/v13.1.13/LICENSE",
+      "sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/grafana/grafana/v13.1.13/conf/defaults.ini",
+      "sha256": "f9b4c07ef382abf23da561b7ec3942b5508bb3ca26ffba549a28aae541cfd8c6"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/grafana/grafana/v13.1.13/conf/provisioning/dashboards/sample.yaml",
+      "sha256": "1cbd7490113576661c97f0c2495e19f2c6f57e9d675a3909212520c48804b2d5"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/grafana/grafana/v13.1.13/conf/provisioning/datasources/sample.yaml",
+      "sha256": "b3b46f214838f7d0fc48c24192db4f855075dd049cea07c4f6124984d11a9b76"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/grafana/grafana/v13.1.13/pkg/services/provisioning/dashboards/types.go",
+      "sha256": "9ff26e52e9438be8362573e100eed3153de0e0b860f91f4daaa38c4333da83d7"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/grafana/grafana/v13.1.13/pkg/services/provisioning/datasources/types.go",
+      "sha256": "eb04984f2dc7b479c05d7adf23ba24e6e3edd806bd130224398312c1b603382d"
+    }
+  ],
+  "coverage": {
+    "dashboards": {
+      "properties": 12,
+      "untyped": 0,
+      "undescribed": 2,
+      "open": 2
+    },
+    "datasources": {
+      "properties": 23,
+      "untyped": 0,
+      "undescribed": 3,
+      "open": 3
+    },
+    "grafana": {
+      "properties": 995,
+      "untyped": 0,
+      "undescribed": 171,
+      "open": 107
+    }
+  },
+  "files": [
+    "UPSTREAM-LICENSE.txt",
+    "dashboards.lean.schema.json",
+    "dashboards.schema.json",
+    "datasources.lean.schema.json",
+    "datasources.schema.json",
+    "grafana.lean.schema.json",
+    "grafana.schema.json"
+  ],
+  "prerelease": false,
+  "app": "grafana",
+  "schemas": {
+    "dashboards": {
+      "format": "yaml",
+      "filenames": [
+        "**/provisioning/dashboards/*.yaml",
+        "**/provisioning/dashboards/*.yml"
+      ]
+    },
+    "datasources": {
+      "format": "yaml",
+      "filenames": [
+        "**/provisioning/datasources/*.yaml",
+        "**/provisioning/datasources/*.yml"
+      ]
+    },
+    "grafana": {
+      "format": "ini",
+      "filenames": [
+        "**/grafana/grafana.ini",
+        "grafana.ini"
+      ],
+      "view": "{section: {key: value}}"
+    }
+  }
+}
