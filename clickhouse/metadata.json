@@ -1,50 +1,50 @@
 {
   "$schema": "https://raw.githubusercontent.com/diogonr/schemas/main/metadata.schema.json",
-  "version": "v26.12.4.14-stable",
-  "source": "https://raw.githubusercontent.com/ClickHouse/ClickHouse/v26.12.4.14-stable/src",
+  "version": "v26.12.5.12-stable",
+  "source": "https://raw.githubusercontent.com/ClickHouse/ClickHouse/v26.12.5.12-stable/src",
   "generator": {
-    "revision": "9c44ef999756daceab6df95150d8f5cd398965ddbe80d1772e4f7ac6680c9efc",
+    "revision": "15ccd09bdee1cc404259047f6534aa1d9a00af95de319d10069a4cbb16034d75",
     "method": "settings tables and users parser"
   },
   "sources": [
     {
-      "url": "https://raw.githubusercontent.com/ClickHouse/ClickHouse/v26.12.4.14-stable/LICENSE",
+      "url": "https://raw.githubusercontent.com/ClickHouse/ClickHouse/v26.12.5.12-stable/LICENSE",
       "sha256": "af5d33e7f3dbbd25e889d8bdc61c83562c257d20c22386bb04106cd22937341a"
     },
     {
-      "url": "https://raw.githubusercontent.com/ClickHouse/ClickHouse/v26.12.4.14-stable/src/Access/Common/QuotaDefs.cpp",
+      "url": "https://raw.githubusercontent.com/ClickHouse/ClickHouse/v26.12.5.12-stable/src/Access/Common/QuotaDefs.cpp",
       "sha256": "3664e3f55129fa3623220cfa575d6e45c784b9b22bcef5add3f73e3ca4f5daad"
     },
     {
-      "url": "https://raw.githubusercontent.com/ClickHouse/ClickHouse/v26.12.4.14-stable/src/Coordination/CoordinationSettings.cpp",
+      "url": "https://raw.githubusercontent.com/ClickHouse/ClickHouse/v26.12.5.12-stable/src/Coordination/CoordinationSettings.cpp",
       "sha256": "785dc9a649777c7eaa4262ff5762b8b513c50f3d26c91941b333a19d419fd41b"
     },
     {
-      "url": "https://raw.githubusercontent.com/ClickHouse/ClickHouse/v26.12.4.14-stable/src/Core/Defines.h",
+      "url": "https://raw.githubusercontent.com/ClickHouse/ClickHouse/v26.12.5.12-stable/src/Core/Defines.h",
       "sha256": "7c977e5165bd9dfb7f6dc66e55313e69ab0c97ac4c4469c88626ca71b46a0fb9"
     },
     {
-      "url": "https://raw.githubusercontent.com/ClickHouse/ClickHouse/v26.12.4.14-stable/src/Core/FormatFactorySettings.h",
+      "url": "https://raw.githubusercontent.com/ClickHouse/ClickHouse/v26.12.5.12-stable/src/Core/FormatFactorySettings.h",
       "sha256": "a5cd4c65cdcfb7338d3647108ccdec3ba524cab62f4d461764d7a3f539ba6266"
     },
     {
-      "url": "https://raw.githubusercontent.com/ClickHouse/ClickHouse/v26.12.4.14-stable/src/Core/ServerSettings.cpp",
+      "url": "https://raw.githubusercontent.com/ClickHouse/ClickHouse/v26.12.5.12-stable/src/Core/ServerSettings.cpp",
       "sha256": "6680cc2727cda3424f2965f16901708fb4c937003911cc912b5ab0b61e438eef"
     },
     {
-      "url": "https://raw.githubusercontent.com/ClickHouse/ClickHouse/v26.12.4.14-stable/src/Core/Settings.cpp",
-      "sha256": "9e46be6b5d2f4a575c7b2f015d64160a2cce7fb31b717897d2301035176373d5"
+      "url": "https://raw.githubusercontent.com/ClickHouse/ClickHouse/v26.12.5.12-stable/src/Core/Settings.cpp",
+      "sha256": "fc154e0aae17bab774a8a6e5e6b5354b9ebc6d01d5bc48f0fd2f99ab75debdf6"
     },
     {
-      "url": "https://raw.githubusercontent.com/ClickHouse/ClickHouse/v26.12.4.14-stable/src/Core/SettingsEnums.cpp",
+      "url": "https://raw.githubusercontent.com/ClickHouse/ClickHouse/v26.12.5.12-stable/src/Core/SettingsEnums.cpp",
       "sha256": "ae89108842021fc18ae4a6b2f6552d03bbdc67ae49c95c0a22e0bd1c9278914a"
     },
     {
-      "url": "https://raw.githubusercontent.com/ClickHouse/ClickHouse/v26.12.4.14-stable/src/IO/S3Defines.h",
+      "url": "https://raw.githubusercontent.com/ClickHouse/ClickHouse/v26.12.5.12-stable/src/IO/S3Defines.h",
       "sha256": "15cd4668320eb33113f7b6696cc5c7dffd13f93191164fc5fdd7f24d97d34b7d"
     },
     {
-      "url": "https://raw.githubusercontent.com/ClickHouse/ClickHouse/v26.12.4.14-stable/src/Storages/MergeTree/MergeTreeSettings.cpp",
+      "url": "https://raw.githubusercontent.com/ClickHouse/ClickHouse/v26.12.5.12-stable/src/Storages/MergeTree/MergeTreeSettings.cpp",
       "sha256": "0c7d9704c9b487235e9f3a857c93cfee6c4532f52198f2d8fef526c2dd7f4a6c"
     }
   ],
@@ -56,7 +56,7 @@
       "open": 17
     },
     "users": {
-      "properties": 2237,
+      "properties": 2238,
       "untyped": 7,
       "undescribed": 20,
       "open": 13
@@ -86,6 +86,5 @@
         "**/clickhouse-server/users.d/*.yaml"
       ]
     }
-  },
-  "versions": "https://raw.githubusercontent.com/diogonr/schemas/main/clickhouse/versions.json"
+  }
 }
