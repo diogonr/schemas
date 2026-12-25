@@ -1,18 +1,18 @@
 {
   "$schema": "https://raw.githubusercontent.com/diogonr/schemas/main/metadata.schema.json",
-  "version": "v1.115.0",
-  "source": "https://codeload.github.com/BerriAI/litellm/tar.gz/refs/tags/v1.115.0",
+  "version": "v1.115.1",
+  "source": "https://codeload.github.com/BerriAI/litellm/tar.gz/refs/tags/v1.115.1",
   "generator": {
-    "revision": "9c44ef999756daceab6df95150d8f5cd398965ddbe80d1772e4f7ac6680c9efc",
+    "revision": "609a2980663cc227429512c3349e38563da88e9503292ef85654c2334e6ed26b",
     "method": "Python classes and signatures"
   },
   "sources": [
     {
-      "url": "https://codeload.github.com/BerriAI/litellm/tar.gz/refs/tags/v1.115.0",
-      "sha256": "a6b04f24e8ed36fda5c7c3b0650dcbdb6b8e2d157b2b1ef427e359ebad6acb49"
+      "url": "https://codeload.github.com/BerriAI/litellm/tar.gz/refs/tags/v1.115.1",
+      "sha256": "5a0543a2455a6ec3d4a454edc9204ff499ed45795cbd9237e303cb3e6b880726"
     },
     {
-      "url": "https://raw.githubusercontent.com/BerriAI/litellm/v1.115.0/LICENSE",
+      "url": "https://raw.githubusercontent.com/BerriAI/litellm/v1.115.1/LICENSE",
       "sha256": "4a5f5d029fb0fa6410cc3d416093d1f41571f0911f04b518088a54ea335bab30"
     }
   ],
@@ -40,6 +40,5 @@
         "litellm-config.yaml"
       ]
     }
-  },
-  "versions": "https://raw.githubusercontent.com/diogonr/schemas/main/litellm/versions.json"
+  }
 }
