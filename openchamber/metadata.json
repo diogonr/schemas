@@ -1,34 +1,27 @@
 {
   "$schema": "https://raw.githubusercontent.com/diogonr/schemas/main/metadata.schema.json",
-  "version": "2.12.0",
-  "source": "https://github.com/openchamber/openchamber/tree/v2.12.0",
+  "version": "v2.12.1",
+  "source": "https://github.com/openchamber/openchamber/tree/v2.12.1",
   "generator": {
-    "revision": "7573b019f76a418c9c5bbf87ed366a8d73e5d98960f7db071c94c3179bad1885"
+    "revision": "89842b6c3779caf30957cb537155dc8310f2aebdcc4484027898c1cdc8ac9438",
+    "method": "TypeScript types"
   },
   "sources": [
     {
-      "url": "https://raw.githubusercontent.com/openchamber/openchamber/v2.12.0/LICENSE",
+      "url": "https://raw.githubusercontent.com/openchamber/openchamber/v2.12.1/LICENSE",
       "sha256": "1f6e869a3feff6b4eb07907afc89176562b1f4324389f163d9fd94f09864b44e"
     },
     {
-      "url": "https://raw.githubusercontent.com/openchamber/openchamber/v2.12.0/package.json",
-      "sha256": "ae12780e575dc4ac11ac646bc3ce78d19b6c8924fde926e256ae4c7a8715d3f4"
+      "url": "https://raw.githubusercontent.com/openchamber/openchamber/v2.12.1/bun.lock",
+      "sha256": "81dd501a2ff6650c88353c6ed7c4ae5298defb5936f8c99ec80837efdd051969"
     },
     {
       "url": "https://registry.npmjs.org/zod/-/zod-4.6.7.tgz",
       "sha256": "84efd155bed93270286e793fc951be270b536cbd5b0eeb111f0fa3967201d698"
     },
     {
-      "url": "https://registry.npmjs.org/zod/4.6.7",
-      "sha256": "d6eac84f6c13cbef91acd6ee6b4c1ccbaef774a2f5e7147a0166880ca30ccbbb"
-    },
-    {
       "url": "https://registry.npmjs.org/zustand/-/zustand-5.1.0.tgz",
       "sha256": "f3ce315f91392a416e3d4f4cc2da2db00934ed6140fbc688fadd2b5030c79c4b"
-    },
-    {
-      "url": "https://registry.npmjs.org/zustand/5.1.0",
-      "sha256": "80becdc16527c1562ca2a038ccfeb5c86bd5647fc9fd9543d80a652b216efaf0"
     }
   ],
   "coverage": {
@@ -76,5 +69,39 @@
     "setup.lean.schema.json",
     "setup.schema.json"
   ],
-  "versions": "https://raw.githubusercontent.com/diogonr/schemas/main/openchamber/versions.json"
+  "prerelease": false,
+  "app": "openchamber",
+  "schemas": {
+    "policy": {
+      "format": "json",
+      "filenames": [
+        "**/openchamber/policy.json",
+        "**/OpenChamber/policy.json"
+      ]
+    },
+    "preferences": {
+      "format": "json",
+      "filenames": [
+        "**/.config/openchamber/preferences.json"
+      ]
+    },
+    "routing": {
+      "format": "json",
+      "filenames": [
+        "**/.config/openchamber/routing.json"
+      ]
+    },
+    "settings": {
+      "format": "json",
+      "filenames": [
+        "**/.config/openchamber/settings.json"
+      ]
+    },
+    "setup": {
+      "format": "json",
+      "filenames": [
+        "**/.config/openchamber/projects/*/setup.json"
+      ]
+    }
+  }
 }
