@@ -40,6 +40,26 @@
       "version": "v2.10.0",
       "prerelease": false,
       "url": "https://raw.githubusercontent.com/diogonr/schemas/5c6563ead2caac7cb9c5dae927423df5feb0d6101e8133021dc92d28e52ffaa4/"
+    },
+    {
+      "version": "v2.9.1",
+      "prerelease": false,
+      "url": "https://raw.githubusercontent.com/diogonr/schemas/b5088f6245accd2325ee63136e5384425525ace39ac5f6a8c9507ec6157a98c8/"
+    },
+    {
+      "version": "v2.9.0",
+      "prerelease": false,
+      "url": "https://raw.githubusercontent.com/diogonr/schemas/f566f0fb79da8bf702b6afb8c95cd9427f061ce16dec2c1937ff09e49e90543d/"
+    },
+    {
+      "version": "v2.8.2",
+      "prerelease": false,
+      "url": "https://raw.githubusercontent.com/diogonr/schemas/512ae3809762d4fc9dc060ef5fe0796d4a44aede543b24247878c2dd9c1ffee3/"
+    },
+    {
+      "version": "v2.8.1",
+      "prerelease": false,
+      "url": "https://raw.githubusercontent.com/diogonr/schemas/5a5ad99027d07efaa472877bd86c1cb641ac2d68d637f3760fcbfd7908f65247/"
     }
   ]
 }
