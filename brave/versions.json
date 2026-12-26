@@ -2,6 +2,11 @@
   "$schema": "https://raw.githubusercontent.com/diogonr/schemas/main/versions.schema.json",
   "versions": [
     {
+      "version": "v1.104.28",
+      "prerelease": true,
+      "url": "https://raw.githubusercontent.com/diogonr/schemas/0b22a5a4ee453c4684ef753a919e1688378d9c41fd3963edc368a15f272d512d/"
+    },
+    {
       "version": "v1.104.27",
       "prerelease": true,
       "url": "https://raw.githubusercontent.com/diogonr/schemas/72445c915e6748bb8db3f4ecb0e381dd7b6c6a5ed3abcf89d6c565f4a6bccb38/"
