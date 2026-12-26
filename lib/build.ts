@@ -18,6 +18,7 @@ export const APPS = [
   'ghostty',
   'topgrade',
   'atuin',
+  'openchamber',
   'containers',
   'goland',
   'idea',
