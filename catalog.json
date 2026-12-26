@@ -1123,6 +1123,47 @@
       }
     },
     {
+      "name": "OpenChamber: policy",
+      "description": "Unofficial: OpenChamber policy file",
+      "fileMatch": [
+        "**/openchamber/policy.json",
+        "**/OpenChamber/policy.json"
+      ],
+      "url": "https://raw.githubusercontent.com/diogonr/schemas/main/openchamber/policy.schema.json"
+    },
+    {
+      "name": "OpenChamber: preferences",
+      "description": "Unofficial: OpenChamber preferences file",
+      "fileMatch": [
+        "**/.config/openchamber/preferences.json"
+      ],
+      "url": "https://raw.githubusercontent.com/diogonr/schemas/main/openchamber/preferences.schema.json"
+    },
+    {
+      "name": "OpenChamber: routing",
+      "description": "Unofficial: OpenChamber routing file",
+      "fileMatch": [
+        "**/.config/openchamber/routing.json"
+      ],
+      "url": "https://raw.githubusercontent.com/diogonr/schemas/main/openchamber/routing.schema.json"
+    },
+    {
+      "name": "OpenChamber: settings",
+      "description": "Unofficial: OpenChamber settings file",
+      "fileMatch": [
+        "**/.config/openchamber/settings.json"
+      ],
+      "url": "https://raw.githubusercontent.com/diogonr/schemas/main/openchamber/settings.schema.json"
+    },
+    {
+      "name": "OpenChamber: setup",
+      "description": "Unofficial: OpenChamber setup file",
+      "fileMatch": [
+        "**/.config/openchamber/projects/*/setup.json"
+      ],
+      "url": "https://raw.githubusercontent.com/diogonr/schemas/main/openchamber/setup.schema.json"
+    },
+    {
       "name": "OpenSSH: ssh_config",
       "description": "Unofficial: OpenSSH ssh_config as JSON (conf file)",
       "url": "https://raw.githubusercontent.com/diogonr/schemas/main/openssh/ssh_config.schema.json",

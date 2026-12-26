@@ -75,5 +75,6 @@
     "settings.schema.json",
     "setup.lean.schema.json",
     "setup.schema.json"
-  ]
+  ],
+  "versions": "https://raw.githubusercontent.com/diogonr/schemas/main/openchamber/versions.json"
 }
