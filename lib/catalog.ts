@@ -253,6 +253,17 @@ const APPS: Record<string, { title: string; method: string; schemas: Record<stri
     method: 'atuin gen-reference',
     schemas: { config: at('toml', ['**/atuin/config.toml', '**/.atuin/config.toml']) },
   },
+  openchamber: {
+    title: 'OpenChamber',
+    method: 'TypeScript types',
+    schemas: {
+      settings: at('json', ['**/.config/openchamber/settings.json']),
+      preferences: at('json', ['**/.config/openchamber/preferences.json']),
+      routing: at('json', ['**/.config/openchamber/routing.json']),
+      policy: at('json', ['**/openchamber/policy.json', '**/OpenChamber/policy.json']),
+      setup: at('json', ['**/.config/openchamber/projects/*/setup.json']),
+    },
+  },
   topgrade: {
     title: 'topgrade',
     method: 'Rust sources',
