@@ -1129,7 +1129,17 @@
         "**/openchamber/policy.json",
         "**/OpenChamber/policy.json"
       ],
-      "url": "https://raw.githubusercontent.com/diogonr/schemas/main/openchamber/policy.schema.json"
+      "url": "https://raw.githubusercontent.com/diogonr/schemas/main/openchamber/policy.schema.json",
+      "versions": {
+        "v2.10.0": "https://raw.githubusercontent.com/diogonr/schemas/5c6563ead2caac7cb9c5dae927423df5feb0d6101e8133021dc92d28e52ffaa4/policy.schema.json",
+        "v2.10.1": "https://raw.githubusercontent.com/diogonr/schemas/71d5fd84d212e497f22e1b0ca9ff7ec20abde276bbcacc2ba0fff5f924a0700b/policy.schema.json",
+        "v2.10.2": "https://raw.githubusercontent.com/diogonr/schemas/64ca0deab052a355ce4670e537b408d749fef172aff34148c5e7a95711a503f6/policy.schema.json",
+        "v2.11.0": "https://raw.githubusercontent.com/diogonr/schemas/0f964f11a2e26d1333a5e8307141c6800b175fc985ef7416970b72db35a7f373/policy.schema.json",
+        "v2.11.1": "https://raw.githubusercontent.com/diogonr/schemas/34fb3f6c50a7f7def831b95a5ef539b96e03d10947fc4f488eedd3bde761d0d6/policy.schema.json",
+        "v2.11.2": "https://raw.githubusercontent.com/diogonr/schemas/144182912be256995a2addcd30a2bdc1df27f6a6ce2374f47e0d773cc3a7fa2d/policy.schema.json",
+        "v2.12.0": "https://raw.githubusercontent.com/diogonr/schemas/762446ce43d97981d06afe9aeb6f4a57ce590c80f1f6be28b017292cf167d114/policy.schema.json",
+        "v2.12.1": "https://raw.githubusercontent.com/diogonr/schemas/b4c64ed721dca45930da55e7987c0d48a28973380640c34aec956ca4fb9ff010/policy.schema.json"
+      }
     },
     {
       "name": "OpenChamber: preferences",
@@ -1137,7 +1147,17 @@
       "fileMatch": [
         "**/.config/openchamber/preferences.json"
       ],
-      "url": "https://raw.githubusercontent.com/diogonr/schemas/main/openchamber/preferences.schema.json"
+      "url": "https://raw.githubusercontent.com/diogonr/schemas/main/openchamber/preferences.schema.json",
+      "versions": {
+        "v2.10.0": "https://raw.githubusercontent.com/diogonr/schemas/5c6563ead2caac7cb9c5dae927423df5feb0d6101e8133021dc92d28e52ffaa4/preferences.schema.json",
+        "v2.10.1": "https://raw.githubusercontent.com/diogonr/schemas/71d5fd84d212e497f22e1b0ca9ff7ec20abde276bbcacc2ba0fff5f924a0700b/preferences.schema.json",
+        "v2.10.2": "https://raw.githubusercontent.com/diogonr/schemas/64ca0deab052a355ce4670e537b408d749fef172aff34148c5e7a95711a503f6/preferences.schema.json",
+        "v2.11.0": "https://raw.githubusercontent.com/diogonr/schemas/0f964f11a2e26d1333a5e8307141c6800b175fc985ef7416970b72db35a7f373/preferences.schema.json",
+        "v2.11.1": "https://raw.githubusercontent.com/diogonr/schemas/34fb3f6c50a7f7def831b95a5ef539b96e03d10947fc4f488eedd3bde761d0d6/preferences.schema.json",
+        "v2.11.2": "https://raw.githubusercontent.com/diogonr/schemas/144182912be256995a2addcd30a2bdc1df27f6a6ce2374f47e0d773cc3a7fa2d/preferences.schema.json",
+        "v2.12.0": "https://raw.githubusercontent.com/diogonr/schemas/762446ce43d97981d06afe9aeb6f4a57ce590c80f1f6be28b017292cf167d114/preferences.schema.json",
+        "v2.12.1": "https://raw.githubusercontent.com/diogonr/schemas/b4c64ed721dca45930da55e7987c0d48a28973380640c34aec956ca4fb9ff010/preferences.schema.json"
+      }
     },
     {
       "name": "OpenChamber: routing",
@@ -1145,7 +1165,17 @@
       "fileMatch": [
         "**/.config/openchamber/routing.json"
       ],
-      "url": "https://raw.githubusercontent.com/diogonr/schemas/main/openchamber/routing.schema.json"
+      "url": "https://raw.githubusercontent.com/diogonr/schemas/main/openchamber/routing.schema.json",
+      "versions": {
+        "v2.10.0": "https://raw.githubusercontent.com/diogonr/schemas/5c6563ead2caac7cb9c5dae927423df5feb0d6101e8133021dc92d28e52ffaa4/routing.schema.json",
+        "v2.10.1": "https://raw.githubusercontent.com/diogonr/schemas/71d5fd84d212e497f22e1b0ca9ff7ec20abde276bbcacc2ba0fff5f924a0700b/routing.schema.json",
+        "v2.10.2": "https://raw.githubusercontent.com/diogonr/schemas/64ca0deab052a355ce4670e537b408d749fef172aff34148c5e7a95711a503f6/routing.schema.json",
+        "v2.11.0": "https://raw.githubusercontent.com/diogonr/schemas/0f964f11a2e26d1333a5e8307141c6800b175fc985ef7416970b72db35a7f373/routing.schema.json",
+        "v2.11.1": "https://raw.githubusercontent.com/diogonr/schemas/34fb3f6c50a7f7def831b95a5ef539b96e03d10947fc4f488eedd3bde761d0d6/routing.schema.json",
+        "v2.11.2": "https://raw.githubusercontent.com/diogonr/schemas/144182912be256995a2addcd30a2bdc1df27f6a6ce2374f47e0d773cc3a7fa2d/routing.schema.json",
+        "v2.12.0": "https://raw.githubusercontent.com/diogonr/schemas/762446ce43d97981d06afe9aeb6f4a57ce590c80f1f6be28b017292cf167d114/routing.schema.json",
+        "v2.12.1": "https://raw.githubusercontent.com/diogonr/schemas/b4c64ed721dca45930da55e7987c0d48a28973380640c34aec956ca4fb9ff010/routing.schema.json"
+      }
     },
     {
       "name": "OpenChamber: settings",
@@ -1153,7 +1183,17 @@
       "fileMatch": [
         "**/.config/openchamber/settings.json"
       ],
-      "url": "https://raw.githubusercontent.com/diogonr/schemas/main/openchamber/settings.schema.json"
+      "url": "https://raw.githubusercontent.com/diogonr/schemas/main/openchamber/settings.schema.json",
+      "versions": {
+        "v2.10.0": "https://raw.githubusercontent.com/diogonr/schemas/5c6563ead2caac7cb9c5dae927423df5feb0d6101e8133021dc92d28e52ffaa4/settings.schema.json",
+        "v2.10.1": "https://raw.githubusercontent.com/diogonr/schemas/71d5fd84d212e497f22e1b0ca9ff7ec20abde276bbcacc2ba0fff5f924a0700b/settings.schema.json",
+        "v2.10.2": "https://raw.githubusercontent.com/diogonr/schemas/64ca0deab052a355ce4670e537b408d749fef172aff34148c5e7a95711a503f6/settings.schema.json",
+        "v2.11.0": "https://raw.githubusercontent.com/diogonr/schemas/0f964f11a2e26d1333a5e8307141c6800b175fc985ef7416970b72db35a7f373/settings.schema.json",
+        "v2.11.1": "https://raw.githubusercontent.com/diogonr/schemas/34fb3f6c50a7f7def831b95a5ef539b96e03d10947fc4f488eedd3bde761d0d6/settings.schema.json",
+        "v2.11.2": "https://raw.githubusercontent.com/diogonr/schemas/144182912be256995a2addcd30a2bdc1df27f6a6ce2374f47e0d773cc3a7fa2d/settings.schema.json",
+        "v2.12.0": "https://raw.githubusercontent.com/diogonr/schemas/762446ce43d97981d06afe9aeb6f4a57ce590c80f1f6be28b017292cf167d114/settings.schema.json",
+        "v2.12.1": "https://raw.githubusercontent.com/diogonr/schemas/b4c64ed721dca45930da55e7987c0d48a28973380640c34aec956ca4fb9ff010/settings.schema.json"
+      }
     },
     {
       "name": "OpenChamber: setup",
@@ -1161,7 +1201,17 @@
       "fileMatch": [
         "**/.config/openchamber/projects/*/setup.json"
       ],
-      "url": "https://raw.githubusercontent.com/diogonr/schemas/main/openchamber/setup.schema.json"
+      "url": "https://raw.githubusercontent.com/diogonr/schemas/main/openchamber/setup.schema.json",
+      "versions": {
+        "v2.10.0": "https://raw.githubusercontent.com/diogonr/schemas/5c6563ead2caac7cb9c5dae927423df5feb0d6101e8133021dc92d28e52ffaa4/setup.schema.json",
+        "v2.10.1": "https://raw.githubusercontent.com/diogonr/schemas/71d5fd84d212e497f22e1b0ca9ff7ec20abde276bbcacc2ba0fff5f924a0700b/setup.schema.json",
+        "v2.10.2": "https://raw.githubusercontent.com/diogonr/schemas/64ca0deab052a355ce4670e537b408d749fef172aff34148c5e7a95711a503f6/setup.schema.json",
+        "v2.11.0": "https://raw.githubusercontent.com/diogonr/schemas/0f964f11a2e26d1333a5e8307141c6800b175fc985ef7416970b72db35a7f373/setup.schema.json",
+        "v2.11.1": "https://raw.githubusercontent.com/diogonr/schemas/34fb3f6c50a7f7def831b95a5ef539b96e03d10947fc4f488eedd3bde761d0d6/setup.schema.json",
+        "v2.11.2": "https://raw.githubusercontent.com/diogonr/schemas/144182912be256995a2addcd30a2bdc1df27f6a6ce2374f47e0d773cc3a7fa2d/setup.schema.json",
+        "v2.12.0": "https://raw.githubusercontent.com/diogonr/schemas/762446ce43d97981d06afe9aeb6f4a57ce590c80f1f6be28b017292cf167d114/setup.schema.json",
+        "v2.12.1": "https://raw.githubusercontent.com/diogonr/schemas/b4c64ed721dca45930da55e7987c0d48a28973380640c34aec956ca4fb9ff010/setup.schema.json"
+      }
     },
     {
       "name": "OpenSSH: ssh_config",

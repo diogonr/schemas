@@ -103,5 +103,6 @@
         "**/.config/openchamber/projects/*/setup.json"
       ]
     }
-  }
+  },
+  "versions": "https://raw.githubusercontent.com/diogonr/schemas/main/openchamber/versions.json"
 }
