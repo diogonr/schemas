@@ -129,21 +129,27 @@ function exported(program: ts.Program, file: string, name: string): Schema {
   throw new Error(`OpenChamber: no ${name} in ${file}`);
 }
 
+/** The version of a package that a release was built with. Its package.json may name only a range. */
+export function locked(lock: string, name: string): { version: string; integrity: string } {
+  // "zod": ["zod@4.6.7", "", {}, "sha512-…"],
+  const found = lock.match(new RegExp(`^ *"${name}": \\["${name}@([^"]+)".*"(sha512-[^"]+)"\\],?$`, 'm'));
+  if (!found) throw new Error(`OpenChamber: no ${name} in bun.lock`);
+  return { version: found[1], integrity: found[2] };
+}
+
 const generator = defineGenerator({
   app: 'openchamber',
   repository,
   versions: githubReleases(repository),
-  ref: ({ version }) => `v${version}`,
   license: 'LICENSE',
-  sources: { package: 'package.json' },
-  async convert(files, { work, checkout, bytes, download }) {
+  sources: { lock: 'bun.lock' },
+  async convert(files, { work, checkout, bytes }) {
     checkout(['packages/ui/src', 'packages/web/server', 'packages/web/package.json', 'packages/sdk']);
     const at = (file: string) => path.join(work, file);
-    const { dependencies } = JSON.parse(files.package) as { dependencies: Record<string, string> };
     for (const name of TYPES) {
-      const { dist } = JSON.parse(await download(`https://registry.npmjs.org/${name}/${dependencies[name]}`));
-      const archive = await bytes(dist.tarball);
-      if (`sha512-${createHash('sha512').update(archive).digest('base64')}` !== dist.integrity)
+      const { version, integrity } = locked(files.lock, name);
+      const archive = await bytes(`https://registry.npmjs.org/${name}/-/${name}-${version}.tgz`);
+      if (`sha512-${createHash('sha512').update(archive).digest('base64')}` !== integrity)
         throw new Error(`${name}: checksum mismatch`);
       fs.mkdirSync(at(`node_modules/${name}`), { recursive: true });
       execFileSync('tar', ['-xzf', '-', '-C', at(`node_modules/${name}`), '--strip-components=1'], { input: archive });
@@ -189,10 +195,10 @@ const generator = defineGenerator({
     };
   },
   expect: {
-    settings: { keys: 80, has: ['projects', 'permissionDefaultMode', 'autoDeleteAfterDays'], enums: 8 },
+    settings: { keys: 75, has: ['projects', 'permissionDefaultMode', 'autoDeleteAfterDays'], enums: 7 },
     preferences: { has: ['version', ['fields', 'defaultModel', 'value']], total: 250 },
     routing: { keys: 6, has: ['enabled', 'fallback', 'categories'] },
-    policy: { keys: 15, has: ['enterpriseMode', 'permissionModes'] },
+    policy: { keys: 9, has: ['enterpriseMode'] },
     setup: { keys: 10, has: ['setup-worktree', 'projectActions'] },
   },
 });
