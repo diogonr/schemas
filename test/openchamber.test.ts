@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import ts from 'typescript-api';
-import { settings, zodInput } from '../generate/openchamber.ts';
+import { locked, settings, zodInput } from '../generate/openchamber.ts';
 
 // A program of one file, which needs no library.
 function program(text: string): ts.Program {
@@ -57,4 +57,18 @@ test('openchamber: fails on a constant that is missing or no Zod schema', () => 
   const source = program('export const fileSchema = { version: 1 };');
   assert.throws(() => zodInput(source, '/a.ts', 'fileSchema'), /fileSchema is no Zod schema/);
   assert.throws(() => zodInput(source, '/a.ts', 'policy'), /no policy/);
+});
+
+test('a package comes from the lock at its exact version, not from one nested in another package', () => {
+  const lock = `{
+  "workspaces": { "": { "dependencies": {
+        "zod": "^4.6.7",
+  } } },
+  "packages": {
+    "other/zod": ["zod@3.25.0", "", {}, "sha512-old=="],
+    "zod": ["zod@4.6.7", "", { "peerDependencies": { "react": ">=18" } }, "sha512-new=="],
+  }
+}`;
+  assert.deepEqual(locked(lock, 'zod'), { version: '4.6.7', integrity: 'sha512-new==' });
+  assert.throws(() => locked(lock, 'zustand'), /no zustand in bun\.lock/);
 });
