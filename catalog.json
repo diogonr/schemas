@@ -397,6 +397,7 @@
         "v26.8.74.6-lts": "https://raw.githubusercontent.com/diogonr/schemas/790a9332376d911e747b3e12304cd6fe5af3f52cea4a3ec6f1be776f2b29ee45/server.schema.json",
         "v26.8.76.5-lts": "https://raw.githubusercontent.com/diogonr/schemas/ab75cf7d1a2454935f231a66d26e4f23da9f48f23a9d651d17009e955c3a9a7e/server.schema.json",
         "v26.8.77.10-lts": "https://raw.githubusercontent.com/diogonr/schemas/881d5e0b97dc5c43277783a7c8fcd8350ce78b67ec3ebf00a03ab9404377b125/server.schema.json",
+        "v26.8.78.4-lts": "https://raw.githubusercontent.com/diogonr/schemas/cdde88baa56e321809886a3109e3645c977381695d0bff7028630bfb97041b3e/server.schema.json",
         "v26.9.54.4-stable": "https://raw.githubusercontent.com/diogonr/schemas/e9be07dab27122c8082dc44359c0c1221184ec1d2af2168ec7a0d82eaedddd90/server.schema.json",
         "v26.9.55.4-stable": "https://raw.githubusercontent.com/diogonr/schemas/f4a60aa654dce09f2c8c41789909a68a09a6fe2088f3e3befbc854c3ba62a27b/server.schema.json",
         "v26.9.56.21-stable": "https://raw.githubusercontent.com/diogonr/schemas/b36c51e74ee6cd87e8ff3f37c916c8855adc12ae91606fc0a6472a4cda0771f6/server.schema.json",
@@ -435,7 +436,8 @@
         "v26.12.4.14-stable": "https://raw.githubusercontent.com/diogonr/schemas/ab099d279348a55dae78f6c7f2f5ec037a6af2ecb2ca7ad51e1b823c4bb8a2bf/server.schema.json",
         "v26.12.5.12-stable": "https://raw.githubusercontent.com/diogonr/schemas/b0bdb43d6d0edbe84a7bb0bc9583f665034b8f7eaa0ad87064c4d8cd05e7035a/server.schema.json",
         "v26.12.7.8-stable": "https://raw.githubusercontent.com/diogonr/schemas/0cbad8a4766eb2288bdc56295f4c1922bb3a76d9e50f165b3ca2079178c66cc1/server.schema.json",
-        "v26.12.8.12-stable": "https://raw.githubusercontent.com/diogonr/schemas/c32020eb3e3e35fa8b05c2e58f1c1dc67f3eb047e3a95067fab9442f411b3246/server.schema.json"
+        "v26.12.8.12-stable": "https://raw.githubusercontent.com/diogonr/schemas/c32020eb3e3e35fa8b05c2e58f1c1dc67f3eb047e3a95067fab9442f411b3246/server.schema.json",
+        "v26.12.9.19-stable": "https://raw.githubusercontent.com/diogonr/schemas/db9c953319d9dbab7755976b1867e4d06acc963848283f73e622e66666a445be/server.schema.json"
       }
     },
     {
@@ -469,6 +471,7 @@
         "v26.8.74.6-lts": "https://raw.githubusercontent.com/diogonr/schemas/790a9332376d911e747b3e12304cd6fe5af3f52cea4a3ec6f1be776f2b29ee45/users.schema.json",
         "v26.8.76.5-lts": "https://raw.githubusercontent.com/diogonr/schemas/ab75cf7d1a2454935f231a66d26e4f23da9f48f23a9d651d17009e955c3a9a7e/users.schema.json",
         "v26.8.77.10-lts": "https://raw.githubusercontent.com/diogonr/schemas/881d5e0b97dc5c43277783a7c8fcd8350ce78b67ec3ebf00a03ab9404377b125/users.schema.json",
+        "v26.8.78.4-lts": "https://raw.githubusercontent.com/diogonr/schemas/cdde88baa56e321809886a3109e3645c977381695d0bff7028630bfb97041b3e/users.schema.json",
         "v26.9.54.4-stable": "https://raw.githubusercontent.com/diogonr/schemas/e9be07dab27122c8082dc44359c0c1221184ec1d2af2168ec7a0d82eaedddd90/users.schema.json",
         "v26.9.55.4-stable": "https://raw.githubusercontent.com/diogonr/schemas/f4a60aa654dce09f2c8c41789909a68a09a6fe2088f3e3befbc854c3ba62a27b/users.schema.json",
         "v26.9.56.21-stable": "https://raw.githubusercontent.com/diogonr/schemas/b36c51e74ee6cd87e8ff3f37c916c8855adc12ae91606fc0a6472a4cda0771f6/users.schema.json",
@@ -507,7 +510,8 @@
         "v26.12.4.14-stable": "https://raw.githubusercontent.com/diogonr/schemas/ab099d279348a55dae78f6c7f2f5ec037a6af2ecb2ca7ad51e1b823c4bb8a2bf/users.schema.json",
         "v26.12.5.12-stable": "https://raw.githubusercontent.com/diogonr/schemas/b0bdb43d6d0edbe84a7bb0bc9583f665034b8f7eaa0ad87064c4d8cd05e7035a/users.schema.json",
         "v26.12.7.8-stable": "https://raw.githubusercontent.com/diogonr/schemas/0cbad8a4766eb2288bdc56295f4c1922bb3a76d9e50f165b3ca2079178c66cc1/users.schema.json",
-        "v26.12.8.12-stable": "https://raw.githubusercontent.com/diogonr/schemas/c32020eb3e3e35fa8b05c2e58f1c1dc67f3eb047e3a95067fab9442f411b3246/users.schema.json"
+        "v26.12.8.12-stable": "https://raw.githubusercontent.com/diogonr/schemas/c32020eb3e3e35fa8b05c2e58f1c1dc67f3eb047e3a95067fab9442f411b3246/users.schema.json",
+        "v26.12.9.19-stable": "https://raw.githubusercontent.com/diogonr/schemas/db9c953319d9dbab7755976b1867e4d06acc963848283f73e622e66666a445be/users.schema.json"
       }
     },
     {
