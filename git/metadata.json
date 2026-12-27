@@ -6,13 +6,13 @@
     "delta": "0.25.0",
     "commit": "dec13ab65fd1479d0d70a320aeac692fd289dcf2",
     "keys": {
-      "source": 760,
-      "typed": 762,
+      "source": 762,
+      "typed": 764,
       "enums": 78
     }
   },
   "generator": {
-    "revision": "95f4b0775e702cafe7bc7c5b9b705bb0f389e38ddcf40ccfcb66bd002d1542ea",
+    "revision": "6e3435cf30cee98ee5f5a3b31a76054b052494f8b80823d441737cb8082bdd91",
     "method": "documentation"
   },
   "sources": [
@@ -950,6 +950,5 @@
       ],
       "view": "{section.key: value}"
     }
-  },
-  "versions": "https://raw.githubusercontent.com/diogonr/schemas/main/git/versions.json"
+  }
 }
