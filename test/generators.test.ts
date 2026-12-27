@@ -693,6 +693,36 @@ help.autoCorrect::
   assert.equal(nested.properties.help.properties.autocorrect.description, undefined);
 });
 
+test('git: the nested view types what follows a name or an address', () => {
+  const schema = gitConfig.convert([
+    `credential.helper::
+	The helper.
+
+credential.<url>.*::
+	Any of the credential.* options.
+
+remote.pushDefault::
+	The remote.
+
+remote.<name>.url::
+	The URL.
+
+gpg.ssh.program::
+	The program.
+
+gpg.<format>.program::
+	The program.
+`,
+  ]);
+  const nested = nest(schema, gitConfig.nesting(schema)) ?? {};
+  assert.ok(nested.properties.gpg.properties.ssh.properties.program);
+  const accepts = new Ajv({ strict: false }).compile(nested);
+  assert.equal(accepts({ credential: { helper: 'store', 'https://example.com': { helper: 'x' } } }), true);
+  assert.equal(accepts({ remote: { pushdefault: 'origin', origin: { url: 'u', 'gh-resolved': 'base' } } }), true);
+  assert.equal(accepts({ credential: { 'https://example.com': { helpr: 'x' } } }), false);
+  assert.equal(accepts({ credential: { helpr: 'x' } }), false);
+});
+
 test('git: reads keys, placeholders, sub-lists and stated types', () => {
   const { properties, patternProperties } = gitConfig.convert([
     `core.bare::

@@ -61,7 +61,7 @@ with the URL of its folder.
 https://raw.githubusercontent.com/diogonr/schemas/main/brave/policies.schema.json
 ```
 
-Where most keys are dotted (VS Code, JetBrains, git, sysctl), `NAME.nested.schema.json` also describes them split into objects (`a.b.c` as `a` → `b` → `c`). Each value names its real key in `x-path`, and `_` holds the value of a key that is also a prefix of others. Keys with placeholders are not listed there, except git's aliases, diff drivers and Delta features; git's keys are listed in lower case too, as git reads them in any case.
+Where most keys are dotted (VS Code, JetBrains, git, sysctl), `NAME.nested.schema.json` also describes them split into objects (`a.b.c` as `a` → `b` → `c`). Each value names its real key in `x-path`, and `_` holds the value of a key that is also a prefix of others. Keys with placeholders are not listed there, except git's aliases, its `section.<name>.key` settings (such as `credential.<url>.helper`) and Delta features; git's keys are listed in lower case too, as git reads them in any case.
 
 For example, git has both `color.advice` and `color.advice.hint`. The flat and nested views of the same configuration are:
 

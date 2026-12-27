@@ -180,10 +180,18 @@ const NAMED_TYPES: Record<string, string> = {
   'diff.<driver>.wordRegex': 'string',
   'diff.<driver>.xfuncname': 'string',
   'diff.<driver>.algorithm': 'string',
+  'filter.<driver>.process': 'string',
+  'filter.<driver>.required': 'boolean',
 };
 // gitattributes(5), not the configuration documents, names a driver's own algorithm.
 const DRIVER_ALGORITHM = `diff.<driver>.algorithm::
 	The diff algorithm of a diff driver. See gitattributes(5).
+`;
+const FILTER_DRIVER = `filter.<driver>.process::
+	The long running command of a filter driver. See gitattributes(5).
+
+filter.<driver>.required::
+	Whether a failure of the filter driver is an error. See gitattributes(5).
 `;
 
 // Where the source reads `key`, a documented one with `*` for the parts the user names: under its own name, else under a
@@ -301,7 +309,35 @@ export async function deltaOptions(cli: string, set: string): Promise<Record<str
 
 const undocumented = ({ description, ...schema }: Schema): Schema => schema;
 
-// What the nested view adds for names the user chooses: `alias.<name>`, `diff.<driver>.*` and Delta's own features,
+// `section.<name>.key` as keyPattern writes it, the key `.+` where the documents say every one of the section's.
+const NAMED_KEY = /^\^(\w+)\\\.\.\+\\\.(\w+|\.\+)\$$/;
+
+// What follows a name or an address in each section, as `credential.<url>.helper`. It is closed where the documents say
+// that all of the section's keys may follow, and name no others.
+function namedSections(properties: Record<string, Schema>, patternProperties: Record<string, Schema>) {
+  const members: Record<string, Record<string, Schema>> = {};
+  const every = new Set<string>();
+  for (const [pattern, schema] of Object.entries(patternProperties)) {
+    const [, section, key] = pattern.match(NAMED_KEY) ?? [];
+    if (!section || section === 'alias' || section === 'diff') continue;
+    members[section] ||= {};
+    if (key === '.+') every.add(section);
+    else members[section][key] = schema;
+  }
+  return Object.fromEntries(
+    Object.entries(members).map(([section, named]): [string, Schema] => {
+      const closed = every.has(section) && !Object.keys(named).length;
+      if (every.has(section))
+        for (const [name, plain] of Object.entries(properties)) {
+          const [first, second, ...rest] = name.split('.');
+          if (first === section && second && !rest.length) named[second] ??= undocumented(plain);
+        }
+      return [section, { type: 'object', properties: named, ...(closed && { additionalProperties: false }) }];
+    }),
+  );
+}
+
+// What the nested view adds for names the user chooses: `alias.<name>`, `<section>.<name>.*` and Delta's own features,
 // `delta.<feature>.*`. Only the alias has a type of its own; elsewhere a plain value under another spelling passes.
 export function nesting({ properties, patternProperties }: Schema): Nesting {
   const members = (section: string, pattern: RegExp) =>
@@ -321,6 +357,7 @@ export function nesting({ properties, patternProperties }: Schema): Nesting {
         type: ['string', 'object'],
         ...(command && { properties: { command: undocumented(command) } }),
       },
+      ...namedSections(properties, patternProperties),
       diff: { properties: members('diff', /\.\+\\\.(\w+)\$$/) },
       ...(delta.length && {
         delta: {
@@ -386,6 +423,7 @@ const count = (schema: Schema) => {
 async function build({ attributes }: { attributes: string }, context: Context): Promise<Output> {
   const texts = await configDocuments(context);
   if (attributes.includes('diff.<name>.algorithm')) texts.push(DRIVER_ALGORITHM);
+  if (attributes.includes('filter.<driver>.process')) texts.push(FILTER_DRIVER);
   const delta = await newestTag(DELTA, { prefix: '' });
   const deltaSource = (file: string) =>
     context.download(`https://raw.githubusercontent.com/${DELTA}/${delta}/src/${file}`);

@@ -112,8 +112,19 @@ export function nest(schema: Schema, { sections = {}, ignoreCase = false }: Nest
   const { properties, patternProperties, required, additionalProperties, ...rest } = schema;
   if (!closed && additionalProperties !== undefined) rest.additionalProperties = true;
   const nested = { ...rest, ...object(tree) };
-  for (const [name, section] of Object.entries(sections))
-    nested.properties[name] = { type: 'object', ...nested.properties[name], additionalProperties: section };
+  for (const [name, section] of Object.entries(sections)) {
+    const own = { ...nested.properties[name]?.properties };
+    // A name listed as a key, such as `gpg.ssh`, takes what any name takes too.
+    for (const [part, value] of Object.entries<Schema>(own))
+      if (value.type === 'object' && value.properties)
+        own[part] = { ...value, properties: { ...section.properties, ...value.properties } };
+    nested.properties[name] = {
+      type: 'object',
+      ...nested.properties[name],
+      ...(Object.keys(own).length && { properties: own }),
+      additionalProperties: section,
+    };
+  }
   return ignoreCase ? lowercased(nested) : nested;
 }
 
