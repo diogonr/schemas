@@ -64,5 +64,6 @@
         "**/.colima/_templates/default.yaml"
       ]
     }
-  }
+  },
+  "versions": "https://raw.githubusercontent.com/diogonr/schemas/main/colima/versions.json"
 }

@@ -194,5 +194,6 @@
         "**/.agentsview/config.toml"
       ]
     }
-  }
+  },
+  "versions": "https://raw.githubusercontent.com/diogonr/schemas/main/agentsview/versions.json"
 }
