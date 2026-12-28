@@ -1,0 +1,68 @@
+{
+  "$schema": "https://raw.githubusercontent.com/diogonr/schemas/main/metadata.schema.json",
+  "version": "v0.10.3",
+  "source": "https://github.com/abiosoft/colima/tree/v0.10.3",
+  "generator": {
+    "revision": "230a83e782cd26a8c8465df75d73c3fce28059351633f76980cdbc111634c832",
+    "method": "Go structs and the annotated default file"
+  },
+  "sources": [
+    {
+      "url": "https://raw.githubusercontent.com/abiosoft/colima/v0.10.3/LICENSE",
+      "sha256": "e5ce0844732e29a77f349cc332fcb6ab75617393f9e565ac6509c7b681d95eea"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/abiosoft/colima/v0.10.3/config/config.go",
+      "sha256": "0929279ec030524ed85b1f7ffad8f6e97b8dc1929bb74703f7ff99a17c945027"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/abiosoft/colima/v0.10.3/config/configmanager/configmanager.go",
+      "sha256": "67dbc628f5a1f8ff63966e2bbebe5c52bf937748f97a6ac8462f06bff26bc130"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/abiosoft/colima/v0.10.3/embedded/defaults/colima.yaml",
+      "sha256": "9d588af1889c81152e0acb57e6408520e11f2104b88ad0cb543a2bc83541f40b"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/abiosoft/colima/v0.10.3/environment/container/containerd/containerd.go",
+      "sha256": "4766fe2b7ec50905d229ab41291cd21737b6b8300b1609a9808ef4634c137977"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/abiosoft/colima/v0.10.3/environment/container/docker/docker.go",
+      "sha256": "b259c78bcf61b6df8ae178a35baa322d83c08671ba2a4f4872fe28897d491f55"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/abiosoft/colima/v0.10.3/environment/container/incus/incus.go",
+      "sha256": "8602994d73b31257fe9e35fa44a49910753f21787da9f256ea0a83708d12ebad"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/abiosoft/colima/v0.10.3/environment/vm/lima/limaconfig/config.go",
+      "sha256": "96a01e2c5d9bacc737651e4b5c64664c5cd23255b05b14a431b770bfb56b248d"
+    }
+  ],
+  "coverage": {
+    "colima": {
+      "properties": 45,
+      "untyped": 0,
+      "undescribed": 0,
+      "open": 5
+    }
+  },
+  "files": [
+    "UPSTREAM-LICENSE.txt",
+    "colima.lean.schema.json",
+    "colima.schema.json"
+  ],
+  "prerelease": false,
+  "app": "colima",
+  "schemas": {
+    "colima": {
+      "format": "yaml",
+      "filenames": [
+        "**/.colima/*/colima.yaml",
+        "**/colima/*/colima.yaml",
+        "**/.colima/_templates/default.yaml"
+      ]
+    }
+  }
+}
