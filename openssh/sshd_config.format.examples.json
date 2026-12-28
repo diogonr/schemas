@@ -28,7 +28,7 @@
 {"input":{"DenyUsers":["a","b"]},"output":"DenyUsers a\nDenyUsers b\n"},
 {"input":{"DisableForwarding":"yes"},"output":"DisableForwarding yes\n"},
 {"input":{"ExposeAuthInfo":"yes"},"output":"ExposeAuthInfo yes\n"},
-{"input":{"FingerprintHash":"sha256"},"output":"FingerprintHash sha256\n"},
+{"input":{"FingerprintHash":"md5"},"output":"FingerprintHash md5\n"},
 {"input":{"ForceCommand":"/bin/a"},"output":"ForceCommand /bin/a\n"},
 {"input":{"GatewayPorts":"clientspecified"},"output":"GatewayPorts clientspecified\n"},
 {"input":{"HostBasedAcceptedKeyTypes":"ssh-ed25519"},"output":"HostBasedAcceptedKeyTypes ssh-ed25519\n"},

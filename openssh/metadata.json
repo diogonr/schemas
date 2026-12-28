@@ -1,31 +1,35 @@
 {
   "$schema": "https://raw.githubusercontent.com/diogonr/schemas/main/metadata.schema.json",
-  "version": "V_10_6_P2",
-  "source": "https://github.com/openssh/openssh-portable/tree/V_10_6_P2",
+  "version": "V_10_7_P1",
+  "source": "https://github.com/openssh/openssh-portable/tree/V_10_7_P1",
   "generator": {
-    "revision": "6e2f871926265bb07a6ec9938beccd655262729cced6d260a2041c1a6448169c",
+    "revision": "e9f5c76e124c8efd92de2a6f0df6d036182a93120000635395b9a48e3f0b9bd3",
     "method": "parsers and manuals"
   },
   "sources": [
     {
-      "url": "https://raw.githubusercontent.com/openssh/openssh-portable/V_10_6_P2/readconf.c",
-      "sha256": "437a1eadeb24e4f814265caa61f5266c1aa7fd62cfa04fc1cac9c64f860f9dff"
+      "url": "https://raw.githubusercontent.com/openssh/openssh-portable/V_10_7_P1/readconf.c",
+      "sha256": "3d2088e2f2912d9983e3f94233c2be04d2af450f2da02d80cd80473f086e654e"
     },
     {
-      "url": "https://raw.githubusercontent.com/openssh/openssh-portable/V_10_6_P2/servconf.c",
-      "sha256": "32ce2ae2aa3fb91ec6f447d24b62a925210f7b6ebce99572050b5993327ddfb2"
+      "url": "https://raw.githubusercontent.com/openssh/openssh-portable/V_10_7_P1/servconf.c",
+      "sha256": "6b491c1ccabc9d0aeb0b7f5e02b1deee5eeceeb8858075548f7450b7112b0b63"
     },
     {
-      "url": "https://raw.githubusercontent.com/openssh/openssh-portable/V_10_6_P2/servconf.h",
+      "url": "https://raw.githubusercontent.com/openssh/openssh-portable/V_10_7_P1/servconf.h",
       "sha256": "717b743a67f210d4a062b7cee073aeed49cf9a433b00440cbdf88580b5c195d5"
     },
     {
-      "url": "https://raw.githubusercontent.com/openssh/openssh-portable/V_10_6_P2/ssh_config.5",
-      "sha256": "84d81b09b84ff6583b67e3d1cce8e6fe4ce453f07dc04d3bceff2a06df0fba16"
+      "url": "https://raw.githubusercontent.com/openssh/openssh-portable/V_10_7_P1/ssh_config.5",
+      "sha256": "f416959d50cccad737602f5087737d26c355612e4d381e173cd8c6190a55e958"
     },
     {
-      "url": "https://raw.githubusercontent.com/openssh/openssh-portable/V_10_6_P2/sshd_config.5",
-      "sha256": "4a218a54cc0ad7b0ea51966ccf55be1502df674894632567bdcc625f7a7d06d2"
+      "url": "https://raw.githubusercontent.com/openssh/openssh-portable/V_10_7_P1/sshd_config.5",
+      "sha256": "a576cee35109b18a48b725205bfb7becc70fe3a621e9be27ecd6d7be3390e663"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openssh/openssh-portable/V_10_7_P1/version.h",
+      "sha256": "d24f61ee7f1301be71054f4f9aebf4a8bae44545947a1b13c3c909cd50dcffad"
     }
   ],
   "coverage": {
@@ -70,6 +74,5 @@
       ],
       "view": "{key: value}"
     }
-  },
-  "versions": "https://raw.githubusercontent.com/diogonr/schemas/main/openssh/versions.json"
+  }
 }

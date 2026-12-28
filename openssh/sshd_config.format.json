@@ -2,8 +2,8 @@
   "$schema": "https://raw.githubusercontent.com/diogonr/schemas/main/format.schema.json",
   "syntax": "openssh",
   "upstream": {
-    "url": "https://github.com/openssh/openssh-portable/tree/V_10_6_P2",
-    "version": "V_10_6_P2"
+    "url": "https://github.com/openssh/openssh-portable/tree/V_10_7_P1",
+    "version": "V_10_7_P1"
   },
   "keys": {
     "AcceptEnv": {
@@ -308,7 +308,7 @@
       "x-docs": "sshd_config(5)#ExposeAuthInfo"
     },
     "FingerprintHash": {
-      "repeat": "last-wins",
+      "repeat": "first-wins",
       "x-source": "observed",
       "x-since": [
         "V_6_8_P1"
