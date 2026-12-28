@@ -1,0 +1,198 @@
+{
+  "$schema": "https://raw.githubusercontent.com/diogonr/schemas/main/metadata.schema.json",
+  "version": "v0.53.0",
+  "source": "https://github.com/kenn-io/agentsview/tree/v0.53.0",
+  "generator": {
+    "revision": "230a83e782cd26a8c8465df75d73c3fce28059351633f76980cdbc111634c832",
+    "method": "Go structs"
+  },
+  "sources": [
+    {
+      "url": "https://raw.githubusercontent.com/kenn-io/agentsview/v0.53.0/LICENSE",
+      "sha256": "ffb1006bf3c32ec8da3ad6c5f693d8516eecb355df848a694332fa13174a77d4"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/kenn-io/agentsview/v0.53.0/docs/clickhouse-sync.md",
+      "sha256": "81def2c6db1c06a10a0a7e442bd957ed1c35a112356a3ed7e86339df7fa3a365"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/kenn-io/agentsview/v0.53.0/docs/configuration.md",
+      "sha256": "32f4b078b9a44085b70ca8f1384da99bf4c09c190393e6804ec7cc39c64754d5"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/kenn-io/agentsview/v0.53.0/docs/pg-sync.md",
+      "sha256": "f874be4a15f44f6612e92ff9bab8f52d14295b917451f3252429c63e57f62028"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/kenn-io/agentsview/v0.53.0/docs/remote-access.md",
+      "sha256": "be03fbec1a107fa1c41230e010ebf5e3713ea0220ce18d87188932e484f793e5"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/kenn-io/agentsview/v0.53.0/docs/token-usage.md",
+      "sha256": "c5886e152fc870fee8e288b8a3b7c14e97be42911154c65fabcdd8ae1b1607e3"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/kenn-io/agentsview/v0.53.0/internal/config/agent_directories.go",
+      "sha256": "0bdfaac4d8a8e8d5da8180b0a6cb4be40cbe351849fd2792dabde8edb59dd7af"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/kenn-io/agentsview/v0.53.0/internal/config/archive_sources.go",
+      "sha256": "c7a33c6dcc61abe93fe6b127497bc52015563a430d5b7c8ccba46f87b2610bca"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/kenn-io/agentsview/v0.53.0/internal/config/capture.go",
+      "sha256": "11d0fafdbee69378d04e18e84b20369c77c8cc77eaf41fa67585d3d85416a3c2"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/kenn-io/agentsview/v0.53.0/internal/config/chatgpt.go",
+      "sha256": "ce08f59dc5a020ef1536b45bf58d4dd4dd4271fa73d83139798220c23f99713e"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/kenn-io/agentsview/v0.53.0/internal/config/claude_ai.go",
+      "sha256": "39589b35d0acd359fa4caea0b701d4713dd75a6b3b07c53b8e78686e88ca92f9"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/kenn-io/agentsview/v0.53.0/internal/config/codex_cloud.go",
+      "sha256": "7ada304db650f4accbfbe0e0dfb5b82b432ed3492b4d31346c4afc1add493574"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/kenn-io/agentsview/v0.53.0/internal/config/config.go",
+      "sha256": "803c402c98805a5340783cb7a8c4eb45b21e56cb7f6bcd03e0774b47dc83b4b6"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/kenn-io/agentsview/v0.53.0/internal/config/deployment.go",
+      "sha256": "c6370aa6089abaaa9730214f9620ac964a5624a97c49f820da2f112c573b1beb"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/kenn-io/agentsview/v0.53.0/internal/config/docbank.go",
+      "sha256": "4c254227b0ce2a7102b1539e55b8e0174f841dbcd6bd5fea25c2b553d1a7492b"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/kenn-io/agentsview/v0.53.0/internal/config/hosted_raw.go",
+      "sha256": "b9735f866bdbbe9f701cf8adbda14370f476a594b1f0ea552350657e3ee6d11b"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/kenn-io/agentsview/v0.53.0/internal/config/image_text.go",
+      "sha256": "5520e086ba55213458eb56f21f2ea67f7f9b681952c49b23859755cb411c8b19"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/kenn-io/agentsview/v0.53.0/internal/config/installation.go",
+      "sha256": "76c6ab801d91f8f5ae72e41a39a676ae6f688f9fec761e57b16e59c24a159c1f"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/kenn-io/agentsview/v0.53.0/internal/config/kata.go",
+      "sha256": "0adca8fddc37b5dc912400335ef4a05b3a2bec300214cdcd66ec05c3a75a8672"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/kenn-io/agentsview/v0.53.0/internal/config/meta_harnesses.go",
+      "sha256": "ea9c26d2e871b091d2a6df730f9d852fedf6c41d6528c747a39c1f9df84a9961"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/kenn-io/agentsview/v0.53.0/internal/config/named_targets.go",
+      "sha256": "233a7a85132b8a8a14e30e2bfccfc870b62ded90f0828da06d5c3a8ebe1e8eb4"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/kenn-io/agentsview/v0.53.0/internal/config/paths.go",
+      "sha256": "ee4da40d9384bf34bcb65642e382dfce721993016e9763f070a20522f36664f9"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/kenn-io/agentsview/v0.53.0/internal/config/raw_derivation.go",
+      "sha256": "dbffb9a16b678086ec148c756e5034f9138ceeca40035603227338d62bb3b1f4"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/kenn-io/agentsview/v0.53.0/internal/config/recall.go",
+      "sha256": "573cd5efaa75873d814b0fd471fe2e7d9fe0f9b8f898a73921d9a7f889d535e3"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/kenn-io/agentsview/v0.53.0/internal/config/remote.go",
+      "sha256": "0eef45582a3875f39b5f762adcabcf0ffd45c09ef7c5f30b24488ed5fd9b6d58"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/kenn-io/agentsview/v0.53.0/internal/config/runtime_dir.go",
+      "sha256": "510fbf90bfc637ede7a7396ad0b47792f2c5283b0a857262b7627b57066b6d7d"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/kenn-io/agentsview/v0.53.0/internal/config/secret_files.go",
+      "sha256": "30159d8191a108fbf3c871923d878ae97916b51c0316069599ead8fbc0a06980"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/kenn-io/agentsview/v0.53.0/internal/config/shared_read_other.go",
+      "sha256": "cc120413cf10be7c0fac85d55d427da3812c4da24827e83a16da524a0d509a53"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/kenn-io/agentsview/v0.53.0/internal/config/shared_read_windows.go",
+      "sha256": "f4f2e577f513e4033c52d771ef17a2bf91d3c033c6fe0c2b1282473548bca993"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/kenn-io/agentsview/v0.53.0/internal/config/telemetry_daemon_active.go",
+      "sha256": "d15deb48acdfc9fba0e641306a49b1e95f092deba1cbc097b628cf232ca557e0"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/kenn-io/agentsview/v0.53.0/internal/config/telemetry_screens.go",
+      "sha256": "e177b08877777a7e685d27da5966db801cd7028055d158ca26f6eb6e5c517601"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/kenn-io/agentsview/v0.53.0/internal/config/tool_result_images.go",
+      "sha256": "62f6a4d4bd757d8e0e1d4ae3f0fb58070633ad22a636470558d7e535724f1d5c"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/kenn-io/agentsview/v0.53.0/internal/config/validation.go",
+      "sha256": "db47bd1983ea1f531d4d0434e566ca4aca60aa1bb4e729a87b4db48c18b41f9a"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/kenn-io/agentsview/v0.53.0/internal/config/worktree_mappings.go",
+      "sha256": "fdc5e6f6e829be7ae0deaa709563805691ed09579f78503c42243ff5723dc0d8"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/kenn-io/agentsview/v0.53.0/internal/config/zoom_level.go",
+      "sha256": "d5c128da8197c9227b14b55b4a088cf387b898f149dc64a7cb2d996628fa73f3"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/kenn-io/agentsview/v0.53.0/internal/config/zoomlevel_enumer.go",
+      "sha256": "0ecbe004e08d38969c95c50f24e9c337697ad256ddd61f304bc7d0c583d1aa79"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/kenn-io/agentsview/v0.53.0/internal/friction/signal.go",
+      "sha256": "1078b9537ccaa283e4989d613cdf99a20ac89931c62be6c0816cf8404b6daec7"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/kenn-io/agentsview/v0.53.0/internal/parser/types.go",
+      "sha256": "a38dafde224be381b1e8038eb9b437202d129f91b49c5e1027bb3008ddefc703"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/kenn-io/agentsview/v0.53.0/internal/recall/extract/prompts.go",
+      "sha256": "3878e7ca56c46a81b275d83d3ac9babe99c4f4c23d8bfa3c2f3673d8c5e950d0"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/kenn-io/agentsview/v0.53.0/internal/server/huma_routes_config.go",
+      "sha256": "eb00181443b82982f05bb21e9699145feff56af8821922a3c155ab7fb0aee34b"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/kenn-io/agentsview/v0.53.0/internal/worktree/rule.go",
+      "sha256": "fa9538d9bf0418032a1b1140ea0fcbbf7af2ec17544696be32d23e8da3e2ebc8"
+    }
+  ],
+  "coverage": {
+    "config": {
+      "properties": 504,
+      "untyped": 0,
+      "undescribed": 0,
+      "open": 118
+    }
+  },
+  "files": [
+    "UPSTREAM-LICENSE.txt",
+    "config.lean.schema.json",
+    "config.schema.json"
+  ],
+  "prerelease": false,
+  "app": "agentsview",
+  "schemas": {
+    "config": {
+      "format": "toml",
+      "filenames": [
+        "**/.agentsview/config.toml"
+      ]
+    }
+  }
+}
