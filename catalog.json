@@ -1279,7 +1279,8 @@
       "description": "Unofficial: OpenSSH ssh_config as JSON (conf file)",
       "url": "https://raw.githubusercontent.com/diogonr/schemas/main/openssh/ssh_config.schema.json",
       "versions": {
-        "V_10_6_P2": "https://raw.githubusercontent.com/diogonr/schemas/bda7217998b91ad99783260820f1f618376f39d59bfc20c67e12496c52855f1a/ssh_config.schema.json"
+        "V_10_6_P2": "https://raw.githubusercontent.com/diogonr/schemas/bda7217998b91ad99783260820f1f618376f39d59bfc20c67e12496c52855f1a/ssh_config.schema.json",
+        "V_10_7_P1": "https://raw.githubusercontent.com/diogonr/schemas/f00757a400d6a96eba51879b3f80ff957b8058fc3ea68352ed98ce91ec535d2c/ssh_config.schema.json"
       }
     },
     {
@@ -1287,7 +1288,8 @@
       "description": "Unofficial: OpenSSH sshd_config as JSON (conf file)",
       "url": "https://raw.githubusercontent.com/diogonr/schemas/main/openssh/sshd_config.schema.json",
       "versions": {
-        "V_10_6_P2": "https://raw.githubusercontent.com/diogonr/schemas/bda7217998b91ad99783260820f1f618376f39d59bfc20c67e12496c52855f1a/sshd_config.schema.json"
+        "V_10_6_P2": "https://raw.githubusercontent.com/diogonr/schemas/bda7217998b91ad99783260820f1f618376f39d59bfc20c67e12496c52855f1a/sshd_config.schema.json",
+        "V_10_7_P1": "https://raw.githubusercontent.com/diogonr/schemas/f00757a400d6a96eba51879b3f80ff957b8058fc3ea68352ed98ce91ec535d2c/sshd_config.schema.json"
       }
     },
     {
