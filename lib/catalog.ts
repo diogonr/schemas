@@ -264,6 +264,18 @@ const APPS: Record<string, { title: string; method: string; schemas: Record<stri
       setup: at('json', ['**/.config/openchamber/projects/*/setup.json']),
     },
   },
+  agentsview: {
+    title: 'AgentsView',
+    method: 'Go structs',
+    schemas: { config: at('toml', ['**/.agentsview/config.toml']) },
+  },
+  colima: {
+    title: 'Colima',
+    method: 'Go structs and the annotated default file',
+    schemas: {
+      colima: at('yaml', ['**/.colima/*/colima.yaml', '**/colima/*/colima.yaml', '**/.colima/_templates/default.yaml']),
+    },
+  },
   topgrade: {
     title: 'topgrade',
     method: 'Rust sources',

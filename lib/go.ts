@@ -1,6 +1,6 @@
 // Go source read as syntax trees: what the generators that read Go share. The trees come from `source.ts`.
 import { commentAbove } from './docs.ts';
-import { children, matches, type Node, string } from './source.ts';
+import { children, matches, type Node, parse, string } from './source.ts';
 
 // Whether a `type`, `const` or `var` declaration is a group in parentheses, whose specs carry their own comments. The
 // specs of a `var` group sit in a list of their own.
@@ -45,4 +45,51 @@ function types(root: Node): Map<string, Node> {
   return out;
 }
 
-export { doc, fields, tags, types };
+export interface Package {
+  types: Map<string, Node>;
+  // Each constant with a literal value, and the named type it is declared with.
+  constants: Map<string, { value: string | number; type?: string }>;
+  // The value of each package variable.
+  variables: Map<string, Node>;
+  // The body of each function, and of each method as `Type.Method`.
+  functions: Map<string, Node>;
+}
+
+const METHOD = `(method_declaration
+  receiver: (parameter_list (parameter_declaration type: [(type_identifier) @type (pointer_type (type_identifier) @type)]))
+  name: (field_identifier) @name body: (block) @body)`;
+
+// The value of a string or integer literal.
+function literal(node: Node): string | number | undefined {
+  if (/^(interpreted|raw)_string_literal$/.test(node.type)) return string(node);
+  if (node.type === 'int_literal') return Number(node.text.replaceAll('_', ''));
+}
+
+// Reads the files of one package.
+async function readPackage(files: string[]): Promise<Package> {
+  const out: Package = { types: new Map(), constants: new Map(), variables: new Map(), functions: new Map() };
+  for (const root of await Promise.all(files.map(file => parse('go', file)))) {
+    for (const [name, spec] of types(root)) if (!out.types.has(name)) out.types.set(name, spec);
+    for (const { name, type, value } of matches<{ name: Node; type?: Node; value: Node }>(
+      root,
+      '(source_file (const_declaration (const_spec name: (identifier) @name type: (_)? @type value: (expression_list . (_) @value .))))',
+    )) {
+      const read = literal(value);
+      if (read !== undefined) out.constants.set(name.text, { value: read, type: type?.text });
+    }
+    for (const { name, value } of matches(
+      root,
+      '(source_file (var_declaration (var_spec name: (identifier) @name value: (expression_list . (_) @value .))))',
+    ))
+      out.variables.set(name.text, value);
+    for (const { name, body } of matches(root, '(function_declaration name: (identifier) @name body: (block) @body)'))
+      out.functions.set(name.text, body);
+    for (const { type, name, body } of matches(root, METHOD)) out.functions.set(`${type.text}.${name.text}`, body);
+  }
+  return out;
+}
+
+// A literal, or a constant of the package.
+const valueOf = (node: Node, pkg: Package) => literal(node) ?? pkg.constants.get(node.text)?.value;
+
+export { doc, fields, literal, readPackage, tags, types, valueOf };

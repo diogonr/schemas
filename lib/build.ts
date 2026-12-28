@@ -53,6 +53,8 @@ export const APPS = [
   '1password-secrets-injector',
   '1password-scim-bridge',
   '1password-operator',
+  'agentsview',
+  'colima',
 ];
 
 // These download a whole IDE or editor, so only naming them builds them: CI downloads VS Code at most.

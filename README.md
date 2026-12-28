@@ -28,6 +28,8 @@ Unofficial JSON Schemas for applications that publish none you can download.
 | `topgrade/` `topgrade`                                                                                                                                                   | `topgrade.toml`                                                                                                       | `config.rs` and `step.rs`                                                                                                                                                                                        |
 | `atuin/` `config`                                                                                                                                                        | Atuin `config.toml`                                                                                                   | The config schema from `atuin gen-reference`, excluding machine-specific path defaults                                                                                                                           |
 | `openchamber/` `settings`, `preferences`, `routing`, `policy`, `setup`                                                                                                   | OpenChamber's `settings.json`, `preferences.json`, `routing.json`, `policy.json` and `projects/*/setup.json`          | The TypeScript types of its settings registry, its Zod schemas and its project setup                                                                                                                             |
+| `agentsview/` `config`                                                                                                                                                   | AgentsView `config.toml`                                                                                              | The Go structs that decode it, the checks on its values and the tables of its documentation                                                                                                                      |
+| `colima/` `colima`                                                                                                                                                       | Colima `colima.yaml` of a profile, and the template of new ones                                                       | The Go struct that decodes it, its validation and the annotated default file                                                                                                                                     |
 | `podman/containers/` `containers`, `storage`                                                                                                                             | `containers.conf`, `storage.conf`                                                                                     | The annotated files upstream ships and its Go structs                                                                                                                                                            |
 | `apple/profiles/` `mobileconfig`, `declaration`                                                                                                                          | Configuration profiles and declarative management, as JSON                                                            | [apple/device-management](https://github.com/apple/device-management)                                                                                                                                            |
 | `apple/profiles/` `launchd`                                                                                                                                              | `launchd.plist`, as JSON                                                                                              | The launchd.plist(5) manual of open-source launchd                                                                                                                                                               |
@@ -289,6 +291,12 @@ compiles under Ajv's strict mode once editor keywords and formats are declared (
 - **1Password Helm charts**: values are typed from their defaults, objects stay open, and Kubernetes pass-through values
   (resources, security contexts, labels, …) are typed only as objects or lists. The Connect chart publishes its own
   `values.schema.json` and is left out.
+- **agentsview**: `recall.extract.request.extra_body` is sent to the model server as it is, so it is an open object.
+  Numbers have the range that AgentsView checks, for some only while their section is enabled. Durations take text such
+  as `10m`, not a number of nanoseconds. The old top-level directory lists are marked deprecated. Releases before
+  v0.53.0 are not covered.
+- **colima**: `docker` goes to Docker's `daemon.json` as it is, so it is an open object. A default that upstream states
+  in words, or only for some machines, is in the description alone. `gatewayAddress` and `dns` take any text.
 - **containers**: keys come from upstream's example files and the Go structs that decode them; unknown keys are allowed.
 
 ## Schemas published elsewhere
@@ -304,7 +312,7 @@ compiles under Ajv's strict mode once editor keywords and formats are declared (
 
 Not affiliated with any of these projects. The code here is MIT (see [LICENSE](LICENSE)). The generated schemas derive
 from their upstreams, documentation text included, and keep those licenses: VS Code (MIT), Zed (GPL-3.0 and
-Apache-2.0), Chromium (BSD-3-Clause), Brave (MPL-2.0), Ghostty (MIT), topgrade (GPL-3.0), OpenChamber (MIT), containers (Apache-2.0). JetBrains
+Apache-2.0), Chromium (BSD-3-Clause), Brave (MPL-2.0), Ghostty (MIT), topgrade (GPL-3.0), OpenChamber (MIT), AgentsView (MIT), Colima (MIT), containers (Apache-2.0). JetBrains
 schemas come from the IDE distributions, which are not all open source.
 systemd (LGPL-2.1+), Podman
 (Apache-2.0), Linux and git (GPL-2.0), Delta (MIT), OpenSSH (BSD), tmux (ISC), readline and sanoid (GPL-3.0), KDE (GPL/LGPL) and
