@@ -3,7 +3,8 @@
   "version": "v0.10.3",
   "source": "https://github.com/abiosoft/colima/tree/v0.10.3",
   "generator": {
-    "revision": "13a2c494daf005be2ad553c74f10947b6f6c92cddefb01195d097f70a3fd65b7"
+    "revision": "230a83e782cd26a8c8465df75d73c3fce28059351633f76980cdbc111634c832",
+    "method": "Go structs and the annotated default file"
   },
   "sources": [
     {
@@ -51,5 +52,17 @@
     "UPSTREAM-LICENSE.txt",
     "colima.lean.schema.json",
     "colima.schema.json"
-  ]
+  ],
+  "prerelease": false,
+  "app": "colima",
+  "schemas": {
+    "colima": {
+      "format": "yaml",
+      "filenames": [
+        "**/.colima/*/colima.yaml",
+        "**/colima/*/colima.yaml",
+        "**/.colima/_templates/default.yaml"
+      ]
+    }
+  }
 }

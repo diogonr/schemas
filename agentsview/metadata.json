@@ -3,7 +3,8 @@
   "version": "v0.53.0",
   "source": "https://github.com/kenn-io/agentsview/tree/v0.53.0",
   "generator": {
-    "revision": "13a2c494daf005be2ad553c74f10947b6f6c92cddefb01195d097f70a3fd65b7"
+    "revision": "230a83e782cd26a8c8465df75d73c3fce28059351633f76980cdbc111634c832",
+    "method": "Go structs"
   },
   "sources": [
     {
@@ -183,5 +184,15 @@
     "UPSTREAM-LICENSE.txt",
     "config.lean.schema.json",
     "config.schema.json"
-  ]
+  ],
+  "prerelease": false,
+  "app": "agentsview",
+  "schemas": {
+    "config": {
+      "format": "toml",
+      "filenames": [
+        "**/.agentsview/config.toml"
+      ]
+    }
+  }
 }
