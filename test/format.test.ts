@@ -553,7 +553,18 @@ test('openssh: reads what sshd -T showed from the release record, and asks only 
   assert.equal(asked, 1);
   // A record names the release it was asked of.
   await assert.rejects(sshdOracle.observed('V_2_0_P1', {}, path.join(directory, 'x.json'), { observe }));
+  // Upstream may tag a release whose sshd names another patch level: the record keeps the tag.
+  const other = path.join(directory, 'V_1_0_P0.json');
+  const found = await sshdOracle.observed('V_1_0_P0', {}, other, { observe, reports: 'V_1_0_P1' });
+  assert.deepEqual(found, { ...answer, version: 'V_1_0_P0' });
+  await assert.rejects(sshdOracle.observed('V_1_0_P1', {}, other, { observe, reports: 'V_1_0_P2' }), /V_1_0_P2/);
   fs.rmSync(directory, { recursive: true, force: true });
+});
+
+test('openssh: reads the version an sshd will answer from version.h', () => {
+  const header = '#define SSH_VERSION\t"OpenSSH_10.7"\n\n#define SSH_PORTABLE\t"p2"\n';
+  assert.equal(sshdOracle.reported(header), 'V_10_7_P2');
+  assert.throws(() => sshdOracle.reported('#define SSH_VERSION\t"OpenSSH_10.7"\n'), /No version/);
 });
 
 test('openssh: the record of the published release confirms most sshd keywords', () => {

@@ -556,13 +556,15 @@ const generator = defineGenerator({
     sshdPage: 'sshd_config.5',
     ssh: 'readconf.c',
     sshPage: 'ssh_config.5',
+    version: 'version.h',
   },
   async convert(files, { ref, release }) {
     const sshd = await read(files.sshd, files.sshdPage, 'sshd_config', files.sshdHeader);
     const ssh = await read(files.ssh, files.sshPage, 'ssh_config');
     // sshd -T decides sshd's rules where it shows them; ssh_config's wait for an oracle of their own.
     const record = path.join(import.meta.dirname, 'openssh/observed', `${release.version}.json`);
-    const { keys, seen } = await oracle.decide(release.version, sshd.keys, sshd.schema, record);
+    const reports = oracle.reported(files.version);
+    const { keys, seen } = await oracle.decide(release.version, sshd.keys, sshd.schema, record, reports);
     const upstream = { url: `https://github.com/${REPOSITORY}/tree/${ref}`, version: release.version };
     const format = { syntax: 'openssh', upstream, keys };
     return {

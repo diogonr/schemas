@@ -112,6 +112,15 @@ export function local(): Sshd | undefined {
   };
 }
 
+// The release tag that the version.h of a source names, as `V_10_5_P1`: what an sshd built from it answers. Upstream
+// may tag a release without correcting it: V_10_7_P1 says `p2`.
+export function reported(header: string): string {
+  const [, major, minor] = header.match(/^#define\s+SSH_VERSION\s+"OpenSSH_(\d+)\.(\d+)"/m) ?? [];
+  const [, patch] = header.match(/^#define\s+SSH_PORTABLE\s+"p(\d+)"/m) ?? [];
+  if (!major || !patch) throw new Error('No version in version.h');
+  return `V_${major}_${minor}_P${patch}`;
+}
+
 // The release tag of an sshd, as `V_10_5_P1`, from `sshd -V`, which prints `OpenSSH_10.5p1, …`.
 export async function version(sshd: Sshd): Promise<string> {
   const found = (await sshd.sshd(['-V'])).stderr.match(/OpenSSH_(\d+)\.(\d+)p(\d+)/);
@@ -372,12 +381,12 @@ export async function observe(
 
 // What `sshd -T` showed for each keyword of sshd_config, as observe() answers it. Read from the release's record, a
 // file kept because building and running the release takes a while, else asked of the release built in a container
-// and recorded there.
+// and recorded there, under the release's tag. `reports` is the version its sshd answers with, where that differs.
 export async function observed(
   version: string,
   schema: Schema,
   record: string,
-  { observe: ask = observe }: { observe?: typeof observe } = {},
+  { observe: ask = observe, reports = version }: { observe?: typeof observe; reports?: string } = {},
 ): Promise<Observation> {
   if (fs.existsSync(record)) return JSON.parse(fs.readFileSync(record, 'utf8'));
   if (ask === observe && !available())
@@ -389,7 +398,8 @@ export async function observed(
   } finally {
     sshd.stop();
   }
-  if (found.version !== version) throw new Error(`Asked sshd ${version}, but ${found.version} answered`);
+  if (found.version !== reports) throw new Error(`Asked sshd ${reports}, but ${found.version} answered`);
+  found = { ...found, version };
   if (ask === observe) {
     fs.mkdirSync(path.dirname(record), { recursive: true });
     fs.writeFileSync(record, `${JSON.stringify(found, null, 2)}\n`);
@@ -441,8 +451,9 @@ export async function decide(
   keys: Record<string, Rule>,
   schema: Schema,
   record: string,
+  reports = version,
 ): Promise<{ keys: Record<string, Rule>; seen: Record<string, Seen> }> {
-  const { observed: seen } = await observed(version, schema, record);
+  const { observed: seen } = await observed(version, schema, record, { reports });
   const { keys: out, contradicted } = confirm(keys, seen);
   for (const [keyword, change] of Object.entries(contradicted))
     console.log(`openssh ${version}: sshd -T shows ${keyword} otherwise than servconf.c: ${change}`);
