@@ -1,0 +1,78 @@
+{
+  "$schema": "https://raw.githubusercontent.com/diogonr/schemas/main/metadata.schema.json",
+  "version": "V_10_7_P2",
+  "source": "https://github.com/openssh/openssh-portable/tree/V_10_7_P2",
+  "generator": {
+    "revision": "078cdf8c6b7b3cf74bf246468b41d47628ba3c25ace78b6091705695e71f57db",
+    "method": "parsers and manuals"
+  },
+  "sources": [
+    {
+      "url": "https://raw.githubusercontent.com/openssh/openssh-portable/V_10_7_P2/readconf.c",
+      "sha256": "3d2088e2f2912d9983e3f94233c2be04d2af450f2da02d80cd80473f086e654e"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openssh/openssh-portable/V_10_7_P2/servconf.c",
+      "sha256": "6b491c1ccabc9d0aeb0b7f5e02b1deee5eeceeb8858075548f7450b7112b0b63"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openssh/openssh-portable/V_10_7_P2/servconf.h",
+      "sha256": "717b743a67f210d4a062b7cee073aeed49cf9a433b00440cbdf88580b5c195d5"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openssh/openssh-portable/V_10_7_P2/ssh_config.5",
+      "sha256": "f416959d50cccad737602f5087737d26c355612e4d381e173cd8c6190a55e958"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openssh/openssh-portable/V_10_7_P2/sshd_config.5",
+      "sha256": "a576cee35109b18a48b725205bfb7becc70fe3a621e9be27ecd6d7be3390e663"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openssh/openssh-portable/V_10_7_P2/version.h",
+      "sha256": "d24f61ee7f1301be71054f4f9aebf4a8bae44545947a1b13c3c909cd50dcffad"
+    }
+  ],
+  "coverage": {
+    "ssh_config": {
+      "properties": 114,
+      "untyped": 0,
+      "undescribed": 1,
+      "open": 1
+    },
+    "sshd_config": {
+      "properties": 114,
+      "untyped": 0,
+      "undescribed": 0,
+      "open": 1
+    }
+  },
+  "files": [
+    "ssh_config.lean.schema.json",
+    "ssh_config.schema.json",
+    "sshd_config.format.examples.json",
+    "sshd_config.format.json",
+    "sshd_config.lean.schema.json",
+    "sshd_config.schema.json"
+  ],
+  "prerelease": false,
+  "app": "openssh",
+  "schemas": {
+    "ssh_config": {
+      "format": "conf",
+      "filenames": [
+        "**/.ssh/config",
+        "**/ssh_config",
+        "**/ssh_config.d/*.conf"
+      ],
+      "view": "{key: value}"
+    },
+    "sshd_config": {
+      "format": "conf",
+      "filenames": [
+        "**/sshd_config",
+        "**/sshd_config.d/*.conf"
+      ],
+      "view": "{key: value}"
+    }
+  }
+}
