@@ -1,0 +1,38 @@
+{
+  "$schema": "https://raw.githubusercontent.com/diogonr/schemas/main/metadata.schema.json",
+  "version": "mimir-3.2.8",
+  "source": "https://raw.githubusercontent.com/grafana/mimir/mimir-3.2.8/cmd/mimir/config-descriptor.json",
+  "generator": {
+    "revision": "078cdf8c6b7b3cf74bf246468b41d47628ba3c25ace78b6091705695e71f57db",
+    "method": "config descriptor"
+  },
+  "sources": [
+    {
+      "url": "https://raw.githubusercontent.com/grafana/mimir/mimir-3.2.8/cmd/mimir/config-descriptor.json",
+      "sha256": "6bccccf7205607f4856a16605012c557818c214e700e771067299e52bb5d3a98"
+    }
+  ],
+  "coverage": {
+    "mimir": {
+      "properties": 1361,
+      "untyped": 0,
+      "undescribed": 115,
+      "open": 132
+    }
+  },
+  "files": [
+    "mimir.lean.schema.json",
+    "mimir.schema.json"
+  ],
+  "prerelease": false,
+  "app": "mimir",
+  "schemas": {
+    "mimir": {
+      "format": "yaml",
+      "filenames": [
+        "mimir.yaml",
+        "mimir.yml"
+      ]
+    }
+  }
+}
