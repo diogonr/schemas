@@ -2,8 +2,8 @@
   "$schema": "https://raw.githubusercontent.com/diogonr/schemas/main/format.schema.json",
   "syntax": "openssh",
   "upstream": {
-    "url": "https://github.com/openssh/openssh-portable/tree/V_10_7_P1",
-    "version": "V_10_7_P1"
+    "url": "https://github.com/openssh/openssh-portable/tree/V_10_7_P2",
+    "version": "V_10_7_P2"
   },
   "keys": {
     "AcceptEnv": {
