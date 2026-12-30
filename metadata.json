@@ -1,0 +1,47 @@
+{
+  "$schema": "https://raw.githubusercontent.com/diogonr/schemas/main/metadata.schema.json",
+  "version": "v18.30.0",
+  "source": "https://github.com/atuinsh/atuin/tree/v18.30.0",
+  "generator": {
+    "revision": "60198848ed18b60be5c3708fa1a96cd6badad58f964567ce37fae30368ac3a02",
+    "method": "atuin gen-reference"
+  },
+  "sources": [
+    {
+      "url": "https://github.com/atuinsh/atuin/releases/download/v18.30.0/atuin-x86_64-unknown-linux-gnu.tar.gz",
+      "sha256": "79817f26dffaa48e3048582273ad7a3036178a99c22a714e16c2fd716d4941b8"
+    },
+    {
+      "url": "https://github.com/atuinsh/atuin/releases/download/v18.30.0/atuin-x86_64-unknown-linux-gnu.tar.gz.sha256",
+      "sha256": "1c807db1096080198a01bd19072ced511c337c82bfb93de635532e09d1754901"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/atuinsh/atuin/v18.30.0/LICENSE",
+      "sha256": "23ee4dd12c9fc8c59303caeb0f8ac300bf57e549d052f44f00d98c1edb11be91"
+    }
+  ],
+  "coverage": {
+    "config": {
+      "properties": 175,
+      "untyped": 0,
+      "undescribed": 4,
+      "open": 27
+    }
+  },
+  "files": [
+    "UPSTREAM-LICENSE.txt",
+    "config.lean.schema.json",
+    "config.schema.json"
+  ],
+  "prerelease": false,
+  "app": "atuin",
+  "schemas": {
+    "config": {
+      "format": "toml",
+      "filenames": [
+        "**/atuin/config.toml",
+        "**/.atuin/config.toml"
+      ]
+    }
+  }
+}
