@@ -38,6 +38,7 @@ export const APPS = [
   'kitty',
   'rabbitmq',
   'neovim',
+  'fribb',
   'firefox',
   'nats',
   'postgres',
@@ -55,7 +56,6 @@ export const APPS = [
   '1password-operator',
   'agentsview',
   'colima',
-  'fribb',
 ];
 
 // These download a whole IDE or editor, so only naming them builds them: CI downloads VS Code at most.
