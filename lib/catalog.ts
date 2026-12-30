@@ -264,6 +264,11 @@ const APPS: Record<string, { title: string; method: string; schemas: Record<stri
       setup: at('json', ['**/.config/openchamber/projects/*/setup.json']),
     },
   },
+  openlibrary: {
+    title: 'Open Library',
+    method: 'Open Library type definitions',
+    schemas: { series: at('json', []), redirect: at('json', []) },
+  },
   agentsview: {
     title: 'AgentsView',
     method: 'Go structs',

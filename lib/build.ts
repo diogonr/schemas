@@ -19,6 +19,7 @@ export const APPS = [
   'topgrade',
   'atuin',
   'openchamber',
+  'openlibrary',
   'containers',
   'goland',
   'idea',
