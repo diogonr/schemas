@@ -1,0 +1,55 @@
+{
+  "$schema": "https://raw.githubusercontent.com/diogonr/schemas/main/metadata.schema.json",
+  "version": "2.4.2",
+  "source": "https://openlibrary.org/developers/dumps",
+  "generator": {
+    "revision": "d49d182fa61392a96f63f531efffac243f68c0a30a29f953661332f4265d66a2",
+    "method": "Open Library type definitions"
+  },
+  "sources": [
+    {
+      "url": "https://openlibrary.org/type/link.json?v=2",
+      "sha256": "aa69e8027c95a64debd416dd7054cc8c04ccad7c5a109e0f369c3980fad6a1f8"
+    },
+    {
+      "url": "https://openlibrary.org/type/redirect.json?v=4",
+      "sha256": "5e05a20e344a8cbbe966af7c60fe0415911770b6fa996d280a6d87c1346d50a5"
+    },
+    {
+      "url": "https://openlibrary.org/type/series.json?v=2",
+      "sha256": "24342f035da11669c50dab577d4426ba6aacca6a04616fcea0d0e2dc3eed1930"
+    }
+  ],
+  "coverage": {
+    "redirect": {
+      "properties": 10,
+      "untyped": 0,
+      "undescribed": 8,
+      "open": 3
+    },
+    "series": {
+      "properties": 24,
+      "untyped": 0,
+      "undescribed": 17,
+      "open": 6
+    }
+  },
+  "files": [
+    "redirect.lean.schema.json",
+    "redirect.schema.json",
+    "series.lean.schema.json",
+    "series.schema.json"
+  ],
+  "prerelease": false,
+  "app": "openlibrary",
+  "schemas": {
+    "redirect": {
+      "format": "json",
+      "filenames": []
+    },
+    "series": {
+      "format": "json",
+      "filenames": []
+    }
+  }
+}

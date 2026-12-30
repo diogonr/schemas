@@ -1,0 +1,77 @@
+{
+  "$schema": "https://raw.githubusercontent.com/diogonr/schemas/main/metadata.schema.json",
+  "version": "2026-12-30T163417-07d03725f891",
+  "source": "https://www.wikidata.org/wiki/Special:ListDatatypes?uselang=en",
+  "details": {
+    "datatypes": {
+      "commonsMedia": "string",
+      "geo-shape": "string",
+      "tabular-data": "string",
+      "url": "string",
+      "external-id": "string",
+      "wikibase-item": "wikibase-entityid",
+      "wikibase-property": "wikibase-entityid",
+      "globe-coordinate": "globecoordinate",
+      "monolingualtext": "monolingualtext",
+      "quantity": "quantity",
+      "string": "string",
+      "time": "time",
+      "math": "string",
+      "musical-notation": "string",
+      "entity-schema": "wikibase-entityid",
+      "wikibase-lexeme": "wikibase-entityid",
+      "wikibase-form": "wikibase-entityid",
+      "wikibase-sense": "wikibase-entityid"
+    }
+  },
+  "generator": {
+    "revision": "d49d182fa61392a96f63f531efffac243f68c0a30a29f953661332f4265d66a2",
+    "method": "Wikibase and WikibaseLexeme JSON specifications and Wikidata’s list of datatypes"
+  },
+  "sources": [
+    {
+      "url": "https://raw.githubusercontent.com/wikimedia/mediawiki-extensions-Wikibase/master/docs/topics/json.md",
+      "sha256": "61dd28614deba8887946daeab3677299fd6908bb09168fbfcb101cb58e8e87ac"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/wikimedia/mediawiki-extensions-WikibaseLexeme/master/docs/topics/json.md",
+      "sha256": "6b588eb9da1b8fe3bb164e777b973ad73dc86ad86240810a05fedf9d54e4691c"
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Special:ListDatatypes?uselang=en",
+      "sha256": "a71a50538aac7f6a7575bb2415324cfbba61717490540c78469514e86b8a6fa0"
+    }
+  ],
+  "coverage": {
+    "entities": {
+      "properties": 119,
+      "untyped": 6,
+      "undescribed": 83,
+      "open": 50
+    },
+    "entity": {
+      "properties": 118,
+      "untyped": 6,
+      "undescribed": 82,
+      "open": 49
+    }
+  },
+  "files": [
+    "entities.lean.schema.json",
+    "entities.schema.json",
+    "entity.lean.schema.json",
+    "entity.schema.json"
+  ],
+  "prerelease": false,
+  "app": "wikidata",
+  "schemas": {
+    "entities": {
+      "format": "json",
+      "filenames": []
+    },
+    "entity": {
+      "format": "json",
+      "filenames": []
+    }
+  }
+}
