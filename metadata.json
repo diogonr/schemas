@@ -1,0 +1,44 @@
+{
+  "$schema": "https://raw.githubusercontent.com/diogonr/schemas/main/metadata.schema.json",
+  "version": "v1.108.36",
+  "source": "https://codeload.github.com/BerriAI/litellm/tar.gz/refs/tags/v1.108.36",
+  "generator": {
+    "revision": "60198848ed18b60be5c3708fa1a96cd6badad58f964567ce37fae30368ac3a02",
+    "method": "Python classes and signatures"
+  },
+  "sources": [
+    {
+      "url": "https://codeload.github.com/BerriAI/litellm/tar.gz/refs/tags/v1.108.36",
+      "sha256": "971e01b78ab60369f732fa1a1436a49b6d0ddaee689b4c4ddb81d641c41b264d"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/BerriAI/litellm/v1.108.36/LICENSE",
+      "sha256": "b170d6bf8e8835dd357e011681db028f4d51e2fb0ea892058f56e01fb39b8273"
+    }
+  ],
+  "coverage": {
+    "config": {
+      "properties": 1764,
+      "untyped": 151,
+      "undescribed": 424,
+      "open": 79
+    }
+  },
+  "files": [
+    "UPSTREAM-LICENSE.txt",
+    "config.lean.schema.json",
+    "config.schema.json"
+  ],
+  "prerelease": false,
+  "app": "litellm",
+  "schemas": {
+    "config": {
+      "format": "yaml",
+      "filenames": [
+        "**/litellm/config.yaml",
+        "litellm_config.yaml",
+        "litellm-config.yaml"
+      ]
+    }
+  }
+}
