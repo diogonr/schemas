@@ -269,6 +269,11 @@ const APPS: Record<string, { title: string; method: string; schemas: Record<stri
     method: 'Go structs',
     schemas: { config: at('toml', ['**/.agentsview/config.toml']) },
   },
+  fribb: {
+    title: 'Fribb AnimeLists',
+    method: 'Full JSON list validated against the documented field types',
+    schemas: { 'anime-list': at('json', ['anime-list-full.json', 'anime-list-mini.json']) },
+  },
   colima: {
     title: 'Colima',
     method: 'Go structs and the annotated default file',
