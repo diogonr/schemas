@@ -1,14 +1,14 @@
 {
   "$schema": "https://raw.githubusercontent.com/diogonr/schemas/main/metadata.schema.json",
-  "version": "3.8a",
-  "source": "https://raw.githubusercontent.com/tmux/tmux/3.8a/options-table.c",
+  "version": "3.8b",
+  "source": "https://raw.githubusercontent.com/tmux/tmux/3.8b/options-table.c",
   "generator": {
-    "revision": "b6431bb5be0aba67a2f67a1dcc2e6e26e8fcd0cb9f69d00eca7c2f75c4a06352",
+    "revision": "60198848ed18b60be5c3708fa1a96cd6badad58f964567ce37fae30368ac3a02",
     "method": "options-table.c"
   },
   "sources": [
     {
-      "url": "https://raw.githubusercontent.com/tmux/tmux/3.8a/options-table.c",
+      "url": "https://raw.githubusercontent.com/tmux/tmux/3.8b/options-table.c",
       "sha256": "811686b30e897355cc675f42d8592c12fb8706696ac45f650812c6abbbdaa78d"
     }
   ],
@@ -35,6 +35,5 @@
       ],
       "view": "{key: value}"
     }
-  },
-  "versions": "https://raw.githubusercontent.com/diogonr/schemas/main/tmux/versions.json"
+  }
 }
