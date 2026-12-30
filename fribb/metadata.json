@@ -39,5 +39,6 @@
         "anime-list-mini.json"
       ]
     }
-  }
+  },
+  "versions": "https://raw.githubusercontent.com/diogonr/schemas/main/fribb/versions.json"
 }

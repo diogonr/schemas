@@ -721,6 +721,18 @@
       }
     },
     {
+      "name": "Fribb AnimeLists: anime-list",
+      "description": "Unofficial: Fribb AnimeLists anime-list file",
+      "fileMatch": [
+        "anime-list-full.json",
+        "anime-list-mini.json"
+      ],
+      "url": "https://raw.githubusercontent.com/diogonr/schemas/main/fribb/anime-list.schema.json",
+      "versions": {
+        "2026-12-29-d284e2cfe1f42413e42456fcc03aef5091254c9f": "https://raw.githubusercontent.com/diogonr/schemas/893df75b9736e313da173fbacbcc38734f98630cd6bbaf90b0549805de277c7c/anime-list.schema.json"
+      }
+    },
+    {
       "name": "Ghostty: config",
       "description": "Unofficial: Ghostty config as JSON (conf file)",
       "url": "https://raw.githubusercontent.com/diogonr/schemas/main/ghostty/config.schema.json",
@@ -1307,6 +1319,22 @@
         "v2.11.2": "https://raw.githubusercontent.com/diogonr/schemas/144182912be256995a2addcd30a2bdc1df27f6a6ce2374f47e0d773cc3a7fa2d/setup.schema.json",
         "v2.12.0": "https://raw.githubusercontent.com/diogonr/schemas/762446ce43d97981d06afe9aeb6f4a57ce590c80f1f6be28b017292cf167d114/setup.schema.json",
         "v2.12.1": "https://raw.githubusercontent.com/diogonr/schemas/b4c64ed721dca45930da55e7987c0d48a28973380640c34aec956ca4fb9ff010/setup.schema.json"
+      }
+    },
+    {
+      "name": "Open Library: redirect",
+      "description": "Unofficial: Open Library redirect file",
+      "url": "https://raw.githubusercontent.com/diogonr/schemas/main/openlibrary/redirect.schema.json",
+      "versions": {
+        "2.4.2": "https://raw.githubusercontent.com/diogonr/schemas/7c44ea34fcf426f5d4d0bef4a27ce32a50489e6ac5c43afdb6d20e190c269591/redirect.schema.json"
+      }
+    },
+    {
+      "name": "Open Library: series",
+      "description": "Unofficial: Open Library series file",
+      "url": "https://raw.githubusercontent.com/diogonr/schemas/main/openlibrary/series.schema.json",
+      "versions": {
+        "2.4.2": "https://raw.githubusercontent.com/diogonr/schemas/7c44ea34fcf426f5d4d0bef4a27ce32a50489e6ac5c43afdb6d20e190c269591/series.schema.json"
       }
     },
     {
@@ -2011,6 +2039,22 @@
         "1.151.0-insider": "https://raw.githubusercontent.com/diogonr/schemas/7adece3a19807968404939d44a22f9b847e0a7dff4562f6580c40b18198e6cd7/workspace.schema.json",
         "1.151.1": "https://raw.githubusercontent.com/diogonr/schemas/eca4c5647540ac230ff68069e0f2ed011228a0239af495a2a1ef111950718205/workspace.schema.json",
         "1.152.0-insider": "https://raw.githubusercontent.com/diogonr/schemas/fd9eedf0bfb4726015d7fdcca9262fd7106d7b5df72e245214d27c1af66c7d8c/workspace.schema.json"
+      }
+    },
+    {
+      "name": "Wikidata: entities",
+      "description": "Unofficial: Wikidata entities file",
+      "url": "https://raw.githubusercontent.com/diogonr/schemas/main/wikidata/entities.schema.json",
+      "versions": {
+        "2026-12-30T163417-07d03725f891": "https://raw.githubusercontent.com/diogonr/schemas/0578e1f977cecbfddf1c9fd99f12bb7e74eddeb367e59df6127c90d6affdcd74/entities.schema.json"
+      }
+    },
+    {
+      "name": "Wikidata: entity",
+      "description": "Unofficial: Wikidata entity file",
+      "url": "https://raw.githubusercontent.com/diogonr/schemas/main/wikidata/entity.schema.json",
+      "versions": {
+        "2026-12-30T163417-07d03725f891": "https://raw.githubusercontent.com/diogonr/schemas/0578e1f977cecbfddf1c9fd99f12bb7e74eddeb367e59df6127c90d6affdcd74/entity.schema.json"
       }
     },
     {

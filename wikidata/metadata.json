@@ -73,5 +73,6 @@
       "format": "json",
       "filenames": []
     }
-  }
+  },
+  "versions": "https://raw.githubusercontent.com/diogonr/schemas/main/wikidata/versions.json"
 }
