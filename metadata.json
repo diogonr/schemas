@@ -1,0 +1,43 @@
+{
+  "$schema": "https://raw.githubusercontent.com/diogonr/schemas/main/metadata.schema.json",
+  "version": "2026-12-29-d284e2cfe1f42413e42456fcc03aef5091254c9f",
+  "source": "https://raw.githubusercontent.com/Fribb/anime-lists/d284e2cfe1f42413e42456fcc03aef5091254c9f/anime-list-full.json",
+  "generator": {
+    "revision": "d49d182fa61392a96f63f531efffac243f68c0a30a29f953661332f4265d66a2",
+    "method": "Full JSON list validated against the documented field types"
+  },
+  "sources": [
+    {
+      "url": "https://raw.githubusercontent.com/Fribb/anime-lists/d284e2cfe1f42413e42456fcc03aef5091254c9f/LICENSE",
+      "sha256": "607680718977f6f6c9607972afd98f208573f19251315ed1362a8589b51beaf5"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Fribb/anime-lists/d284e2cfe1f42413e42456fcc03aef5091254c9f/anime-list-full.json",
+      "sha256": "c06787f805f045b74e2e45564ab48266cd1bcf7dbef451438b6c79c830805e46"
+    }
+  ],
+  "coverage": {
+    "anime-list": {
+      "properties": 22,
+      "untyped": 0,
+      "undescribed": 6,
+      "open": 4
+    }
+  },
+  "files": [
+    "UPSTREAM-LICENSE.txt",
+    "anime-list.lean.schema.json",
+    "anime-list.schema.json"
+  ],
+  "prerelease": false,
+  "app": "fribb",
+  "schemas": {
+    "anime-list": {
+      "format": "json",
+      "filenames": [
+        "anime-list-full.json",
+        "anime-list-mini.json"
+      ]
+    }
+  }
+}
