@@ -269,6 +269,11 @@ const APPS: Record<string, { title: string; method: string; schemas: Record<stri
     method: 'Go structs',
     schemas: { config: at('toml', ['**/.agentsview/config.toml']) },
   },
+  wikidata: {
+    title: 'Wikidata',
+    method: 'Wikibase and WikibaseLexeme JSON specifications and Wikidata’s list of datatypes',
+    schemas: { entity: at('json', []), entities: at('json', []) },
+  },
   colima: {
     title: 'Colima',
     method: 'Go structs and the annotated default file',
