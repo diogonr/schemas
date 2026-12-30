@@ -1,0 +1,39 @@
+{
+  "$schema": "https://raw.githubusercontent.com/diogonr/schemas/main/metadata.schema.json",
+  "version": "3.8b",
+  "source": "https://raw.githubusercontent.com/tmux/tmux/3.8b/options-table.c",
+  "generator": {
+    "revision": "60198848ed18b60be5c3708fa1a96cd6badad58f964567ce37fae30368ac3a02",
+    "method": "options-table.c"
+  },
+  "sources": [
+    {
+      "url": "https://raw.githubusercontent.com/tmux/tmux/3.8b/options-table.c",
+      "sha256": "811686b30e897355cc675f42d8592c12fb8706696ac45f650812c6abbbdaa78d"
+    }
+  ],
+  "coverage": {
+    "options": {
+      "properties": 279,
+      "untyped": 0,
+      "undescribed": 0,
+      "open": 1
+    }
+  },
+  "files": [
+    "options.lean.schema.json",
+    "options.schema.json"
+  ],
+  "prerelease": false,
+  "app": "tmux",
+  "schemas": {
+    "options": {
+      "format": "conf",
+      "filenames": [
+        "**/.tmux.conf",
+        "**/tmux.conf"
+      ],
+      "view": "{key: value}"
+    }
+  }
+}
