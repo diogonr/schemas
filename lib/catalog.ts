@@ -308,6 +308,11 @@ const APPS: Record<string, { title: string; method: string; schemas: Record<stri
     method: 'nix-darwin options',
     schemas: { defaults: at('plist', ['**/Library/Preferences/*.plist'], '{domain: {key: value}}') },
   },
+  fribb: {
+    title: 'Fribb AnimeLists',
+    method: 'Full JSON list validated against the documented field types',
+    schemas: { 'anime-list': at('json', ['anime-list-full.json', 'anime-list-mini.json']) },
+  },
   firefox: {
     title: 'Firefox',
     method: 'preference lists and policies-schema.json',

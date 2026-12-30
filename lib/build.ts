@@ -38,6 +38,7 @@ export const APPS = [
   'kitty',
   'rabbitmq',
   'neovim',
+  'fribb',
   'firefox',
   'nats',
   'postgres',
