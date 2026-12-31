@@ -1,1 +1,1 @@
-{"previous":"atuin/v18.29.0","schemas":{"config.schema.json":{"added":["/threads/messaging","/threads/resume/kimi"],"removed":[],"deprecated":[],"modified":["/threads/resume"],"breaking":[]}},"grown":[],"removedSchemas":[]}
+{"previous":"atuin/v18.30.0","schemas":{"config.schema.json":{"added":[],"removed":[],"deprecated":[],"modified":[],"breaking":[]}},"grown":[],"removedSchemas":[]}
