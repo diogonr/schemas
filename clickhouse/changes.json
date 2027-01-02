@@ -1,1 +1,1 @@
-{"previous":"clickhouse/v26.12.13.5-stable","schemas":{"server.schema.json":{"added":[],"removed":[],"deprecated":[],"modified":[],"breaking":[]},"users.schema.json":{"added":[],"removed":[],"deprecated":[],"modified":[],"breaking":[]}},"grown":[],"removedSchemas":[]}
+{"previous":"clickhouse/v26.12.14.7-stable","schemas":{"server.schema.json":{"added":[],"removed":[],"deprecated":[],"modified":[],"breaking":[]},"users.schema.json":{"added":[],"removed":[],"deprecated":[],"modified":[],"breaking":[]}},"grown":[],"removedSchemas":[]}

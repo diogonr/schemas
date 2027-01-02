@@ -1,30 +1,30 @@
 {
   "$schema": "https://raw.githubusercontent.com/diogonr/schemas/main/metadata.schema.json",
-  "version": "v18.0.0",
-  "source": "https://raw.githubusercontent.com/topgrade-rs/topgrade/v18.0.0/src/config.rs",
+  "version": "v18.1.1",
+  "source": "https://raw.githubusercontent.com/topgrade-rs/topgrade/v18.1.1/src/config.rs",
   "generator": {
-    "revision": "6e2f871926265bb07a6ec9938beccd655262729cced6d260a2041c1a6448169c",
+    "revision": "a2e3ace9c2aaf0b97451c4263b8881d8aeb5e5b4f6cb9e79b836fde6435f9a24",
     "method": "Rust sources"
   },
   "sources": [
     {
-      "url": "https://raw.githubusercontent.com/topgrade-rs/topgrade/v18.0.0/config.example.toml",
-      "sha256": "0e4080e91b13a273cf0babb0bbb21f3eac207836d1662488d56cb9d1a01e649c"
+      "url": "https://raw.githubusercontent.com/topgrade-rs/topgrade/v18.1.1/config.example.toml",
+      "sha256": "bfff5db269bef9f9c28b1edd2fae2f3f9777ee7751fdad0a5878b924c6246bad"
     },
     {
-      "url": "https://raw.githubusercontent.com/topgrade-rs/topgrade/v18.0.0/src/config.rs",
-      "sha256": "f7dedf25e20262a8e6469833abd0d29aa5be0067976ccf8a5a7fbf33a65b9adf"
+      "url": "https://raw.githubusercontent.com/topgrade-rs/topgrade/v18.1.1/src/config.rs",
+      "sha256": "c9193a394bc7c942080ca92b0cff2785b56e478e9cbf8e2ca2720f7fa4cffab0"
     },
     {
-      "url": "https://raw.githubusercontent.com/topgrade-rs/topgrade/v18.0.0/src/step.rs",
-      "sha256": "c5551c47d07ed5ae95fd6152bb5213802b6ecd04474166575a5c1b29f8d0c202"
+      "url": "https://raw.githubusercontent.com/topgrade-rs/topgrade/v18.1.1/src/step.rs",
+      "sha256": "077440e113d0806e932b4a5717bb9d347506845b72ac57a1457c17d142c3d109"
     }
   ],
   "coverage": {
     "topgrade": {
       "properties": 167,
       "untyped": 1,
-      "undescribed": 36,
+      "undescribed": 0,
       "open": 37
     }
   },
@@ -42,6 +42,5 @@
         "**/topgrade.d/*.toml"
       ]
     }
-  },
-  "versions": "https://raw.githubusercontent.com/diogonr/schemas/main/topgrade/versions.json"
+  }
 }
